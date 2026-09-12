@@ -62,6 +62,12 @@ RMAPI_PERSISTENT_FOLDER: Path = cfg("RMAPI_PERSISTENT_FOLDER", cast=Path, defaul
 # The guide links of the product descriptions start with this. A deployment that
 # cannot reach the public site points it at its own copy.
 DOCS_BASE_URL: str = cfg("DOCS_BASE_URL", cast=str, default="https://docs.opendefence.fi").rstrip("/")
+SUBSCRIPTION_GUARD_ENABLED: bool = cfg("SUBSCRIPTION_GUARD_ENABLED", cast=bool, default=True)
+SUBSCRIPTION_GUARD_REQUIRE_REGISTERED: bool = cfg("SUBSCRIPTION_GUARD_REQUIRE_REGISTERED", cast=bool, default=True)
+SUBSCRIPTION_GUARD_INTERVAL: float = cfg("SUBSCRIPTION_GUARD_INTERVAL", cast=float, default=5.0)
+SUBSCRIPTION_GUARD_HEARTBEAT: Path = cfg(
+    "SUBSCRIPTION_GUARD_HEARTBEAT", cast=Path, default=Path("/run/takrmapi/subscriptions.heartbeat")
+)
 
 PRODUCT_HTTPS_EPHEMERAL_PORT: int = cfg("PRODUCT_HTTPS_EPHEMERAL_PORT", cast=int, default=4627)
 PRODUCT_HTTPS_EPHEMERAL_FQDN: str = cfg("PRODUCT_HTTPS_EPHEMERAL_FQDN", cast=str, default="")
