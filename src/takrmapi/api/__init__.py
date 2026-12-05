@@ -10,7 +10,6 @@ from .healthcheck import router as healthcheck_router
 from .federation import router as federation_router
 from .description import router as description_router
 from .instructions import router as instructions_router
-from .tak_datapackage import router as takdatapackage_router
 from .tak_missionpackage import router as takmissionpackage_router
 
 from .description import router_v2 as description_router_v2
@@ -28,7 +27,6 @@ all_routers.include_router(healthcheck_router, prefix="/healthcheck", tags=["hea
 all_routers.include_router(federation_router, prefix="/federation", tags=["federation"])
 all_routers.include_router(description_router, prefix="/description", tags=["description"])
 all_routers.include_router(instructions_router, prefix="/instructions", tags=["instructions"])
-all_routers.include_router(takdatapackage_router, prefix="/tak-datapackages", tags=["tak-datapackages"])
 all_routers.include_router(takmissionpackage_router, prefix="/tak-missionpackages", tags=["tak-missionpackages"])
 
 

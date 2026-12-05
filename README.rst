@@ -4,6 +4,16 @@ takrmapi
 
 RASENMAEHER integration API for TAK server
 
+Client downloads in 1.19
+------------------------
+
+The client UI downloads named mission packages for ``atak``, ``itak``, and
+``tak-tracker``. WinTAK uses the ``atak`` package. Both the ZIP endpoint and
+ephemeral downloads use the same variant check. The legacy
+``/api/v1/tak-datapackages`` file, bundle, and listing routes have been removed.
+Direct callers of those routes receive HTTP 404. Treat the template directories
+as operator-controlled content and mount deployment overrides read-only.
+
 User certificate keys default to EC P-256. Set ``TI_TAK_CERTS_KTYPE=RSA`` in
 the container environment to generate RSA user keys instead. Changing this setting
 does not rotate existing user keys or change the TAK server's JWT signing identity.
