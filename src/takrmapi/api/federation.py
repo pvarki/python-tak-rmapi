@@ -10,7 +10,13 @@ from libpvarki.middleware import MTLSHeader
 from takrmapi import config
 from takrmapi.takutils.federation import FederationOperation
 
-from .federation_schemas import FederationOutgoingResponse, FederationRequest, FederationTrustResponse
+from .federation_schemas import (
+    FederationOutgoingResponse,
+    FederationRequest,
+    FederationTrustRequest,
+    FederationTrustResponse,
+    TrustDirection,
+)
 from .usercrud import comes_from_rm
 
 LOGGER = logging.getLogger(__name__)
@@ -42,7 +48,9 @@ def check_local_peer(peer: FederationRequest) -> None:
         )
 
 
-async def run_federation(peer: FederationRequest, request: Request, *, outgoing: bool = False) -> dict[str, Any]:
+async def run_federation(
+    peer: FederationRequest, request: Request, *, outgoing: bool = False, direction: TrustDirection = "BOTH"
+) -> dict[str, Any]:
     """Audit the result of each authenticated federation operation."""
     action = "outgoing" if outgoing else "trust"
     stage = "authorize"
@@ -52,7 +60,7 @@ async def run_federation(peer: FederationRequest, request: Request, *, outgoing:
         check_local_peer(peer)
         operation = FederationOperation(peer)
         stage = "fetch_ca"
-        result = await operation.run(outgoing=outgoing)
+        result = await operation.run(outgoing=outgoing, direction=direction)
     except HTTPException as exc:
         if isinstance(exc.detail, dict):
             stage = exc.detail.get("stage", stage)
@@ -82,9 +90,9 @@ async def run_federation(peer: FederationRequest, request: Request, *, outgoing:
 
 
 @router.post("/trust")
-async def trust(peer: FederationRequest, request: Request) -> FederationTrustResponse:
+async def trust(peer: FederationTrustRequest, request: Request) -> FederationTrustResponse:
     """Ensure the remote intermediate CA and default groups exist locally."""
-    return FederationTrustResponse(**await run_federation(peer, request))
+    return FederationTrustResponse(**await run_federation(peer, request, direction=peer.direction))
 
 
 @router.post("/outgoing")

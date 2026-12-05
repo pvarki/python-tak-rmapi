@@ -173,11 +173,13 @@ End-user certificates and requests marked ``X-Rasenmaeher-Proxy: productproxy``
 are rejected. These routes do not accept or interpret external JWTs.
 
 * ``POST /api/v1/federation/trust`` installs the peer's intermediate CA and
-  ensures the ``default`` group exists in both directions.
+  ensures the requested local ``default`` group directions. It accepts an
+  optional ``direction`` of ``INBOUND``, ``OUTBOUND`` or ``BOTH`` (the default).
 * ``POST /api/v1/federation/outgoing`` requires that trust first, then ensures
-  an enabled v2/TLS connection to ``tak.<peer>`` on port 9001.
+  an enabled v2/TLS connection to ``tak.<peer>`` on port 9001. Either single
+  direction is sufficient for the server to initiate the connection.
 
-Both accept only ``{"remote_base": "peer.example.org"}``. The authority may
+Both require ``{"remote_base": "peer.example.org"}``. The authority may
 include an HTTPS port, such as ``peer.example.org:4439``. Schemes, paths,
 credentials, IP literals, ``tak.`` prefixes and self-federation are rejected.
 Hostnames are lowercased and explicit port 443 is removed. The first DNS label
@@ -191,7 +193,8 @@ different display name, are reused. Conflicting or disabled definitions are
 preserved and return 409.
 
 Responses return ``success``, ``operation``, canonical ``remote_base`` and
-``changed``. Trust also returns ``ca_fingerprint``, ``group`` and ``directions``.
+``changed``. Trust also returns ``ca_fingerprint``, ``group`` and the observed
+``directions`` in inbound, outbound order.
 Outgoing returns ``display_name``, ``address``, ``port``, ``protocol_version``,
 ``enabled`` and ``connection_status`` (a string or null). HTTP 200 means the
 configuration was read back successfully, including a no-op. It does not prove
@@ -214,6 +217,33 @@ credentials. It accepts exactly one current PEM intermediate CA smaller than
 1 MiB, with CA basic constraints and signing key usage when present. For a
 development peer, provide an HTTPS CA bundle through ``SSL_CERT_FILE`` containing
 both system roots and the development HTTPS CA. Do not disable verification or
-use the local TAK admin TLS helper for this download. CA group updates do not
-repair an already-created federate's own groups; that requires a separate admin
-operation.
+use the local TAK admin TLS helper for this download. TAK copies the CA group
+defaults when it first creates a federate record. Trust verifies both the CA
+defaults and the configured groups of existing records for that peer. An
+opposite CA grant, a mismatch on an existing record, enabled group mapping or
+an ambiguous peer identity returns 409. Resolve these conflicts in TAK before
+retrying. The trust route leaves the existing groups and peer settings intact.
+It reads the mounted ``TI_TAKCL_CORECONFIG_PATH`` to detect duplicate peer
+records hidden by Marti's name-based listing. If the configured path is
+``CoreConfig.xml``, it uses the saved ``CoreConfig_config.xml`` when present.
+
+Two-peer one-way acceptance
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Use fresh deployments A and B with default-group clients and no federation
+between them.
+
+1. On A, send trust with B's ``remote_base`` and ``direction: OUTBOUND``. On B,
+   send trust with A's ``remote_base`` and ``direction: INBOUND``. Verify the
+   CA fingerprint and single returned direction on each side.
+2. On B only, call outgoing with A's ``remote_base``. Wait for the connection
+   to report ``CONNECTED``. Retry trust on both sides and verify each returns
+   its original direction with ``changed: false``.
+3. Send a uniquely identified default-group CoT event on A and verify a local
+   observer sees it on B. Send a different event on B. Verify a local observer
+   on B receives it and A's observer does not receive it during the same
+   observation window. Check both local observers with local control events.
+
+The automated tests use a Marti double to verify grants, conflicts, retries
+and outgoing configuration. The client observations above verify live CoT
+delivery.

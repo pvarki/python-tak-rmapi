@@ -8,6 +8,7 @@ import ssl
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import quote
+from xml.etree import ElementTree  # nosec B405 -- TAK's local CoreConfig
 
 import aiohttp
 import filelock
@@ -20,9 +21,11 @@ from takrmapi import config
 from .tak_rest_helpers import RestHelpers
 
 if TYPE_CHECKING:
-    from takrmapi.api.federation_schemas import FederationRequest
+    from takrmapi.api.federation_schemas import FederationDirection, FederationRequest, TrustDirection
 
 MAX_CA_BYTES = 1024 * 1024
+PEER_GROUPS: dict[FederationDirection, str] = {"INBOUND": "inboundGroup", "OUTBOUND": "outboundGroup"}
+CORE_CONFIG_NS = "{http://bbn.com/marti/xml/config}"
 
 
 def intermediate_fingerprint(pem: bytes) -> str:
@@ -93,7 +96,7 @@ class FederationOperation:
             detail={"code": code, "stage": self.stage, "message": message, "may_have_changed": self.may_have_changed},
         )
 
-    async def run(self, *, outgoing: bool = False) -> dict[str, Any]:
+    async def run(self, *, outgoing: bool = False, direction: TrustDirection = "BOTH") -> dict[str, Any]:
         """Include download, lock wait and all TAK requests in one deadline."""
         try:
             async with asyncio.timeout(OPERATION_SECONDS):
@@ -116,7 +119,7 @@ class FederationOperation:
                 try:
                     if outgoing:
                         return await self.outgoing(fingerprint)
-                    return await self.trust(pem, fingerprint)
+                    return await self.trust(pem, fingerprint, direction)
                 finally:
                     lock.release()
         except TimeoutError as exc:
@@ -144,7 +147,7 @@ class FederationOperation:
             raise ValueError("Missing CA fingerprint")
         return any(item["fingerPrint"] == fingerprint for item in records)
 
-    async def directions(self, fingerprint: str) -> set[str]:
+    async def directions(self, fingerprint: str) -> set[FederationDirection]:
         """BOTH is stored as separate INBOUND and OUTBOUND associations."""
         records = await self.records(f"federatecagroups/{fingerprint}")
         if any(
@@ -156,7 +159,62 @@ class FederationOperation:
             raise ValueError("Malformed CA group association")
         return {item["direction"] for item in records if item["group"] == "default"}
 
-    async def trust(self, pem: bytes, fingerprint: str) -> dict[str, Any]:
+    async def check_peer_groups(self, pem: bytes, requested: set[FederationDirection]) -> None:
+        """Check TAK's certificate-derived peer record without changing its settings."""
+        records = await self.records("federates")
+        if any(not isinstance(item.get("name"), str) for item in records):
+            raise ValueError("Malformed TAK federate name")
+        host = f"tak.{self.peer.hostname}"
+        candidates = [item for item in records if item["name"].partition(":")[0].lower() == host]
+        if not candidates:
+            return
+        # TAK v2 names records using the leaf CN and issuer CN, and keys them by leaf fingerprint.
+        issuer_names = x509.load_pem_x509_certificate(pem).subject.get_attributes_for_oid(x509.NameOID.COMMON_NAME)
+        details = candidates[0]
+        if (
+            len(candidates) != 1
+            or len(issuer_names) != 1
+            or details["name"].partition(":")[2] != issuer_names[0].value
+            or details.get("tokenFederate") is not False
+        ):
+            raise self.error(409, "peer_identity_conflict", "Cannot establish the existing federate's identity")
+        identifier = details.get("id")
+        if not isinstance(identifier, str) or not re.fullmatch(r"[0-9A-F]{2}(?::[0-9A-F]{2}){31}", identifier):
+            raise ValueError("Malformed federate certificate fingerprint")
+        # Marti's /federates list collapses records with the same name after certificate rotation.
+        path = config.TAKCL_CORECONFIG_PATH
+        canonical = path.with_name("CoreConfig_config.xml")
+        try:
+            if path.name == "CoreConfig.xml" and canonical.exists():
+                path = canonical
+            tree = await asyncio.to_thread(ElementTree.parse, path)  # nosec B314
+        except (OSError, ElementTree.ParseError):
+            raise self.error(502, "peer_readback_failed", "Cannot read local TAK federation configuration") from None
+        federation = tree.find(f"{CORE_CONFIG_NS}federation")
+        if federation is None:
+            raise self.error(502, "peer_readback_failed", "Missing local TAK federation configuration")
+        persisted = [
+            (item.get("id"), item.get("name"))
+            for item in federation.findall(f"{CORE_CONFIG_NS}federate")
+            if item.get("name", "").partition(":")[0].lower() == host
+        ]
+        if persisted and persisted != [(identifier, details["name"])]:
+            raise self.error(
+                409, "peer_identity_conflict", "Saved TAK federate identity conflicts with live configuration"
+            )
+        if details.get("federatedGroupMapping") is not False:
+            raise self.error(409, "peer_groups_conflict", "Existing federate has group mapping enabled or unverified")
+        observed = set()
+        for direction, field in PEER_GROUPS.items():
+            groups = details.get(field)
+            if not isinstance(groups, list) or not all(isinstance(group, str) for group in groups):
+                raise ValueError("Malformed federate groups")
+            if "default" in groups:
+                observed.add(direction)
+        if observed != requested:
+            raise self.error(409, "peer_groups_conflict", "Existing federate has different default group directions")
+
+    async def trust(self, pem: bytes, fingerprint: str, direction: TrustDirection) -> dict[str, Any]:
         """Add only missing trust and group directions, then verify visible state."""
         changed = False
         self.stage = "upload_ca"
@@ -168,7 +226,12 @@ class FederationOperation:
         if not await self.has_ca(fingerprint):
             raise self.error(502, "ca_readback_failed", "CA was not visible after upload")
         self.stage = "groups"
-        missing = {"INBOUND", "OUTBOUND"} - await self.directions(fingerprint)
+        requested = set(PEER_GROUPS) if direction == "BOTH" else {direction}
+        current = await self.directions(fingerprint)
+        if current - requested:
+            raise self.error(409, "groups_conflict", "CA has a default group direction outside the request")
+        await self.check_peer_groups(pem, requested)
+        missing = requested - current
         if missing:
             self.may_have_changed = True
             await self.rest.federation_request(
@@ -177,19 +240,30 @@ class FederationOperation:
                 body={
                     "caId": fingerprint,
                     "group": "default",
-                    "direction": "BOTH" if len(missing) == 2 else missing.pop(),
+                    "direction": "BOTH" if len(missing) == 2 else next(iter(missing)),
                 },
             )
             changed = True
         self.stage = "verify"
-        if await self.directions(fingerprint) != {"INBOUND", "OUTBOUND"}:
+        observed = await self.directions(fingerprint)
+        if observed - requested:
+            raise self.error(409, "groups_conflict", "CA has a default group direction outside the request")
+        if observed != requested:
             raise self.error(502, "groups_readback_failed", "CA groups were not visible after update")
-        return {"remote_base": self.peer.remote_base, "changed": changed, "ca_fingerprint": fingerprint}
+        await self.check_peer_groups(pem, requested)
+        return {
+            "remote_base": self.peer.remote_base,
+            "changed": changed,
+            "ca_fingerprint": fingerprint,
+            "directions": tuple(member for member in PEER_GROUPS if member in observed),
+        }
 
     async def outgoing(self, fingerprint: str) -> dict[str, Any]:
         """Require trust first; preserve equivalent or conflicting admin configuration."""
-        if not await self.has_ca(fingerprint) or await self.directions(fingerprint) != {"INBOUND", "OUTBOUND"}:
-            raise self.error(409, "trust_required", "Configure the remote CA and both default groups first")
+        if not await self.has_ca(fingerprint) or not await self.directions(fingerprint):
+            raise self.error(
+                409, "trust_required", "Configure the remote CA and at least one default group direction first"
+            )
         self.stage = "outgoing"
         expected = {
             "address": f"tak.{self.peer.hostname}",
