@@ -1,6 +1,6 @@
 [project]
 name = "takrmapi"
-version = "1.18.1+261102"
+version = "1.18.2+261205"
 description = "RASENMAEHER integration API for TAK server"
 authors = [
     { name = "Eero af Heurlin", email = "rambo@iki.fi" },

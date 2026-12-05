@@ -20,7 +20,7 @@ from takrmapi.takutils.tak_pkg_helpers import TAKDataPackage
 
 def test_version() -> None:
     """Make sure version matches expected"""
-    assert __version__ == "1.18.1+261102"
+    assert __version__ == "1.18.2+261205"
 
 
 @pytest.fixture(autouse=True)
