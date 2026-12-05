@@ -20,6 +20,8 @@ from takrmapi.takutils.tak_rest_helpers import RestHelpers
 from .test_federation_validation import make_cert
 
 PEER = "fast-flounder.other.example"
+PEER_ID = ":".join(["A1"] * 32)
+PEER_NAME = f"tak.{PEER}:remote"
 
 
 class FakeTAK:
@@ -30,6 +32,7 @@ class FakeTAK:
         self.fingerprint = federation.intermediate_fingerprint(pem)
         self.cas: list[dict[str, Any]] = []
         self.groups: list[dict[str, Any]] = []
+        self.federates: list[dict[str, Any]] = []
         self.writes: list[tuple[str, Any]] = []
         self.ignore_writes = False
         self.fail_groups = False
@@ -51,6 +54,8 @@ class FakeTAK:
                 return self.cas.copy()
             if path.startswith("federatecagroups/"):
                 return self.groups.copy()
+            if path == "federates":
+                return self.federates.copy()
             if path == "outgoingconnections":
                 return self.definitions.copy()
             if path.startswith("outgoingconnections/"):
@@ -85,6 +90,9 @@ class FakeTAK:
 def tak(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> FakeTAK:
     state = FakeTAK(make_cert())
     monkeypatch.setattr(config, "TAK_CERTS_FOLDER", tmp_path)
+    core_config = tmp_path / "CoreConfig.xml"
+    core_config.write_text('<Configuration xmlns="http://bbn.com/marti/xml/config"><federation/></Configuration>')
+    monkeypatch.setattr(config, "TAKCL_CORECONFIG_PATH", core_config)
     monkeypatch.setattr(federation, "download_intermediate", AsyncMock(return_value=state.pem))
     monkeypatch.setattr(RestHelpers, "federation_request", lambda self, *args, **kwargs: state.request(*args, **kwargs))
     return state
@@ -99,12 +107,128 @@ async def test_trust_retry(tak: FakeTAK) -> None:
     tak.cas.append({"fingerPrint": "unrelated"})
     tak.groups.append(tak.group("INBOUND", "unrelated"))
     result = await operation().run()
-    assert result == {"remote_base": PEER, "changed": True, "ca_fingerprint": tak.fingerprint}
+    assert result == {
+        "remote_base": PEER,
+        "changed": True,
+        "ca_fingerprint": tak.fingerprint,
+        "directions": ("INBOUND", "OUTBOUND"),
+    }
     assert tak.writes[1][1]["body"]["direction"] == "BOTH"
     assert (await operation().run())["changed"] is False
     assert len(tak.writes) == 2
     assert tak.cas[0] == {"fingerPrint": "unrelated"}
     assert tak.groups[0]["group"] == "unrelated"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("direction", ["INBOUND", "OUTBOUND"])
+async def test_one_way_trust(tak: FakeTAK, direction: str) -> None:
+    result = await operation().run(direction=direction)
+    assert result["changed"] is True
+    assert result["directions"] == (direction,)
+    assert tak.groups == [tak.group(direction)]
+    assert (await operation().run(direction=direction))["changed"] is False
+    assert len(tak.writes) == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("existing", [["OUTBOUND"], ["INBOUND", "OUTBOUND"]])
+async def test_opposite_ca_direction_conflicts(tak: FakeTAK, existing: list[str]) -> None:
+    tak.cas.append({"fingerPrint": tak.fingerprint})
+    tak.groups.extend(tak.group(direction) for direction in existing)
+    with pytest.raises(HTTPException) as exc:
+        await operation().run(direction="INBOUND")
+    assert (exc.value.status_code, exc.value.detail["code"]) == (409, "groups_conflict")
+    assert tak.groups == [tak.group(direction) for direction in existing]
+    assert tak.writes == []
+
+
+@pytest.mark.asyncio
+async def test_unexpected_direction_on_readback(tak: FakeTAK, monkeypatch: pytest.MonkeyPatch) -> None:
+    async def request(method: str, path: str, **options: Any) -> Any:
+        result = await tak.request(method, path, **options)
+        if method == "POST" and path == "federatecagroups":
+            tak.groups.append(tak.group("OUTBOUND"))
+        return result
+
+    monkeypatch.setattr(RestHelpers, "federation_request", lambda self, *args, **kwargs: request(*args, **kwargs))
+    with pytest.raises(HTTPException) as exc:
+        await operation().run(direction="INBOUND")
+    assert (exc.value.status_code, exc.value.detail["code"]) == (409, "groups_conflict")
+    assert exc.value.detail["may_have_changed"] is True
+    assert tak.groups == [tak.group("INBOUND"), tak.group("OUTBOUND")]
+
+
+def existing_peer(**overrides: Any) -> dict[str, Any]:
+    return {
+        "id": PEER_ID,
+        "name": PEER_NAME,
+        "tokenFederate": False,
+        "federatedGroupMapping": False,
+        "inboundGroup": ["default", "admin_group"],
+        "outboundGroup": ["admin_group"],
+        "notes": "Preserve administrator settings",
+        **overrides,
+    }
+
+
+@pytest.mark.asyncio
+async def test_existing_peer_with_matching_groups(tak: FakeTAK) -> None:
+    tak.cas.append({"fingerPrint": tak.fingerprint})
+    tak.federates.extend([existing_peer(), existing_peer(name=f"tak.{PEER}.another.example:remote")])
+    before = tak.federates.copy()
+    assert (await operation().run(direction="INBOUND"))["directions"] == ("INBOUND",)
+    assert tak.groups == [tak.group("INBOUND")]
+    assert tak.federates == before
+    assert (await operation().run(direction="INBOUND"))["changed"] is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "overrides,status,code",
+    [
+        ({"outboundGroup": ["default"]}, 409, "peer_groups_conflict"),
+        ({"inboundGroup": []}, 409, "peer_groups_conflict"),
+        ({"federatedGroupMapping": True}, 409, "peer_groups_conflict"),
+        ({"name": f"tak.{PEER}:other_issuer"}, 409, "peer_identity_conflict"),
+        ({"inboundGroup": "default"}, 502, "federation_upstream_error"),
+    ],
+)
+async def test_existing_peer_conflict(tak: FakeTAK, overrides: dict[str, Any], status: int, code: str) -> None:
+    tak.cas.append({"fingerPrint": tak.fingerprint})
+    tak.federates.append(existing_peer(**overrides))
+    with pytest.raises(HTTPException) as exc:
+        await operation().run(direction="INBOUND")
+    assert (exc.value.status_code, exc.value.detail["code"]) == (status, code)
+    assert tak.federates == [existing_peer(**overrides)]
+    assert tak.writes == []
+
+
+@pytest.mark.asyncio
+async def test_duplicate_existing_peer_names(tak: FakeTAK) -> None:
+    tak.cas.append({"fingerPrint": tak.fingerprint})
+    tak.federates.append(existing_peer())
+    second_id = ":".join(["B2"] * 32)
+    config.TAKCL_CORECONFIG_PATH.with_name("CoreConfig_config.xml").write_text(
+        '<Configuration xmlns="http://bbn.com/marti/xml/config"><federation>'
+        f'<federate name="{PEER_NAME}" id="{PEER_ID}"/><federate name="{PEER_NAME}" id="{second_id}"/>'
+        "</federation></Configuration>"
+    )
+    with pytest.raises(HTTPException) as exc:
+        await operation().run(direction="INBOUND")
+    assert (exc.value.status_code, exc.value.detail["code"]) == (409, "peer_identity_conflict")
+    assert tak.writes == []
+
+
+@pytest.mark.asyncio
+async def test_unreadable_saved_peer_configuration(tak: FakeTAK) -> None:
+    tak.cas.append({"fingerPrint": tak.fingerprint})
+    tak.federates.append(existing_peer())
+    config.TAKCL_CORECONFIG_PATH.unlink()
+    with pytest.raises(HTTPException) as exc:
+        await operation().run(direction="INBOUND")
+    assert (exc.value.status_code, exc.value.detail["code"]) == (502, "peer_readback_failed")
+    assert tak.writes == []
 
 
 @pytest.mark.asyncio
@@ -218,6 +342,13 @@ def test_trust_route(tak: FakeTAK, rmclient: TestClient, caplog: pytest.LogCaptu
     )
 
 
+@pytest.mark.parametrize("direction", ["INBOUND", "OUTBOUND", "BOTH"])
+def test_trust_route_with_direction(tak: FakeTAK, rmclient: TestClient, direction: str) -> None:
+    result = rmclient.post("/api/v1/federation/trust", json={"remote_base": PEER, "direction": direction})
+    assert result.status_code == 200
+    assert result.json()["directions"] == (["INBOUND", "OUTBOUND"] if direction == "BOTH" else [direction])
+
+
 def test_trust_failure_audit(tak: FakeTAK, rmclient: TestClient, caplog: pytest.LogCaptureFixture) -> None:
     tak.fail_groups = True
     with caplog.at_level("AUDIT", logger="takrmapi.api.federation"):
@@ -325,7 +456,7 @@ async def test_outgoing_duplicates(tak: FakeTAK) -> None:
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("ca,directions", [(False, []), (True, []), (True, ["INBOUND"]), (True, ["OUTBOUND"])])
+@pytest.mark.parametrize("ca,directions", [(False, []), (False, ["INBOUND"]), (True, [])])
 async def test_outgoing_requires_trust(tak: FakeTAK, ca: bool, directions: list[str]) -> None:
     if ca:
         tak.cas.append({"fingerPrint": tak.fingerprint})
@@ -335,6 +466,16 @@ async def test_outgoing_requires_trust(tak: FakeTAK, ca: bool, directions: list[
     assert exc.value.status_code == 409
     assert exc.value.detail["code"] == "trust_required"
     assert tak.writes == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("direction", ["INBOUND", "OUTBOUND"])
+async def test_outgoing_with_one_direction(tak: FakeTAK, direction: str) -> None:
+    await operation().run(direction=direction)
+    assert (await operation().run(outgoing=True))["changed"] is True
+    assert (await operation().run(outgoing=True))["changed"] is False
+    assert tak.groups == [tak.group(direction)]
+    assert [path for path, _ in tak.writes] == ["federatecertificates", "federatecagroups", "outgoingconnections"]
 
 
 @pytest.mark.asyncio
@@ -407,5 +548,12 @@ def test_proxy_cannot_override_policy(
 @pytest.mark.parametrize("endpoint", ["trust", "outgoing"])
 def test_invalid_body(tak: FakeTAK, rmclient: TestClient, endpoint: str) -> None:
     response = rmclient.post(f"/api/v1/federation/{endpoint}", json={"remote_base": PEER, "port": 1234})
+    assert response.status_code == 422
+    federation.download_intermediate.assert_not_called()
+
+
+@pytest.mark.parametrize("endpoint,direction", [("trust", "inbound"), ("trust", None), ("outgoing", "INBOUND")])
+def test_invalid_direction(tak: FakeTAK, rmclient: TestClient, endpoint: str, direction: str | None) -> None:
+    response = rmclient.post(f"/api/v1/federation/{endpoint}", json={"remote_base": PEER, "direction": direction})
     assert response.status_code == 422
     federation.download_intermediate.assert_not_called()

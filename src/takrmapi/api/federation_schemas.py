@@ -5,6 +5,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
+FederationDirection = Literal["INBOUND", "OUTBOUND"]
+TrustDirection = Literal["INBOUND", "OUTBOUND", "BOTH"]
+
 
 def normalize_peer(value: str) -> str:
     """Accept only a deployment DNS authority and an optional HTTPS port."""
@@ -49,6 +52,12 @@ class FederationRequest(BaseModel):
         return self.hostname.split(".")[0].replace("-", "_")
 
 
+class FederationTrustRequest(FederationRequest):
+    """Local default group direction for trust setup."""
+
+    direction: TrustDirection = "BOTH"
+
+
 class FederationTrustResponse(BaseModel):
     """Verified local CA and group configuration."""
 
@@ -58,7 +67,7 @@ class FederationTrustResponse(BaseModel):
     changed: bool
     ca_fingerprint: str
     group: Literal["default"] = "default"
-    directions: tuple[Literal["INBOUND"], Literal["OUTBOUND"]] = ("INBOUND", "OUTBOUND")
+    directions: tuple[FederationDirection, ...]
 
 
 class FederationOutgoingResponse(BaseModel):
