@@ -12,6 +12,7 @@ import asyncio
 import os
 import re
 import shutil
+from fastapi import HTTPException
 from jinja2 import Template
 
 from libpvarki.mtlshelp.pkcs12 import convert_pem_to_pkcs12
@@ -59,6 +60,20 @@ def _get_secret_key_from_environ(key_descriptor: str = "KEY") -> bytes:
     sha256.update(key_candidate)
     sha256.update(key_descriptor.encode("ascii"))
     return sha256.digest()
+
+
+def resolve_package_member(root: Path, relative: Path) -> Path:
+    """Resolve a file beneath an operator-controlled template directory."""
+    try:
+        base = root.resolve()
+        if relative.is_absolute() or ".." in relative.parts or not relative.parts:
+            raise ValueError
+        candidate = (base / relative).resolve()
+        if candidate == base or not candidate.is_relative_to(base):
+            raise ValueError
+        return candidate
+    except (OSError, RuntimeError, ValueError):
+        raise HTTPException(status_code=404, detail="Package path not found") from None
 
 
 @dataclass
@@ -171,38 +186,21 @@ class TAKDataPackage:
     @property
     def get_package_files(self) -> Dict[str, Path]:
         """Return combined default+extra file list. Content from extra overrides default"""
-        # Extra package files
-        pkg_extra_files: Dict[str, Any] = {}
-        if self.extra_path_found:
-            LOGGER.debug("Extra content found for data package from path {}".format(self._pkgvars.package_extra_path))
-            for root, _, files in os.walk(self._pkgvars.package_extra_path):
-                for name in files:
-                    f_src_path = Path(root) / name
-                    f_pkg_str = str(f_src_path).replace(str(self._pkgvars.package_extra_path) + "/", "")
-                    pkg_extra_files[f_pkg_str] = f_src_path
-
-        # Default package files, override using extras
-        pkg_files: Dict[str, Any] = {}
-
-        for root, _, files in os.walk(self._pkgvars.package_default_path):
-            for name in files:
-                if name in pkg_extra_files:
-                    pkg_files[name] = pkg_extra_files[name]
-                    LOGGER.debug("Package file {} overridden with {}".format(name, pkg_extra_files[name]))
-                    pkg_extra_files.pop(name)
-                else:
-                    f_src_path = Path(root) / name
-                    f_pkg_str = str(f_src_path).replace(str(self._pkgvars.package_extra_path) + "/", "")
-                    pkg_files[f_pkg_str] = f_src_path
-
-        # Add extra files if there are some left.
-        if pkg_extra_files:
-            LOGGER.debug("Additional files are added to data package from {}".format(self._pkgvars.package_extra_path))
-            for e_name, e_path in pkg_extra_files.items():
-                pkg_files[e_name] = e_path
-                # pkg_files.append(extra_file)
-
-        return pkg_files
+        files = {}
+        for folder in dict.fromkeys((self.default_path, self.extra_path)):
+            for parent, directories, names in os.walk(folder):
+                for name in directories:
+                    # os.walk skips directory symlinks. Reject links leaving the package.
+                    entry = Path(parent) / name
+                    if entry.is_symlink():
+                        resolve_package_member(folder, entry.relative_to(folder))
+                for name in names:
+                    relative = (Path(parent) / name).relative_to(folder)
+                    source = resolve_package_member(folder, relative)
+                    if not source.is_file():
+                        raise HTTPException(status_code=404, detail="Package file not found")
+                    files[str(relative)] = source
+        return files
 
     @property
     def is_mission_package(self) -> bool:
@@ -316,9 +314,6 @@ class TAKPackageZip:
                     )
                 )
 
-            # TODO tmpfile in memory
-            dp.zip_tmp_folder = Path(tempfile.mkdtemp(suffix=f"_{self.user.callsign}"))
-
             LOGGER.info("Added {} to background tasks".format(dp.package_name))
 
             if dp.is_folder:
@@ -336,7 +331,8 @@ class TAKPackageZip:
         """Loop through files in missionpkg templates folder"""
         # TODO maybe in memory fs for tmp files...
 
-        # FIXME: use Paths for everything
+        package_files = datapackage.get_package_files
+        datapackage.zip_tmp_folder = Path(tempfile.mkdtemp(suffix=f"_{self.user.callsign}"))
         walk_dir = datapackage.default_path
         tmp_zip_folder = datapackage.zip_tmp_folder / walk_dir.name
         if datapackage.is_mission_package:
@@ -345,19 +341,17 @@ class TAKPackageZip:
 
         LOGGER.debug("Moving files from '{}' to '{}' for bundling.".format(walk_dir, tmp_zip_folder))
 
-        package_files: Dict[str, Any] = datapackage.get_package_files
-
         for pkg_file_path, org_full_path in package_files.items():
             dst_file = tmp_zip_folder / pkg_file_path
             dst_file.parent.mkdir(parents=True, exist_ok=True)
 
             LOGGER.debug("org_full_path={} dst_file={}".format(org_full_path, dst_file))
 
-            if dst_file.name.endswith(".tpl"):
+            if dst_file.suffix == ".tpl" or org_full_path.suffix == ".tpl":
                 template_f = TAKDataPackage(template_path=org_full_path, template_type=datapackage.template_type)
                 await self.render_tak_manifest_template(template_f)
 
-                dst_template_file = dst_file.parent / template_f.package_upload_dst_fname
+                dst_template_file = dst_file.with_suffix("") if dst_file.suffix == ".tpl" else dst_file
 
                 LOGGER.debug("Handling template file -> '{}' for bundling.".format(dst_template_file))
                 with open(dst_template_file, "w", encoding="utf-8") as filehandle:

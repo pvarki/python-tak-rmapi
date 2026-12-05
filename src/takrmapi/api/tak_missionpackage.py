@@ -19,7 +19,7 @@ from libpvarki.schemas.product import UserCRUDRequest
 
 from takrmapi import config
 from takrmapi.takutils import tak_helpers
-from takrmapi.takutils.tak_pkg_helpers import TAKDataPackage, TAKPackageZip
+from takrmapi.takutils.tak_pkg_helpers import TAKDataPackage, TAKPackageZip, resolve_package_member
 
 LOGGER = logging.getLogger(__name__)
 
@@ -56,17 +56,23 @@ async def return_tak_zip(user: UserCRUDRequest, variant: str, background_tasks: 
     )
 
 
+def mission_template(variant: str) -> Path:
+    """Only serve named mission packages offered by the client UI."""
+    if variant not in {package.as_posix() for package in config.TAK_MISSIONPKG_ENABLED_PACKAGES}:
+        raise HTTPException(status_code=404, detail="Mission package not found")
+    root = Path(config.TAK_MISSIONPKG_TEMPLATES_FOLDER) / "default"
+    candidate = resolve_package_member(root, Path(variant))
+    if candidate != root.resolve() / variant or not candidate.is_dir():
+        raise HTTPException(status_code=404, detail="Mission package not found")
+    return candidate
+
+
 async def create_mission_package(
     localuser: tak_helpers.UserCRUD, variant: str, background_tasks: BackgroundTasks
 ) -> TAKDataPackage:
     """Create mission package from template"""
-    walk_dir = Path(config.TAK_MISSIONPKG_TEMPLATES_FOLDER) / "default" / variant
-
-    if not walk_dir.is_dir():
-        raise HTTPException(status_code=404, detail=f"Variant '{variant}' not found")
-
+    target_pkg = TAKDataPackage(template_path=mission_template(variant), template_type="mission")
     tak_missionpkg = TAKPackageZip(localuser)
-    target_pkg = TAKDataPackage(template_path=walk_dir, template_type="mission")
     await tak_missionpkg.create_zip_bundles(datapackages=[target_pkg])
 
     if not target_pkg.zip_path or not target_pkg.zip_path.is_file():
@@ -83,6 +89,7 @@ async def return_ephemeral_dl_link(user: UserCRUDRequest, variant: str) -> dict[
     localuser = tak_helpers.UserCRUD(user)
     if not localuser:
         raise HTTPException(status_code=404, detail="User data not found")
+    mission_template(variant)
     request_time = int(time.time())
 
     encrypted_url = generate_encrypted_ephemeral_url_fragment(user.callsign, user.uuid, variant, request_time)
