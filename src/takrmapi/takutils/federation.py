@@ -159,6 +159,30 @@ class FederationOperation:
             raise ValueError("Malformed CA group association")
         return {item["direction"] for item in records if item["group"] == "default"}
 
+    async def allowed_directions(
+        self, fingerprint: str, requested: set[FederationDirection]
+    ) -> set[FederationDirection]:
+        """Preserve any existing grant outside the request and report the conflict."""
+        observed = await self.directions(fingerprint)
+        if observed - requested:
+            raise self.error(409, "groups_conflict", "CA has a default group direction outside the request")
+        return observed
+
+    async def read_core_config(self) -> ElementTree.ElementTree[ElementTree.Element[str]]:
+        """Reopen the local file once if TAK is in the middle of saving it."""
+        path = config.TAKCL_CORECONFIG_PATH
+        canonical = path.with_name("CoreConfig_config.xml")
+        try:
+            if path.name == "CoreConfig.xml" and canonical.exists():
+                path = canonical
+            try:
+                return await asyncio.to_thread(ElementTree.parse, path)  # nosec B314
+            except ElementTree.ParseError:
+                await asyncio.sleep(0.05)
+                return await asyncio.to_thread(ElementTree.parse, path)  # nosec B314
+        except (OSError, ElementTree.ParseError, LookupError):
+            raise self.error(502, "peer_readback_failed", "Cannot read local TAK federation configuration") from None
+
     async def check_peer_groups(self, pem: bytes, requested: set[FederationDirection]) -> None:
         """Check TAK's certificate-derived peer record without changing its settings."""
         records = await self.records("federates")
@@ -168,6 +192,7 @@ class FederationOperation:
         candidates = [item for item in records if item["name"].partition(":")[0].lower() == host]
         if not candidates:
             return
+        # Deploy App issues the TAK leaf directly from this intermediate.
         # TAK v2 names records using the leaf CN and issuer CN, and keys them by leaf fingerprint.
         issuer_names = x509.load_pem_x509_certificate(pem).subject.get_attributes_for_oid(x509.NameOID.COMMON_NAME)
         details = candidates[0]
@@ -181,15 +206,8 @@ class FederationOperation:
         identifier = details.get("id")
         if not isinstance(identifier, str) or not re.fullmatch(r"[0-9A-F]{2}(?::[0-9A-F]{2}){31}", identifier):
             raise ValueError("Malformed federate certificate fingerprint")
-        # Marti's /federates list collapses records with the same name after certificate rotation.
-        path = config.TAKCL_CORECONFIG_PATH
-        canonical = path.with_name("CoreConfig_config.xml")
-        try:
-            if path.name == "CoreConfig.xml" and canonical.exists():
-                path = canonical
-            tree = await asyncio.to_thread(ElementTree.parse, path)  # nosec B314
-        except (OSError, ElementTree.ParseError):
-            raise self.error(502, "peer_readback_failed", "Cannot read local TAK federation configuration") from None
+        # Marti reports live groups but collapses names. Saved identities expose duplicates after rotation.
+        tree = await self.read_core_config()
         federation = tree.find(f"{CORE_CONFIG_NS}federation")
         if federation is None:
             raise self.error(502, "peer_readback_failed", "Missing local TAK federation configuration")
@@ -198,6 +216,7 @@ class FederationOperation:
             for item in federation.findall(f"{CORE_CONFIG_NS}federate")
             if item.get("name", "").partition(":")[0].lower() == host
         ]
+        # A newly created live record can precede its first save.
         if persisted and persisted != [(identifier, details["name"])]:
             raise self.error(
                 409, "peer_identity_conflict", "Saved TAK federate identity conflicts with live configuration"
@@ -216,21 +235,21 @@ class FederationOperation:
 
     async def trust(self, pem: bytes, fingerprint: str, direction: TrustDirection) -> dict[str, Any]:
         """Add only missing trust and group directions, then verify visible state."""
-        changed = False
-        self.stage = "upload_ca"
-        if not await self.has_ca(fingerprint):
+        requested = set(PEER_GROUPS) if direction == "BOTH" else {direction}
+        installed = await self.has_ca(fingerprint)
+        self.stage = "groups"
+        # CA group associations live in CoreConfig and can outlast the truststore entry.
+        current = await self.allowed_directions(fingerprint, requested)
+        await self.check_peer_groups(pem, requested)
+        if not installed:
+            self.stage = "upload_ca"
             self.may_have_changed = True
             await self.rest.federation_request("POST", "federatecertificates", pem=pem)
-            changed = True
-        self.stage = "verify"
-        if not await self.has_ca(fingerprint):
-            raise self.error(502, "ca_readback_failed", "CA was not visible after upload")
+            self.stage = "verify"
+            if not await self.has_ca(fingerprint):
+                raise self.error(502, "ca_readback_failed", "CA was not visible after upload")
+            current = await self.allowed_directions(fingerprint, requested)
         self.stage = "groups"
-        requested = set(PEER_GROUPS) if direction == "BOTH" else {direction}
-        current = await self.directions(fingerprint)
-        if current - requested:
-            raise self.error(409, "groups_conflict", "CA has a default group direction outside the request")
-        await self.check_peer_groups(pem, requested)
         missing = requested - current
         if missing:
             self.may_have_changed = True
@@ -243,17 +262,14 @@ class FederationOperation:
                     "direction": "BOTH" if len(missing) == 2 else next(iter(missing)),
                 },
             )
-            changed = True
         self.stage = "verify"
-        observed = await self.directions(fingerprint)
-        if observed - requested:
-            raise self.error(409, "groups_conflict", "CA has a default group direction outside the request")
+        observed = await self.allowed_directions(fingerprint, requested)
         if observed != requested:
             raise self.error(502, "groups_readback_failed", "CA groups were not visible after update")
         await self.check_peer_groups(pem, requested)
         return {
             "remote_base": self.peer.remote_base,
-            "changed": changed,
+            "changed": not installed or bool(missing),
             "ca_fingerprint": fingerprint,
             "directions": tuple(member for member in PEER_GROUPS if member in observed),
         }

@@ -217,15 +217,45 @@ credentials. It accepts exactly one current PEM intermediate CA smaller than
 1 MiB, with CA basic constraints and signing key usage when present. For a
 development peer, provide an HTTPS CA bundle through ``SSL_CERT_FILE`` containing
 both system roots and the development HTTPS CA. Do not disable verification or
-use the local TAK admin TLS helper for this download. TAK copies the CA group
-defaults when it first creates a federate record. Trust verifies both the CA
-defaults and the configured groups of existing records for that peer. An
-opposite CA grant, a mismatch on an existing record, enabled group mapping or
-an ambiguous peer identity returns 409. Resolve these conflicts in TAK before
-retrying. The trust route leaves the existing groups and peer settings intact.
-It reads the mounted ``TI_TAKCL_CORECONFIG_PATH`` to detect duplicate peer
-records hidden by Marti's name-based listing. If the configured path is
-``CoreConfig.xml``, it uses the saved ``CoreConfig_config.xml`` when present.
+use the local TAK admin TLS helper for this download.
+
+Upgrading existing federations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Omitting ``direction`` still requests ``BOTH``. Trust now checks the
+requested CA's default grants and the peer's existing live groups before its
+first write, including when a peer rotates its CA. TAK copies CA group defaults
+when it creates a peer record, so changing those defaults leaves existing peer
+groups as they were. The trust operation preserves those settings and checks
+again after applying a change. The dialing deployment remains independent of
+the requested direction.
+
+Resolve a 409 conflict in TAK before retrying.
+
+* ``groups_conflict`` means an existing CA grant includes a direction outside
+  the request, even if the CA certificate was removed from the truststore.
+* ``peer_groups_conflict`` means a peer record has different default directions,
+  or its group mapping is enabled or unverified.
+* ``peer_identity_conflict`` means TAK's live or saved peer identity is ambiguous,
+  such as duplicate records left by a certificate rotation.
+* ``trust_required`` means outgoing setup needs the peer CA and at least one
+  default grant. ``outgoing_conflict`` means an existing outgoing definition is
+  incompatible or ambiguous. ``tak_conflict`` means Marti rejected a conflict.
+
+A 502 indicates unavailable or unverifiable state.
+
+* ``peer_readback_failed`` means the mounted CoreConfig is unreadable, remains
+  malformed after one retry, or lacks its federation section. The trust
+  operation uses it to detect duplicate peer records hidden by Marti's
+  name-based listing. If ``TI_TAKCL_CORECONFIG_PATH`` points to
+  ``CoreConfig.xml``, the saved ``CoreConfig_config.xml`` takes precedence
+  when present.
+* ``ca_readback_failed``, ``groups_readback_failed`` and
+  ``outgoing_readback_failed`` mean the expected local configuration could
+  not be verified after attempted setup.
+* ``federation_upstream_error`` means the peer CA or a response from Marti
+  could not be validated. ``tak_error`` means Marti rejected a request or
+  returned an HTTP error.
 
 Two-peer one-way acceptance
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
