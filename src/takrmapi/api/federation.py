@@ -53,6 +53,7 @@ async def run_federation(
 ) -> dict[str, Any]:
     """Audit the result of each authenticated federation operation."""
     action = "outgoing" if outgoing else "trust"
+    direction_suffix = "" if outgoing else f" direction={direction}"
     stage = "authorize"
     operation = None
     try:
@@ -65,26 +66,29 @@ async def run_federation(
         if isinstance(exc.detail, dict):
             stage = exc.detail.get("stage", stage)
         LOGGER.audit(  # type: ignore[attr-defined]
-            "Federation action=%s peer=%s result=failed status=%s stage=%s",
+            "Federation action=%s peer=%s result=failed status=%s stage=%s%s",
             action,
             peer.remote_base,
             exc.status_code,
             stage,
+            direction_suffix,
         )
         raise
     except Exception:
         LOGGER.audit(  # type: ignore[attr-defined]
-            "Federation action=%s peer=%s result=failed status=500 stage=%s",
+            "Federation action=%s peer=%s result=failed status=500 stage=%s%s",
             action,
             peer.remote_base,
             operation.stage if operation else stage,
+            direction_suffix,
         )
         raise
     LOGGER.audit(  # type: ignore[attr-defined]
-        "Federation action=%s peer=%s result=success changed=%s",
+        "Federation action=%s peer=%s result=success changed=%s%s",
         action,
         peer.remote_base,
         result["changed"],
+        direction_suffix,
     )
     return result
 
