@@ -4,7 +4,7 @@ on:
 
 # Remember to change TAK_RELEASE also in push_to_main.yml
 env:
-  TAK_RELEASE: 5.8-RELEASE-69
+  TAK_RELEASE: 5.9-RELEASE-24
 
 jobs:
   pre-commit:
@@ -81,6 +81,17 @@ jobs:
           submodules: recursive
       - name: Build production target
         run: docker build --target production -t takrmapi:production .
+      - name: Load the TAK Server JAR with PyJNIus
+        run: |
+          docker run --rm -i --entrypoint python takrmapi:production - <<'PY'
+          import jnius_config
+
+          jnius_config.set_classpath("/opt/tak/utils/UserManager.jar")
+          from jnius import autoclass
+
+          loader = autoclass("java.lang.ClassLoader").getSystemClassLoader()
+          loader.loadClass("com.bbn.marti.test.shared.data.servers.CLIImmutableServerProfiles")
+          PY
 
   publish:
     name: Publish Docker image
@@ -99,8 +110,6 @@ jobs:
           product: tak
           component: integration
           extra-tag: tak${{ env.TAK_RELEASE }}
-          build-args: |
-            TAKSERVER_IMAGE=ghcr.io/pvarki/tak-server:${{ env.TAK_RELEASE }}
           dockerhub-username: ${{ vars.DOCKERHUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
