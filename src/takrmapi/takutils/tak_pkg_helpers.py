@@ -12,6 +12,7 @@ import asyncio
 import os
 import re
 import shutil
+import zipfile
 from fastapi import HTTPException
 from jinja2 import Template
 
@@ -29,6 +30,7 @@ KEYPAIR_TIMEOUT = env_float("TAK_RMAPI_KEYPAIR_TIMEOUT", 5.0, max_value=600.0)
 CA_P12_RE = re.compile(r"[\w.\-/]*rasenmaeher_ca-public\.p12")
 # Same for the users own certificate, the callsign is the part we can count on
 CLIENT_P12_RE_TPL = r"[\w.\-/]*{}\.p12"
+ZIP_ENTRY_RE = re.compile(r'zipEntry="([^"]+)"')
 
 
 @dataclass
@@ -74,6 +76,29 @@ def resolve_package_member(root: Path, relative: Path) -> Path:
         return candidate
     except (OSError, RuntimeError, ValueError):
         raise HTTPException(status_code=404, detail="Package path not found") from None
+
+
+def package_zip_order(folder: Path) -> List[Path]:
+    """Entries of a package folder: the directories, then the files the manifest lists in its order, the rest sorted.
+
+    The directories come first and parents before their children, as shutil.make_archive writes them.
+    Some clients read the zip in order instead of following the manifest: TAKX takes only the first
+    .pref entry, so the certificates and server.pref must come before any other preferences.
+    """
+    entries = sorted(path.relative_to(folder) for path in folder.rglob("*"))
+    directories = [path for path in entries if (folder / path).is_dir()]
+    files = [path for path in entries if (folder / path).is_file()]
+    manifest = folder / "MANIFEST" / "manifest.xml"
+    listed = ZIP_ENTRY_RE.findall(manifest.read_text(encoding="utf-8")) if manifest.is_file() else []
+    rank = {Path(entry): index for index, entry in enumerate(dict.fromkeys(listed))}
+    return directories + sorted(files, key=lambda path: (rank.get(path, len(rank)), path.as_posix()))
+
+
+def write_package_zip(folder: Path, target: Path) -> None:
+    """Zip the package folder into target with the entries shutil.make_archive writes, in package_zip_order"""
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as package:
+        for relative in package_zip_order(folder):
+            package.write(folder / relative, relative.as_posix())
 
 
 @dataclass
@@ -381,9 +406,11 @@ class TAKPackageZip:
                 v=template_user_vars,
             )
 
-    async def zip_folder_content(self, zipfile: str, tmp_folder: str) -> None:
-        """Zip folder content"""
-        await asyncio.get_running_loop().run_in_executor(None, shutil.make_archive, zipfile, "zip", tmp_folder)
+    async def zip_folder_content(self, zip_base: str, tmp_folder: str) -> None:
+        """Zip folder content into zip_base.zip"""
+        await asyncio.get_running_loop().run_in_executor(
+            None, write_package_zip, Path(tmp_folder), Path(f"{zip_base}.zip")
+        )
 
     async def tak_missionpackage_extras(self, manifest_file: Path, tmp_folder: Path) -> None:
         """Check if there is some extra that needs to be done defined in the manifest"""
