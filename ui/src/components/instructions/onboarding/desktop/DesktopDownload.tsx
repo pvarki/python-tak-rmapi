@@ -1,12 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
+import { TAKX_GUIDE } from "@/components/instructions/takx/takxGuide";
 import { TakxDownload } from "@/components/TakxDownload";
 import { Button } from "@/components/ui/button";
+import { ZipButton } from "@/components/ZipButton";
+import type { DesktopOs } from "@/lib/detectPlatform";
 
-export const WindowsTakxDownload = () => <TakxDownload os="windows" />;
+/** The TAKX installer and the client package, as on the front page. */
+const TakxFiles = ({ os }: { os: DesktopOs }) => (
+  <div className="space-y-4">
+    <TakxDownload os={os} />
+    <ZipButton zipVariant={TAKX_GUIDE.packageVariant} className="p-2" />
+  </div>
+);
 
-export const LinuxTakxDownload = () => <TakxDownload os="linux" />;
+export const WindowsTakxDownload = () => <TakxFiles os="windows" />;
+
+export const LinuxTakxDownload = () => <TakxFiles os="linux" />;
 
 export const WintakInstructionsLink = () => {
   const { t } = useTranslation("tak");

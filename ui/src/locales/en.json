@@ -14,17 +14,88 @@
       }
     },
     "takx": {
+      "connect": {
+        "callsign": {
+          "text_1": "Set your callsign before you import the package. The package does not set it, so TAKX would otherwise join the server under a random name it picks itself.",
+          "text_2": "Click the menu button (three lines) to the left of <bold>Home</bold> and choose <bold>Settings</bold>.",
+          "text_3": "Click <bold>My Preferences</bold>.",
+          "text_4": "Click <bold>My Callsign</bold>, type <bold>{{callsign}}</bold> exactly as it is in Deploy App and click <bold>OK</bold>. You can set your team colour and role on the same page.",
+          "title": "Set your callsign"
+        },
+        "check": {
+          "text_1": "Within a few seconds a green bar appears at the left end of the server row: TAKX is connected. The <bold>TAK Network Status</bold> icon at the bottom right also turns green.",
+          "text_2": "<bold>Home</bold> > <bold>Contacts</bold> lists the other users on the server.",
+          "text_3": "TAKX does not reconnect by itself after a restart. To connect again, open <bold>TAK Servers</bold> and click the button with two small computers on the server row, just left of the pencil. Its tooltip reads <bold>Connect</bold>.",
+          "title": "Check the connection"
+        },
+        "import": {
+          "text_1": "On the <bold>Home</bold> tab, click <bold>TAK Servers</bold>, and then <bold>Import</bold> in the panel that opens.",
+          "text_2": "Pick your client package (its name ends in <bold>_atak.zip</bold>) and click <bold>Import</bold>.",
+          "title": "Import the package"
+        },
+        "package": {
+          "text_1": "Download your client package. It contains your own certificate, so do not share it.",
+          "title": "Download your client package"
+        },
+        "start": {
+          "linux": "Use the desktop icon, or run <code>TAKX</code> in a terminal. Start it as yourself, not with sudo.",
+          "text_1": "Start TAKX. The first start can take a few minutes. TAKX opens on a globe; there is no setup wizard.",
+          "title": "Start TAKX"
+        },
+        "title": "Connect to the server"
+      },
+      "datasync": {
+        "open": {
+          "text_1": "Data Sync is behind the small arrow to the right of <bold>Data Pack</bold>. Click the arrow and choose <bold>Data Sync</bold>. The panel lists the feeds on the server.",
+          "title": "Open Data Sync"
+        },
+        "subscribe": {
+          "text_1": "Click the download button (a cloud) next to the feed you were told to use, for example <bold>RECON</bold>.",
+          "text_2": "Click <bold>Download and stay synced</bold>.",
+          "text_3": "The feed now has a green button that opens its details: the feed's map items, files and logs.",
+          "text_4": "Do not click the bin button next to a feed. TAKX 5.9 has no button for leaving a feed, and the bin may delete the feed from the server for everyone.",
+          "title": "Join a feed"
+        },
+        "title": "Data Sync"
+      },
       "install": {
         "download": {
-          "text": "Download the TAKX installer and your client package. TAKX uses the same client package as ATAK.",
-          "title": "Download the files"
+          "text_1": "Download the TAKX installer for your computer. It includes the Java that TAKX needs, so you do not have to install Java yourself.",
+          "title": "Download the installer"
         },
         "run": {
-          "linux": "Run the downloaded installer.",
+          "linux_1": "TAKX for Linux runs only on 64-bit Intel and AMD computers (x86_64). The installer must run as root. Open a terminal in the folder you downloaded it to and run:",
+          "linux_2": "<code>chmod +x takx-unix-*.sh</code>",
+          "linux_3": "<code>sudo ./takx-unix-*.sh</code>",
+          "linux_4": "The installer asks how powerful the computer's graphics are: choose <bold>SMALL</bold> for most laptops and <bold>MEDIUM</bold> for desktops.",
+          "linux_5": "Click <bold>Next</bold> through the other screens without changing their default choices, then click <bold>Install</bold>. When you see <bold>Completing the TAKX Setup Wizard</bold>, click <bold>Finish</bold>.",
+          "linux_6": "<bold>Use TAKX only on a computer that no one else uses.</bold> The installer lets every user of the computer change the TAKX files, and once you have imported your package, other users can read your certificate.",
           "title": "Run the installer",
-          "windows": "Run the downloaded installer."
+          "windows_1": "Double-click the installer you downloaded. You need administrator rights on the computer.",
+          "windows_2": "Windows may warn you about the file or ask whether the installer may make changes to your device. Continue only if the publisher it shows is <bold>PLANNED SYSTEMS INTERNATIONAL, INC.</bold> On a Microsoft Defender SmartScreen warning, click <bold>More info</bold> to see the publisher, then <bold>Run anyway</bold>. If the publisher is different or unknown, do not run the file and tell your administrator.",
+          "windows_3": "The installer asks how powerful the computer's graphics are: choose <bold>SMALL</bold> for most laptops and <bold>MEDIUM</bold> for desktops. Keep the other default choices. The installer may also install the Microsoft Visual C++ Redistributable and ask you to accept its licence.",
+          "windows_4": "When Windows asks whether TAKX may use networks, allow it. Otherwise TAKX cannot reach the server."
         },
         "title": "Install TAKX"
+      },
+      "settings": {
+        "location": {
+          "text_1": "A computer has no GPS, so the map reads <bold>NO GPS</bold> at the bottom right. Set your position by hand so that others can see where you are.",
+          "text_2": "Go to <bold>Settings</bold> > <bold>My Preferences</bold> > <bold>Location Preferences</bold>, choose <bold>Fixed Location</bold> under <bold>Select a Location Provider</bold> and click the <bold>Configure...</bold> button next to it.",
+          "text_3": "Type your position in decimal degrees, DM, DMS or MGRS and click <bold>OK</bold>.",
+          "text_4": "The box at the bottom right now shows your callsign and your position in MGRS.",
+          "title": "Set your position"
+        },
+        "maps": {
+          "text_1": "<bold>Home</bold> > <bold>Maps & Favorites</bold> lists the map layers. TAKX starts with <bold>USGS Imagery</bold>.",
+          "text_2": "TAKX does not use the map sources in the client package.",
+          "title": "Map"
+        },
+        "title": "Position and settings",
+        "units": {
+          "text_1": "TAKX shows MGRS coordinates and metric units by default, so there is nothing to change. You can check them in <bold>Settings</bold> > <bold>Display Preferences</bold> > <bold>Unit Display Format Preferences</bold>.",
+          "title": "Coordinates and units"
+        }
       }
     }
   },
@@ -135,12 +206,25 @@
     "step": "Step",
     "takx": {
       "steps": {
+        "callsign": {
+          "description": "Set your callsign before you import the package: menu button (1) > Settings (2) > My Preferences (3) > My Callsign (4). Type {{callsign}} exactly as in Deploy App.",
+          "title": "Set your callsign"
+        },
+        "data-sync": {
+          "description": "Click the arrow next to Data Pack (1) and choose Data Sync (2). Click the download button of the feed you were told to use, for example RECON (3), and then Download and stay synced (4).",
+          "title": "Data Sync"
+        },
         "download": {
-          "description": "Download the TAKX installer and install TAKX. The instructions on this page show you how.",
-          "title": "Download TAKX"
+          "linux": "Check that the platform is TAKX (Linux) (1). Download the TAKX installer (2) and your client package (3). Make the installer executable and run it with sudo. The full guide is behind Open instructions (4).",
+          "title": "Download TAKX",
+          "windows": "Check that the platform is TAKX / WinTAK (Windows) (1). Download the TAKX installer (2) and your client package (3), then run the installer. The full guide is behind Open instructions (4)."
+        },
+        "import": {
+          "description": "Click TAK Servers (1) on the Home tab and then Import (2). Pick your package and click Import (3). A green bar (4) means TAKX is connected. After a restart, click the button with two small computers on the server row (tooltip Connect).",
+          "title": "Import the package"
         },
         "wintak": {
-          "description": "WinTAK uses the same client package as TAKX. It has its own instructions:",
+          "description": "WinTAK uses the same client package as TAKX (1). Get WinTAK itself from the location you have been told to use. Its instructions open here (2):",
           "title": "Prefer WinTAK?"
         }
       }

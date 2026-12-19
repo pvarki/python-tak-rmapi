@@ -34,7 +34,7 @@ const plainText = (text: string) => text.replace(/<\/?[a-z]+>/g, "");
 const TRANS_COMPONENTS = {
   bold: <span className="font-semibold" />,
   italic: <em />,
-  code: <code />,
+  code: <code className="rounded bg-muted px-2 py-1" />,
 };
 
 interface StepBodyProps extends WidgetContext {

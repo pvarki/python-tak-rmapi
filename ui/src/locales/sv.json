@@ -14,17 +14,88 @@
       }
     },
     "takx": {
+      "connect": {
+        "callsign": {
+          "text_1": "Ange din anropssignal innan du importerar paketet. Paketet ställer inte in den, så annars skulle TAKX ansluta till servern under ett slumpmässigt namn som den väljer själv.",
+          "text_2": "Klicka på menyknappen (tre streck) till vänster om <bold>Home</bold> och välj <bold>Settings</bold>.",
+          "text_3": "Klicka på <bold>My Preferences</bold>.",
+          "text_4": "Klicka på <bold>My Callsign</bold>, skriv <bold>{{callsign}}</bold> exakt som i Deploy App och klicka på <bold>OK</bold>. På samma sida kan du ange ditt lags färg och din roll.",
+          "title": "Ange din anropssignal"
+        },
+        "check": {
+          "text_1": "Inom några sekunder visas en grön stapel längst till vänster på serverraden: TAKX är anslutet. Ikonen <bold>TAK Network Status</bold> nere till höger blir också grön.",
+          "text_2": "<bold>Home</bold> > <bold>Contacts</bold> visar de andra användarna på servern.",
+          "text_3": "TAKX ansluter inte igen av sig självt efter en omstart. Anslut igen genom att öppna <bold>TAK Servers</bold> och klicka på knappen med två små datorer på serverraden, precis till vänster om pennan. När du håller muspekaren över knappen visas <bold>Connect</bold>.",
+          "title": "Kontrollera anslutningen"
+        },
+        "import": {
+          "text_1": "Klicka på <bold>TAK Servers</bold> på fliken <bold>Home</bold> och sedan på <bold>Import</bold> i panelen som öppnas.",
+          "text_2": "Välj ditt klientpaket (namnet slutar på <bold>_atak.zip</bold>) och klicka på <bold>Import</bold>.",
+          "title": "Importera paketet"
+        },
+        "package": {
+          "text_1": "Ladda ner ditt klientpaket. Paketet innehåller ditt eget certifikat, så dela det inte med någon.",
+          "title": "Ladda ner ditt klientpaket"
+        },
+        "start": {
+          "linux": "Använd skrivbordsikonen eller kör <code>TAKX</code> i en terminal. Starta det som din egen användare, inte med sudo.",
+          "text_1": "Starta TAKX. Den första starten kan ta några minuter. TAKX öppnas med en jordglob, och det finns ingen installationsguide.",
+          "title": "Starta TAKX"
+        },
+        "title": "Anslut till servern"
+      },
+      "datasync": {
+        "open": {
+          "text_1": "Data Sync finns bakom den lilla pilen till höger om <bold>Data Pack</bold>. Klicka på pilen och välj <bold>Data Sync</bold>. Panelen visar serverns flöden.",
+          "title": "Öppna Data Sync"
+        },
+        "subscribe": {
+          "text_1": "Klicka på nedladdningsknappen (ett moln) bredvid det flöde du har blivit anvisad, till exempel <bold>RECON</bold>.",
+          "text_2": "Klicka på <bold>Download and stay synced</bold>.",
+          "text_3": "Flödet har nu en grön knapp som öppnar dess detaljer: flödets kartobjekt, filer och loggar.",
+          "text_4": "Klicka inte på papperskorgen bredvid ett flöde. TAKX 5.9 har ingen knapp för att lämna ett flöde, och papperskorgen kan ta bort flödet från servern för alla.",
+          "title": "Gå med i ett flöde"
+        },
+        "title": "Data Sync"
+      },
       "install": {
         "download": {
-          "text": "Ladda ner TAKX-installationsprogrammet och ditt klientpaket. TAKX använder samma klientpaket som ATAK.",
-          "title": "Ladda ner filerna"
+          "text_1": "Ladda ner installationsprogrammet för TAKX till din dator. Det innehåller den Java som TAKX behöver, så du behöver inte installera Java själv.",
+          "title": "Ladda ner installationsprogrammet"
         },
         "run": {
-          "linux": "Kör det nedladdade installationsprogrammet.",
+          "linux_1": "TAKX för Linux fungerar bara på 64-bitars Intel- och AMD-datorer (x86_64). Installationsprogrammet måste köras som root. Öppna en terminal i mappen dit du laddade ner det och kör:",
+          "linux_2": "<code>chmod +x takx-unix-*.sh</code>",
+          "linux_3": "<code>sudo ./takx-unix-*.sh</code>",
+          "linux_4": "Installationsprogrammet frågar hur kraftfull datorns grafik är: välj <bold>SMALL</bold> för de flesta bärbara datorer och <bold>MEDIUM</bold> för stationära.",
+          "linux_5": "Gå igenom de övriga vyerna med <bold>Next</bold> utan att ändra standardvalen och klicka sedan på <bold>Install</bold>. När du ser <bold>Completing the TAKX Setup Wizard</bold> klickar du på <bold>Finish</bold>.",
+          "linux_6": "<bold>Använd TAKX bara på en dator som ingen annan använder.</bold> Installationsprogrammet ger alla datorns användare rätt att ändra TAKX-filerna, och när du har importerat ditt paket kan andra användare läsa ditt certifikat.",
           "title": "Kör installationsprogrammet",
-          "windows": "Kör det nedladdade installationsprogrammet."
+          "windows_1": "Dubbelklicka på installationsprogrammet du laddade ner. Du behöver administratörsrättigheter på datorn.",
+          "windows_2": "Windows kan varna för filen eller fråga om installationsprogrammet får göra ändringar på din enhet. Fortsätt bara om utgivaren som visas är <bold>PLANNED SYSTEMS INTERNATIONAL, INC.</bold> Om Microsoft Defender SmartScreen varnar ser du utgivaren när du väljer <bold>Mer information</bold>; välj sedan <bold>Kör ändå</bold>. Om utgivaren är en annan eller okänd ska du inte köra filen utan meddela administratören.",
+          "windows_3": "Installationsprogrammet frågar hur kraftfull datorns grafik är: välj <bold>SMALL</bold> för de flesta bärbara datorer och <bold>MEDIUM</bold> för stationära. Behåll övriga standardval. Installationsprogrammet kan också installera Microsoft Visual C++ Redistributable och be dig godkänna dess licens.",
+          "windows_4": "När Windows frågar om TAKX får använda nätverk tillåter du det. Annars når TAKX inte servern."
         },
         "title": "Installera TAKX"
+      },
+      "settings": {
+        "location": {
+          "text_1": "En dator har ingen GPS, så kartan visar <bold>NO GPS</bold> nere till höger. Ange din position för hand så att andra ser var du är.",
+          "text_2": "Gå till <bold>Settings</bold> > <bold>My Preferences</bold> > <bold>Location Preferences</bold>, välj <bold>Fixed Location</bold> under <bold>Select a Location Provider</bold> och klicka på knappen <bold>Configure...</bold> bredvid.",
+          "text_3": "Skriv din position i decimalgrader, DM, DMS eller MGRS och klicka på <bold>OK</bold>.",
+          "text_4": "Rutan nere till höger visar nu din anropssignal och din position i MGRS.",
+          "title": "Ange din position"
+        },
+        "maps": {
+          "text_1": "<bold>Home</bold> > <bold>Maps & Favorites</bold> visar kartlagren. TAKX börjar med <bold>USGS Imagery</bold>.",
+          "text_2": "TAKX använder inte kartkällorna i klientpaketet.",
+          "title": "Karta"
+        },
+        "title": "Position och inställningar",
+        "units": {
+          "text_1": "TAKX visar MGRS-koordinater och metriska enheter som standard, så du behöver inte ändra något. Du kan kontrollera dem under <bold>Settings</bold> > <bold>Display Preferences</bold> > <bold>Unit Display Format Preferences</bold>.",
+          "title": "Koordinater och enheter"
+        }
       }
     }
   },
@@ -135,12 +206,25 @@
     "step": "Steg",
     "takx": {
       "steps": {
+        "callsign": {
+          "description": "Ange din anropssignal innan du importerar paketet: menyknappen (1) > Settings (2) > My Preferences (3) > My Callsign (4). Skriv {{callsign}} exakt som i Deploy App.",
+          "title": "Ange din anropssignal"
+        },
+        "data-sync": {
+          "description": "Klicka på pilen bredvid Data Pack (1) och välj Data Sync (2). Klicka på nedladdningsknappen för det flöde du har blivit anvisad, till exempel RECON (3), och sedan på Download and stay synced (4).",
+          "title": "Data Sync"
+        },
         "download": {
-          "description": "Ladda ner TAKX-installationsprogrammet och installera TAKX. Instruktionerna på den här sidan visar hur.",
-          "title": "Ladda ner TAKX"
+          "linux": "Kontrollera att plattformen är TAKX (Linux) (1). Ladda ner TAKX-installationsprogrammet (2) och ditt klientpaket (3). Gör installationsprogrammet körbart och kör det med sudo. Hela guiden öppnas med Öppna instruktioner (4).",
+          "title": "Ladda ner TAKX",
+          "windows": "Kontrollera att plattformen är TAKX / WinTAK (Windows) (1). Ladda ner TAKX-installationsprogrammet (2) och ditt klientpaket (3) och kör sedan installationsprogrammet. Hela guiden öppnas med Öppna instruktioner (4)."
+        },
+        "import": {
+          "description": "Klicka på TAK Servers (1) på fliken Home och sedan på Import (2). Välj ditt paket och klicka på Import (3). En grön stapel (4) betyder att TAKX är anslutet. Efter en omstart klickar du på knappen med två små datorer på serverraden (Connect).",
+          "title": "Importera paketet"
         },
         "wintak": {
-          "description": "WinTAK använder samma klientpaket som TAKX. Det har egna instruktioner:",
+          "description": "WinTAK använder samma klientpaket som TAKX (1). Själva WinTAK hämtar du från den plats du har blivit anvisad. Dess instruktioner öppnas här (2):",
           "title": "Föredrar du WinTAK?"
         }
       }
