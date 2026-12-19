@@ -5,14 +5,14 @@
         "file": {
           "text_1": "Importera då paketet från en fil. Ladda ner ditt klientpaket till din iPhone. Paketet innehåller ditt eget certifikat, så dela det inte med någon.",
           "text_2": "Safari sparar paketet i mappen <bold>Hämtade filer</bold> i appen Filer.",
-          "text_3": "Håll fingret på paketet i appen Filer, tryck på <bold>Dela</bold> och välj <bold>TAK Aware</bold>. Tryck inte bara på zip-filen: då packar Filer upp den, och TAK Aware behöver själva zip-filen.",
+          "text_3": "Håll fingret på paketet i appen Filer, tryck på <bold>Dela</bold> och välj <bold>TAK Aware</bold>. Tryck inte bara på zip-filen. Då packar Filer upp den, och TAK Aware behöver själva zip-filen.",
           "text_4": "TAK Aware öppnas och visar två meddelanden: <bold>Pref file imported with errors</bold>, som är väntat, och <bold>Data package processed successfully!</bold> Tryck på <bold>OK</bold> i båda.",
           "title": "Om länken inte fungerar"
         },
         "link": {
           "text_1": "Gör det här på din iPhone. Tryck på <bold>Öppna ditt paket i TAK Aware</bold>:",
           "text_2": "Tryck på <bold>Öppna TAK Aware</bold> i fönstret som öppnas. När Safari frågar om sidan ska öppnas i TAK Aware trycker du på <bold>Öppna</bold>. Om Safari föreslår en annan app, till exempel iTAK, trycker du på <bold>Avbryt</bold> och importerar paketet från en fil i stället.",
-          "text_3": "TAK Aware importerar ditt paket och visar två meddelanden. Tryck på <bold>OK</bold> i båda. Det första, <bold>Pref file imported with errors</bold>, är väntat: TAK Aware hoppar över inställningar som bara ATAK använder. I det andra står det <bold>Data package processed successfully!</bold>",
+          "text_3": "TAK Aware importerar ditt paket och visar två meddelanden. Tryck på <bold>OK</bold> i båda. Det första, <bold>Pref file imported with errors</bold>, är väntat. TAK Aware hoppar över inställningar som bara ATAK använder. I det andra står det <bold>Data package processed successfully!</bold>",
           "text_4": "Länken fungerar i 5 minuter. Om den har slutat fungera trycker du på <bold>Öppna ditt paket i TAK Aware</bold> igen.",
           "title": "Öppna paketet i TAK Aware"
         },
@@ -81,7 +81,7 @@
           "title": "Ange din anropssignal"
         },
         "check": {
-          "text_1": "Inom några sekunder visas en grön stapel längst till vänster på serverraden: TAKX är anslutet. Ikonen <bold>TAK Network Status</bold> nere till höger blir också grön.",
+          "text_1": "Inom några sekunder visas en grön stapel längst till vänster på serverraden. TAKX är nu anslutet. Ikonen <bold>TAK Network Status</bold> nere till höger blir också grön.",
           "text_2": "<bold>Home</bold> > <bold>Contacts</bold> visar de andra användarna på servern.",
           "text_3": "TAKX ansluter inte igen av sig självt efter en omstart. Anslut igen genom att öppna <bold>TAK Servers</bold> och klicka på knappen med två små datorer på serverraden, precis till vänster om pennan. När du håller muspekaren över knappen visas <bold>Connect</bold>.",
           "title": "Kontrollera anslutningen"
@@ -110,7 +110,7 @@
         "subscribe": {
           "text_1": "Klicka på nedladdningsknappen (ett moln) bredvid det flöde du har blivit anvisad, till exempel <bold>RECON</bold>.",
           "text_2": "Klicka på <bold>Download and stay synced</bold>.",
-          "text_3": "Flödet har nu en grön knapp som öppnar dess detaljer: flödets kartobjekt, filer och loggar.",
+          "text_3": "Flödet har nu en grön knapp. Den öppnar flödets kartobjekt, filer och loggar.",
           "text_4": "Klicka inte på papperskorgen bredvid ett flöde. TAKX 5.9 har ingen knapp för att lämna ett flöde, och papperskorgen kan ta bort flödet från servern för alla.",
           "title": "Gå med i ett flöde"
         },
@@ -125,13 +125,13 @@
           "linux_1": "TAKX för Linux fungerar bara på 64-bitars Intel- och AMD-datorer (x86_64). Installationsprogrammet måste köras som root. Öppna en terminal i mappen dit du laddade ner det och kör:",
           "linux_2": "<code>chmod +x takx-unix-*.sh</code>",
           "linux_3": "<code>sudo ./takx-unix-*.sh</code>",
-          "linux_4": "Installationsprogrammet frågar hur kraftfull datorns grafik är: välj <bold>SMALL</bold> för de flesta bärbara datorer och <bold>MEDIUM</bold> för stationära.",
+          "linux_4": "Installationsprogrammet frågar hur kraftfull datorns grafik är. Välj <bold>SMALL</bold> för de flesta bärbara datorer och <bold>MEDIUM</bold> för stationära.",
           "linux_5": "Gå igenom de övriga vyerna med <bold>Next</bold> utan att ändra standardvalen och klicka sedan på <bold>Install</bold>. När du ser <bold>Completing the TAKX Setup Wizard</bold> klickar du på <bold>Finish</bold>.",
           "linux_6": "<bold>Använd TAKX bara på en dator som ingen annan använder.</bold> Installationsprogrammet ger alla datorns användare rätt att ändra TAKX-filerna, och när du har importerat ditt paket kan andra användare läsa ditt certifikat.",
           "title": "Kör installationsprogrammet",
           "windows_1": "Dubbelklicka på installationsprogrammet du laddade ner. Du behöver administratörsrättigheter på datorn.",
-          "windows_2": "Windows kan varna för filen eller fråga om installationsprogrammet får göra ändringar på din enhet. Fortsätt bara om utgivaren som visas är <bold>PLANNED SYSTEMS INTERNATIONAL, INC.</bold> Om Microsoft Defender SmartScreen varnar ser du utgivaren när du väljer <bold>Mer information</bold>; välj sedan <bold>Kör ändå</bold>. Om utgivaren är en annan eller okänd ska du inte köra filen utan meddela administratören.",
-          "windows_3": "Installationsprogrammet frågar hur kraftfull datorns grafik är: välj <bold>SMALL</bold> för de flesta bärbara datorer och <bold>MEDIUM</bold> för stationära. Behåll övriga standardval. Installationsprogrammet kan också installera Microsoft Visual C++ Redistributable och be dig godkänna dess licens.",
+          "windows_2": "Windows kan varna för filen eller fråga om installationsprogrammet får göra ändringar på din enhet. Fortsätt bara om utgivaren som visas är <bold>PLANNED SYSTEMS INTERNATIONAL, INC.</bold> Om Microsoft Defender SmartScreen varnar ser du utgivaren när du väljer <bold>Mer information</bold>. Välj sedan <bold>Kör ändå</bold>. Om utgivaren är en annan eller okänd ska du inte köra filen utan meddela administratören.",
+          "windows_3": "Installationsprogrammet frågar hur kraftfull datorns grafik är. Välj <bold>SMALL</bold> för de flesta bärbara datorer och <bold>MEDIUM</bold> för stationära. Behåll övriga standardval. Installationsprogrammet kan också installera Microsoft Visual C++ Redistributable och be dig godkänna dess licens.",
           "windows_4": "När Windows frågar om TAKX får använda nätverk tillåter du det. Annars når TAKX inte servern."
         },
         "title": "Installera TAKX"
@@ -226,7 +226,7 @@
           "title": "Data Sync"
         },
         "takaware-open": {
-          "description": "Kontrollera att plattformen är TAK Aware (1). Tryck på Öppna ditt paket i TAK Aware (2) här eller på sidan, sedan på Öppna TAK Aware (3) och på Öppna när Safari frågar. TAK Aware importerar ditt paket och visar två meddelanden: tryck på OK i båda (4).",
+          "description": "Kontrollera att plattformen är TAK Aware (1). Tryck på Öppna ditt paket i TAK Aware (2) här eller på sidan, sedan på Öppna TAK Aware (3) och på Öppna när Safari frågar. TAK Aware importerar ditt paket och visar två meddelanden. Tryck på OK i båda (4).",
           "title": "Öppna ditt paket i TAK Aware"
         },
         "takaware-setup": {
@@ -244,7 +244,7 @@
     "takx": {
       "steps": {
         "callsign": {
-          "description": "Ange din anropssignal innan du importerar paketet: menyknappen (1) > Settings (2) > My Preferences (3) > My Callsign (4). Skriv {{callsign}} exakt som i Deploy App.",
+          "description": "Ange din anropssignal innan du importerar paketet. Öppna menyknappen (1) > Settings (2) > My Preferences (3) > My Callsign (4) och skriv {{callsign}} exakt som i Deploy App.",
           "title": "Ange din anropssignal"
         },
         "data-sync": {
@@ -261,7 +261,7 @@
           "title": "Importera paketet"
         },
         "wintak": {
-          "description": "WinTAK använder samma klientpaket som TAKX. Ladda ner WinTAK bredvid TAKX (1); dess guide finns på docs.opendefence.fi (2):",
+          "description": "WinTAK använder samma klientpaket som TAKX. Ladda ner WinTAK bredvid TAKX (1). Dess guide finns på docs.opendefence.fi (2).",
           "title": "Eller använd WinTAK"
         }
       }
@@ -308,7 +308,7 @@
         "step3_desc_2": "Du kommer att få flera notiser om att konfigurationsfiler laddas.",
         "step3_desc_3": "Den initiala konfigurationen är klar.",
         "step3_desc_4": "Kontrollera det nedre högra hörnet för att bekräfta att din serveranslutning är aktiv (grön lampa).",
-        "step3_title": "3. Tryck på Done - inställningar laddas"
+        "step3_title": "3. Tryck på Done. Inställningarna laddas."
       },
       "phase3": {
         "step1_desc_1": "Tryck på de tre linjerna (hamburgermenyn) i det övre högra hörnet.",
@@ -393,7 +393,7 @@
     },
     "ios": {
       "itak": {
-        "description": "iTAK behöver ett eget klientpaket; i TAK Aware använder du paketet ovan. Installera iTAK, ladda ner dess paket och följ iTAK-instruktionerna.",
+        "description": "iTAK behöver ett eget klientpaket. I TAK Aware använder du paketet ovan. Installera iTAK, ladda ner dess paket och följ iTAK-instruktionerna.",
         "open_instructions": "Öppna iTAK-instruktioner",
         "store": "iTAK i App Store",
         "title": "Använder du iTAK?"

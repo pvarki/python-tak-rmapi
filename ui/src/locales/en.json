@@ -5,14 +5,14 @@
         "file": {
           "text_1": "Import the package from a file instead. Download your client package on your iPhone. It contains your own certificate, so do not share it.",
           "text_2": "Safari saves the package in the <bold>Downloads</bold> folder of the Files app.",
-          "text_3": "In Files, touch and hold the package, tap <bold>Share</bold> and choose <bold>TAK Aware</bold>. Do not just tap the zip: Files would unpack it, and TAK Aware needs the zip itself.",
+          "text_3": "In Files, touch and hold the package, tap <bold>Share</bold> and choose <bold>TAK Aware</bold>. Do not just tap the zip. Files would unpack it, and TAK Aware needs the zip itself.",
           "text_4": "TAK Aware opens and shows two messages: <bold>Pref file imported with errors</bold>, which is expected, and <bold>Data package processed successfully!</bold> Tap <bold>OK</bold> on both.",
           "title": "If the link does not work"
         },
         "link": {
           "text_1": "Do this on your iPhone. Tap <bold>Open your package in TAK Aware</bold>:",
           "text_2": "In the window that opens, tap <bold>Open TAK Aware</bold>. When Safari asks whether to open the page in TAK Aware, tap <bold>Open</bold>. If Safari names another app, such as iTAK, tap <bold>Cancel</bold> and import the package from a file instead.",
-          "text_3": "TAK Aware imports your package and shows two messages. Tap <bold>OK</bold> on both. The first, <bold>Pref file imported with errors</bold>, is expected: TAK Aware skips the settings that only ATAK uses. The second reads <bold>Data package processed successfully!</bold>",
+          "text_3": "TAK Aware imports your package and shows two messages. Tap <bold>OK</bold> on both. The first, <bold>Pref file imported with errors</bold>, is expected. TAK Aware skips the settings that only ATAK uses. The second reads <bold>Data package processed successfully!</bold>",
           "text_4": "The link works for 5 minutes. If it has stopped working, tap <bold>Open your package in TAK Aware</bold> again.",
           "title": "Open your package in TAK Aware"
         },
@@ -56,7 +56,7 @@
       "use": {
         "connection": {
           "text_1": "The box at the bottom right of the map reads <bold>CONNECTED</bold> and shows your callsign and position. Other users appear on the map.",
-          "text_2": "The first icon in the row at the top, two people, opens <bold>Contacts</bold>: the users who are online.",
+          "text_2": "The first icon in the row at the top, two people, opens <bold>Contacts</bold>. It lists the users who are online.",
           "title": "Check the connection"
         },
         "settings": {
@@ -81,7 +81,7 @@
           "title": "Set your callsign"
         },
         "check": {
-          "text_1": "Within a few seconds a green bar appears at the left end of the server row: TAKX is connected. The <bold>TAK Network Status</bold> icon at the bottom right also turns green.",
+          "text_1": "Within a few seconds a green bar appears at the left end of the server row. TAKX is now connected. The <bold>TAK Network Status</bold> icon at the bottom right also turns green.",
           "text_2": "<bold>Home</bold> > <bold>Contacts</bold> lists the other users on the server.",
           "text_3": "TAKX does not reconnect by itself after a restart. To connect again, open <bold>TAK Servers</bold> and click the button with two small computers on the server row, just left of the pencil. Its tooltip reads <bold>Connect</bold>.",
           "title": "Check the connection"
@@ -97,7 +97,7 @@
         },
         "start": {
           "linux": "Use the desktop icon, or run <code>TAKX</code> in a terminal. Start it as yourself, not with sudo.",
-          "text_1": "Start TAKX. The first start can take a few minutes. TAKX opens on a globe; there is no setup wizard.",
+          "text_1": "Start TAKX. The first start can take a few minutes. TAKX opens on a globe. It has no setup wizard.",
           "title": "Start TAKX"
         },
         "title": "Connect to the server"
@@ -110,7 +110,7 @@
         "subscribe": {
           "text_1": "Click the download button (a cloud) next to the feed you were told to use, for example <bold>RECON</bold>.",
           "text_2": "Click <bold>Download and stay synced</bold>.",
-          "text_3": "The feed now has a green button that opens its details: the feed's map items, files and logs.",
+          "text_3": "The feed now has a green button. It opens the feed's map items, files and logs.",
           "text_4": "Do not click the bin button next to a feed. TAKX 5.9 has no button for leaving a feed, and the bin may delete the feed from the server for everyone.",
           "title": "Join a feed"
         },
@@ -125,13 +125,13 @@
           "linux_1": "TAKX for Linux runs only on 64-bit Intel and AMD computers (x86_64). The installer must run as root. Open a terminal in the folder you downloaded it to and run:",
           "linux_2": "<code>chmod +x takx-unix-*.sh</code>",
           "linux_3": "<code>sudo ./takx-unix-*.sh</code>",
-          "linux_4": "The installer asks how powerful the computer's graphics are: choose <bold>SMALL</bold> for most laptops and <bold>MEDIUM</bold> for desktops.",
+          "linux_4": "The installer asks how powerful the computer's graphics are. Choose <bold>SMALL</bold> for most laptops and <bold>MEDIUM</bold> for desktops.",
           "linux_5": "Click <bold>Next</bold> through the other screens without changing their default choices, then click <bold>Install</bold>. When you see <bold>Completing the TAKX Setup Wizard</bold>, click <bold>Finish</bold>.",
           "linux_6": "<bold>Use TAKX only on a computer that no one else uses.</bold> The installer lets every user of the computer change the TAKX files, and once you have imported your package, other users can read your certificate.",
           "title": "Run the installer",
           "windows_1": "Double-click the installer you downloaded. You need administrator rights on the computer.",
           "windows_2": "Windows may warn you about the file or ask whether the installer may make changes to your device. Continue only if the publisher it shows is <bold>PLANNED SYSTEMS INTERNATIONAL, INC.</bold> On a Microsoft Defender SmartScreen warning, click <bold>More info</bold> to see the publisher, then <bold>Run anyway</bold>. If the publisher is different or unknown, do not run the file and tell your administrator.",
-          "windows_3": "The installer asks how powerful the computer's graphics are: choose <bold>SMALL</bold> for most laptops and <bold>MEDIUM</bold> for desktops. Keep the other default choices. The installer may also install the Microsoft Visual C++ Redistributable and ask you to accept its licence.",
+          "windows_3": "The installer asks how powerful the computer's graphics are. Choose <bold>SMALL</bold> for most laptops and <bold>MEDIUM</bold> for desktops. Keep the other default choices. The installer may also install the Microsoft Visual C++ Redistributable and ask you to accept its licence.",
           "windows_4": "When Windows asks whether TAKX may use networks, allow it. Otherwise TAKX cannot reach the server."
         },
         "title": "Install TAKX"
@@ -226,7 +226,7 @@
           "title": "Data Sync"
         },
         "takaware-open": {
-          "description": "Check that your platform is TAK Aware (1). Tap Open your package in TAK Aware (2) here or on the page, then Open TAK Aware (3), and Open when Safari asks. TAK Aware imports your package and shows two messages: tap OK on both (4).",
+          "description": "Check that your platform is TAK Aware (1). Tap Open your package in TAK Aware (2) here or on the page, then Open TAK Aware (3), and Open when Safari asks. TAK Aware imports your package and shows two messages. Tap OK on both (4).",
           "title": "Open your package in TAK Aware"
         },
         "takaware-setup": {
@@ -244,7 +244,7 @@
     "takx": {
       "steps": {
         "callsign": {
-          "description": "Set your callsign before you import the package: menu button (1) > Settings (2) > My Preferences (3) > My Callsign (4). Type {{callsign}} exactly as in Deploy App.",
+          "description": "Set your callsign before you import the package. Open the menu button (1) > Settings (2) > My Preferences (3) > My Callsign (4) and type {{callsign}} exactly as in Deploy App.",
           "title": "Set your callsign"
         },
         "data-sync": {
@@ -261,7 +261,7 @@
           "title": "Import the package"
         },
         "wintak": {
-          "description": "WinTAK uses the same client package as TAKX. Download WinTAK next to TAKX (1); its guide is on docs.opendefence.fi (2):",
+          "description": "WinTAK uses the same client package as TAKX. Download WinTAK next to TAKX (1). Its guide is on docs.opendefence.fi (2).",
           "title": "Or use WinTAK"
         }
       }
@@ -308,7 +308,7 @@
         "step3_desc_2": "You will receive several notifications about the loading of configuration files.",
         "step3_desc_3": "The initial configuration is complete.",
         "step3_desc_4": "Check the bottom right corner to confirm your server connection is activated (green light).",
-        "step3_title": "3. Press Done - settings will load"
+        "step3_title": "3. Press Done. The settings load."
       },
       "phase3": {
         "step1_desc_1": "Press the three lines (hamburger icon) in the top right corner.",
@@ -393,7 +393,7 @@
     },
     "ios": {
       "itak": {
-        "description": "iTAK needs its own client package; in TAK Aware, use the one above. Install iTAK, download its package and follow the iTAK instructions.",
+        "description": "iTAK needs its own client package. In TAK Aware, use the package above. Install iTAK, download its package and follow the iTAK instructions.",
         "open_instructions": "Open iTAK instructions",
         "store": "iTAK in the App Store",
         "title": "Using iTAK?"

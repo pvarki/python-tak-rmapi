@@ -5,14 +5,14 @@
         "file": {
           "text_1": "Tuo paketti silloin tiedostosta. Lataa asiakaspakettisi iPhoneen. Paketissa on oma varmenteesi, joten älä jaa sitä muille.",
           "text_2": "Safari tallentaa paketin Tiedostot-apin <bold>Lataukset</bold>-kansioon.",
-          "text_3": "Paina Tiedostot-apissa pakettia pitkään, napauta <bold>Jaa</bold> ja valitse <bold>TAK Aware</bold>. Älä vain napauta zip-tiedostoa: Tiedostot purkaisi sen, ja TAK Aware tarvitsee itse zip-tiedoston.",
+          "text_3": "Paina Tiedostot-apissa pakettia pitkään, napauta <bold>Jaa</bold> ja valitse <bold>TAK Aware</bold>. Älä vain napauta zip-tiedostoa. Tiedostot purkaisi sen, ja TAK Aware tarvitsee itse zip-tiedoston.",
           "text_4": "TAK Aware avautuu ja näyttää kaksi ilmoitusta: odotetun <bold>Pref file imported with errors</bold> ja <bold>Data package processed successfully!</bold> Napauta kummassakin <bold>OK</bold>.",
           "title": "Jos linkki ei toimi"
         },
         "link": {
           "text_1": "Tee tämä iPhonella. Napauta <bold>Avaa pakettisi TAK Awaressa</bold>:",
           "text_2": "Napauta avautuvassa ikkunassa <bold>Avaa TAK Aware</bold>. Kun Safari kysyy, avataanko sivu TAK Awaressa, napauta <bold>Avaa</bold>. Jos Safari tarjoaa jotakin muuta sovellusta, kuten iTAKia, napauta <bold>Kumoa</bold> ja tuo paketti sen sijaan tiedostosta.",
-          "text_3": "TAK Aware tuo pakettisi ja näyttää kaksi ilmoitusta. Napauta kummassakin <bold>OK</bold>. Ensimmäinen, <bold>Pref file imported with errors</bold>, on odotettu: TAK Aware ohittaa asetukset, joita vain ATAK käyttää. Toisessa lukee <bold>Data package processed successfully!</bold>",
+          "text_3": "TAK Aware tuo pakettisi ja näyttää kaksi ilmoitusta. Napauta kummassakin <bold>OK</bold>. Ensimmäinen, <bold>Pref file imported with errors</bold>, on odotettu. TAK Aware ohittaa asetukset, joita vain ATAK käyttää. Toisessa lukee <bold>Data package processed successfully!</bold>",
           "text_4": "Linkki toimii 5 minuuttia. Jos se ei enää toimi, napauta <bold>Avaa pakettisi TAK Awaressa</bold> uudelleen.",
           "title": "Tuo paketti TAK Awareen"
         },
@@ -81,7 +81,7 @@
           "title": "Aseta kutsutunnuksesi"
         },
         "check": {
-          "text_1": "Muutaman sekunnin kuluttua palvelinrivin vasempaan reunaan ilmestyy vihreä palkki: TAKX on yhteydessä. Myös oikean alakulman <bold>TAK Network Status</bold> -kuvake muuttuu vihreäksi.",
+          "text_1": "Muutaman sekunnin kuluttua palvelinrivin vasempaan reunaan ilmestyy vihreä palkki. TAKX on nyt yhteydessä. Myös oikean alakulman <bold>TAK Network Status</bold> -kuvake muuttuu vihreäksi.",
           "text_2": "<bold>Home</bold> > <bold>Contacts</bold> näyttää palvelimen muut käyttäjät.",
           "text_3": "TAKX ei yhdistä palvelimeen itsestään, kun se käynnistetään uudelleen. Yhdistä avaamalla <bold>TAK Servers</bold> ja napsauttamalla palvelinrivin painiketta, jossa on kaksi pientä tietokonetta, heti kynän vasemmalla puolella. Kun viet hiiren osoittimen painikkeen päälle, näkyviin tulee <bold>Connect</bold>.",
           "title": "Tarkista yhteys"
@@ -110,7 +110,7 @@
         "subscribe": {
           "text_1": "Napsauta latauspainiketta (pilvi) sen syötteen vieressä, jota sinua on ohjeistettu käyttämään, esimerkiksi <bold>RECON</bold>.",
           "text_2": "Valitse <bold>Download and stay synced</bold>.",
-          "text_3": "Syötteellä on nyt vihreä painike, joka avaa sen tiedot: syötteen karttakohteet, tiedostot ja lokit.",
+          "text_3": "Syötteellä on nyt vihreä painike. Se avaa syötteen karttakohteet, tiedostot ja lokit.",
           "text_4": "Älä napsauta syötteen vieressä olevaa roskakoripainiketta. TAKX 5.9:ssä ei ole painiketta syötteestä poistumiseen, ja roskakori saattaa poistaa syötteen palvelimelta kaikilta.",
           "title": "Liity syötteeseen"
         },
@@ -125,13 +125,13 @@
           "linux_1": "Linuxin TAKX toimii vain 64-bittisissä Intel- ja AMD-tietokoneissa (x86_64). Asennusohjelma on ajettava pääkäyttäjänä (root). Avaa pääte kansiossa, johon latasit sen, ja suorita:",
           "linux_2": "<code>chmod +x takx-unix-*.sh</code>",
           "linux_3": "<code>sudo ./takx-unix-*.sh</code>",
-          "linux_4": "Asennusohjelma kysyy, kuinka tehokas tietokoneen grafiikka on: valitse useimmille kannettaville <bold>SMALL</bold> ja pöytäkoneille <bold>MEDIUM</bold>.",
+          "linux_4": "Asennusohjelma kysyy, kuinka tehokas tietokoneen grafiikka on. Valitse useimmille kannettaville <bold>SMALL</bold> ja pöytäkoneille <bold>MEDIUM</bold>.",
           "linux_5": "Siirry muiden näkymien läpi painikkeella <bold>Next</bold> oletusvalintoja muuttamatta ja valitse lopuksi <bold>Install</bold>. Kun näet tekstin <bold>Completing the TAKX Setup Wizard</bold>, valitse <bold>Finish</bold>.",
           "linux_6": "<bold>Käytä TAKX:ää vain tietokoneella, jota kukaan muu ei käytä.</bold> Asennusohjelma antaa kaikille koneen käyttäjille oikeuden muuttaa TAKX:n tiedostoja, ja kun olet tuonut pakettisi, muut käyttäjät voivat lukea varmenteesi.",
           "title": "Suorita asennusohjelma",
           "windows_1": "Kaksoisnapsauta lataamaasi asennusohjelmaa. Tarvitset tietokoneeseen järjestelmänvalvojan oikeudet.",
-          "windows_2": "Windows voi varoittaa tiedostosta tai kysyä, saako asennusohjelma tehdä muutoksia laitteeseesi. Jatka vain, jos julkaisijaksi näytetään <bold>PLANNED SYSTEMS INTERNATIONAL, INC.</bold> Jos Microsoft Defender SmartScreen varoittaa, näet julkaisijan valitsemalla <bold>Lisätietoja</bold>; valitse sitten <bold>Suorita silti</bold>. Jos julkaisija on jokin muu tai tuntematon, älä suorita tiedostoa vaan ilmoita ylläpitäjälle.",
-          "windows_3": "Asennusohjelma kysyy, kuinka tehokas tietokoneen grafiikka on: valitse useimmille kannettaville <bold>SMALL</bold> ja pöytäkoneille <bold>MEDIUM</bold>. Pidä muut oletusvalinnat. Asennusohjelma voi asentaa myös Microsoft Visual C++ Redistributablen ja pyytää sinua hyväksymään sen lisenssin.",
+          "windows_2": "Windows voi varoittaa tiedostosta tai kysyä, saako asennusohjelma tehdä muutoksia laitteeseesi. Jatka vain, jos julkaisijaksi näytetään <bold>PLANNED SYSTEMS INTERNATIONAL, INC.</bold> Jos Microsoft Defender SmartScreen varoittaa, näet julkaisijan valitsemalla <bold>Lisätietoja</bold>. Valitse sitten <bold>Suorita silti</bold>. Jos julkaisija on jokin muu tai tuntematon, älä suorita tiedostoa vaan ilmoita ylläpitäjälle.",
+          "windows_3": "Asennusohjelma kysyy, kuinka tehokas tietokoneen grafiikka on. Valitse useimmille kannettaville <bold>SMALL</bold> ja pöytäkoneille <bold>MEDIUM</bold>. Pidä muut oletusvalinnat. Asennusohjelma voi asentaa myös Microsoft Visual C++ Redistributablen ja pyytää sinua hyväksymään sen lisenssin.",
           "windows_4": "Kun Windows kysyy, saako TAKX käyttää verkkoja, salli se. Muuten TAKX ei saa yhteyttä palvelimeen."
         },
         "title": "Asenna TAKX"
@@ -226,7 +226,7 @@
           "title": "Data Sync"
         },
         "takaware-open": {
-          "description": "Tarkista, että alustaksi on valittu TAK Aware (1). Napauta Avaa pakettisi TAK Awaressa (2) täällä tai sivulla, sitten Avaa TAK Aware (3) ja Safarin kysyessä Avaa. TAK Aware tuo pakettisi ja näyttää kaksi ilmoitusta: napauta kummassakin OK (4).",
+          "description": "Tarkista, että alustaksi on valittu TAK Aware (1). Napauta Avaa pakettisi TAK Awaressa (2) täällä tai sivulla, sitten Avaa TAK Aware (3) ja Safarin kysyessä Avaa. TAK Aware tuo pakettisi ja näyttää kaksi ilmoitusta. Napauta kummassakin OK (4).",
           "title": "Avaa pakettisi TAK Awaressa"
         },
         "takaware-setup": {
@@ -244,7 +244,7 @@
     "takx": {
       "steps": {
         "callsign": {
-          "description": "Aseta kutsutunnuksesi ennen paketin tuontia: valikkopainike (1) > Settings (2) > My Preferences (3) > My Callsign (4). Kirjoita {{callsign}} täsmälleen samassa muodossa kuin Deploy Appissa.",
+          "description": "Aseta kutsutunnuksesi ennen paketin tuontia. Avaa valikkopainike (1) > Settings (2) > My Preferences (3) > My Callsign (4) ja kirjoita {{callsign}} täsmälleen samassa muodossa kuin Deploy Appissa.",
           "title": "Aseta kutsutunnuksesi"
         },
         "data-sync": {
@@ -261,7 +261,7 @@
           "title": "Tuo paketti"
         },
         "wintak": {
-          "description": "WinTAK käyttää samaa asiakaspakettia kuin TAKX. Lataa WinTAK TAKX:n vierestä (1); sen ohje on sivustolla docs.opendefence.fi (2):",
+          "description": "WinTAK käyttää samaa asiakaspakettia kuin TAKX. Lataa WinTAK TAKX:n vierestä (1). Sen ohje on sivustolla docs.opendefence.fi (2).",
           "title": "Tai käytä WinTAKia"
         }
       }
@@ -301,14 +301,14 @@
         "step1_desc_3": "Valitse Datapaketti -valikko aukeaa.",
         "step1_title": "1. Avaa Datapaketti-valikko",
         "step2_desc_1": "Etsi kansio, johon latasit asiakas-pakettitiedoston <bold>'Nimi.zip'</bold>.",
-        "step2_desc_2": "Vinkki: Paina <bold>Date</bold> (Päivämäärä) nähdäksesi viimeisimmän ladatun tiedoston; se on todennäköisesti pakettisi.",
+        "step2_desc_2": "Vinkki: Paina <bold>Date</bold> (Päivämäärä) nähdäksesi viimeisimmän ladatun tiedoston. Se on todennäköisesti pakettisi.",
         "step2_desc_3": "Valitse tiedosto jatkaaksesi.",
         "step2_title": "2. Etsi ja valitse zip-tiedosto",
         "step3_desc_1": "Paina <bold>Done</bold> (Valmis).",
         "step3_desc_2": "Saat useita ilmoituksia asetustiedostojen latautumisesta.",
         "step3_desc_3": "Alustava konfigurointi on valmis.",
         "step3_desc_4": "Tarkista oikeasta alakulmasta, että palvelinyhteytesi on aktiivinen (vihreä valo).",
-        "step3_title": "3. Paina Done - asetukset latautuvat"
+        "step3_title": "3. Paina Done. Asetukset latautuvat."
       },
       "phase3": {
         "step1_desc_1": "Paina kolmea viivaa (hampurilaiskuvake) oikeassa yläkulmassa.",
@@ -393,7 +393,7 @@
     },
     "ios": {
       "itak": {
-        "description": "iTAK tarvitsee oman asiakaspakettinsa; käytä TAK Awaressa yllä olevaa. Asenna iTAK, lataa sen paketti ja seuraa iTAKin ohjeita.",
+        "description": "iTAK tarvitsee oman asiakaspakettinsa. Käytä TAK Awaressa yllä olevaa pakettia. Asenna iTAK, lataa sen paketti ja seuraa iTAKin ohjeita.",
         "open_instructions": "Avaa iTAKin ohjeet",
         "store": "iTAK App Storessa",
         "title": "Käytätkö iTAKia?"
