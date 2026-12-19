@@ -1,3 +1,3 @@
 """RASENMAEHER integration API for TAK server"""
 
-__version__ = "1.20.2+261221"  # NOTE Use `bump-my-version` to bump versions correctly
+__version__ = "1.21.0+261219"  # NOTE Use `bump-my-version` to bump versions correctly
