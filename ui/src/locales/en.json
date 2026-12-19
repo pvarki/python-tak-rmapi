@@ -161,9 +161,6 @@
     "description": "TAK (Team Awareness Kit): A GPS-enabled platform for real-time tracking of friendly forces, sharing observations, and receiving command updates.",
     "title": "TAK"
   },
-  "loading": {
-    "user_data": "Loading user data..."
-  },
   "onboarding": {
     "android": {
       "downloadFromPlayStore": "Download from Google Play",
@@ -184,10 +181,6 @@
           "description": "Inside ATAK you have few options. Use the Messages tab for communication with your team. Feeds tab helps you follow traffic and events inside ATAK . Tap the Tools menu for more options including the Plugins tab. At the bottom you can see the Status of your current ATAK.",
           "title": "ATAK tools"
         },
-        "tak-manual-import": {
-          "description": "You can also manually import the configuration package",
-          "title": "Manual Import"
-        },
         "tak-plugins": {
           "description": "You can find Plugins-tab from the Tools-menu.",
           "title": "ATAK Plugins"
@@ -199,9 +192,7 @@
       }
     },
     "back": "Back",
-    "clickToEnlarge": "Click to enlarge",
     "completion": "Onboarding Completed!",
-    "completionDesc": "You're all set and ready to operate at full capacity.",
     "finish": "Finish",
     "general": {
       "steps": {
@@ -219,7 +210,6 @@
         }
       }
     },
-    "imageMissing": "Image not available",
     "ios": {
       "downloadFromAppStore": "Download from the App Store",
       "steps": {
@@ -250,9 +240,6 @@
       }
     },
     "next": "Next",
-    "of": "of",
-    "progressSaved": "Your onboarding progress has been saved.",
-    "review": "Review onboarding",
     "step": "Step",
     "takx": {
       "steps": {
@@ -278,47 +265,6 @@
           "title": "Prefer WinTAK?"
         }
       }
-    },
-    "title": "Onboard to TAK",
-    "windows": {
-      "back": "Back",
-      "clickToEnlarge": "Click to enlarge",
-      "completion": "Onboarding Completed!",
-      "completionDesc": "You're all set and ready to operate at full capacity.",
-      "finish": "Finish",
-      "imageMissing": "Image not available",
-      "next": "Next",
-      "of": "of",
-      "progressSaved": "Your onboarding progress has been saved.",
-      "review": "Review onboarding",
-      "step": "Step",
-      "steps": {
-        "health": {
-          "description": "See how everything's running at a glance. Check if your systems are healthy and your network is connected.",
-          "title": "System Status"
-        },
-        "instructions": {
-          "description": "Need help getting started? Find step-by-step guides and tips for making the most of Modular Apps.",
-          "title": "Help & Guides"
-        },
-        "invite": {
-          "description": "Bring new people onto your team with secure invite codes or QR codes. Share them however works best for you.",
-          "title": "Invite People"
-        },
-        "products": {
-          "description": "Launch the Team Awareness Kit and other apps you need. Everything's ready to go when you are.",
-          "title": "Your Apps"
-        },
-        "users": {
-          "description": "See who's on your team, approve new members, and manage everyone's access. Keep things secure and organized.",
-          "title": "Team Members"
-        },
-        "welcome": {
-          "description": "This is your home base for managing everything. Launch apps, check system status, and keep your team organized—all in one place.",
-          "title": "Welcome!"
-        }
-      },
-      "title": "Onboard to Deploy App"
     },
     "disableAutoOpen": "Do not show me guides automatically"
   },
@@ -419,8 +365,6 @@
         "step3_title": "3. Check and change the Callsign if necessary"
       },
       "step1_download": "Download the zip package:",
-      "step2_install": "Import the package.",
-      "step3_done": "Done, ATAK is ready to use.",
       "title": "ATAK Package Installation",
       "wizard_title": {
         "phase1": "Install Android Apps",
@@ -456,16 +400,10 @@
       },
       "open_takaware_manual_note": "Or import manually",
       "phase1": {
-        "download_client_package": "Download your Client Package",
         "step1_desc_1": "Download the iTAK app from the App Store and install it.",
         "step1_desc_2": "Press the button below to get the app.",
         "step1_desc_title": "Download iTAK",
-        "step1_title": "1. Download the Applications",
-        "step2_desc_1": "Download your client package by pressing the green button below.",
-        "step2_desc_2": "You can also find the same button on the front page.",
-        "step2_desc_title": "Download your Client Package",
-        "step2_title": "2. Download your Client Package",
-        "zip_file_warning": "NOTE! The zip file does not need to be extracted!"
+        "step1_title": "1. Download the Applications"
       },
       "phase2": {
         "step1_desc_1": "Open the iTAK application.",
@@ -521,8 +459,6 @@
       "step0_app": "Install TAK Aware from the App Store:",
       "step1_download": "Download the zip package:",
       "step1_open": "Then open your package in TAK Aware:",
-      "step2_install": "Import the package.",
-      "step3_done": "Done, ITAK is ready to use.",
       "title": "TAK Aware Installation",
       "wizard_title": {
         "phase1": "Install iTAK",
@@ -604,8 +540,6 @@
         "step2_desc": "TBD: TroubleShoot.",
         "step2_title": "2. Troubleshooting"
       },
-      "step2_install": "Import the package.",
-      "step3_done": "Done, WinTAK is ready to use.",
       "wintak": {
         "description": "WinTAK uses the same client package as TAKX, so download it above. Get WinTAK itself from the location you have been told to use; it is not available on this server.",
         "open_instructions": "Open WinTAK instructions",
