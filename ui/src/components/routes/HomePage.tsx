@@ -8,12 +8,13 @@ import { DesktopTab } from "../tabs/DesktopTab";
 import { IosTab } from "../tabs/IosTab";
 import { TrackerTab } from "../tabs/TrackerTab";
 
+import { TAK_AWARE_GUIDE } from "@/components/instructions/takaware/takAwareGuide";
 import { TAKX_GUIDE } from "@/components/instructions/takx/takxGuide";
 import { detectPlatform, Platform } from "@/lib/detectPlatform";
 
 const platformToVariant: Record<Platform, string> = {
   [Platform.Android]: "atak",
-  [Platform.iOS]: "itak",
+  [Platform.iOS]: TAK_AWARE_GUIDE.packageVariant,
   [Platform.Windows]: TAKX_GUIDE.packageVariant,
   [Platform.Linux]: TAKX_GUIDE.packageVariant,
   [Platform.Tracker]: "tak-tracker",

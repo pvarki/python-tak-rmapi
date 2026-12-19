@@ -5,7 +5,11 @@ export type GuideWidget =
   /** ZipButton for the guide's packageVariant. */
   | "client-package"
   /** TAKX installer for the page's OS, from the server's manifest. */
-  | "takx-download";
+  | "takx-download"
+  /** App Store badge linking to TAK Aware. */
+  | "takaware-store"
+  /** Open in TAK Aware: hands the packageVariant to TAK Aware through a short-lived link. */
+  | "takaware-open";
 
 /**
  * One block of a step, rendered in order.

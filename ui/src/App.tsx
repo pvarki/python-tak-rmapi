@@ -15,6 +15,8 @@ import { DesktopPhasePage } from "./components/routes/DesktopPhasePage";
 import { HomePage } from "./components/routes/HomePage";
 import { IosInstructionPage } from "./components/routes/IosInstructionPage";
 import { IosPhasePage } from "./components/routes/IosPhasePage";
+import { ItakInstructionPage } from "./components/routes/ItakInstructionPage";
+import { ItakPhasePage } from "./components/routes/ItakPhasePage";
 import { WintakInstructionPage } from "./components/routes/WintakInstructionPage";
 import { WintakPhasePage } from "./components/routes/WintakPhasePage";
 import { Spinner } from "./components/ui/spinner";
@@ -52,7 +54,7 @@ const androidPhaseRoute = createRoute({
   component: AndroidPhasePage,
 });
 
-//Ios
+//TAK Aware on iOS
 const iosRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/ios",
@@ -63,6 +65,19 @@ const iosPhaseRoute = createRoute({
   getParentRoute: () => iosRoute,
   path: "$phaseId",
   component: IosPhasePage,
+});
+
+//iTAK, the alternative on iOS
+const itakRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/itak",
+  component: ItakInstructionPage,
+});
+
+const itakPhaseRoute = createRoute({
+  getParentRoute: () => itakRoute,
+  path: "$phaseId",
+  component: ItakPhasePage,
 });
 
 //TAKX on Windows
@@ -110,6 +125,8 @@ const routeTree = rootRoute.addChildren([
   androidPhaseRoute,
   iosRoute,
   iosPhaseRoute,
+  itakRoute,
+  itakPhaseRoute,
   windowsRoute,
   windowsPhaseRoute,
   linuxRoute,

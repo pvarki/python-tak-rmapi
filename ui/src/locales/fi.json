@@ -1,16 +1,74 @@
 {
   "guides": {
     "takaware": {
+      "connect": {
+        "file": {
+          "text_1": "Tuo paketti silloin tiedostosta. Lataa asiakaspakettisi iPhoneen. Paketissa on oma varmenteesi, joten älä jaa sitä muille.",
+          "text_2": "Safari tallentaa paketin Tiedostot-apin <bold>Lataukset</bold>-kansioon.",
+          "text_3": "Paina Tiedostot-apissa pakettia pitkään, napauta <bold>Jaa</bold> ja valitse <bold>TAK Aware</bold>. Älä vain napauta zip-tiedostoa: Tiedostot purkaisi sen, ja TAK Aware tarvitsee itse zip-tiedoston.",
+          "text_4": "TAK Aware avautuu ja näyttää kaksi ilmoitusta: odotetun <bold>Pref file imported with errors</bold> ja <bold>Data package processed successfully!</bold> Napauta kummassakin <bold>OK</bold>.",
+          "title": "Jos linkki ei toimi"
+        },
+        "link": {
+          "text_1": "Tee tämä iPhonella. Napauta <bold>Avaa TAK Awaressa</bold>:",
+          "text_2": "Napauta avautuvassa ikkunassa <bold>Avaa TAK Aware</bold>. Kun Safari kysyy, avataanko sivu TAK Awaressa, napauta <bold>Avaa</bold>. Jos Safari tarjoaa jotakin muuta sovellusta, kuten iTAKia, napauta <bold>Kumoa</bold> ja tuo paketti sen sijaan tiedostosta.",
+          "text_3": "Jos TAK Aware tuo pakettisi, se näyttää kaksi ilmoitusta. Napauta kummassakin <bold>OK</bold>. Ensimmäinen, <bold>Pref file imported with errors</bold>, on odotettu: TAK Aware ohittaa asetukset, joita vain ATAK käyttää. Toisessa lukee <bold>Data package processed successfully!</bold>",
+          "text_4": "Linkki toimii 5 minuuttia. Jos se ei enää toimi, napauta <bold>Avaa TAK Awaressa</bold> uudelleen. Jos TAK Aware avautuu mutta ei näytä ilmoitusta, tuo paketti tiedostosta alla olevalla tavalla.",
+          "title": "Tuo paketti TAK Awareen"
+        },
+        "title": "Yhdistä palvelimeen"
+      },
+      "datasync": {
+        "subscribe": {
+          "text_1": "Napauta asetuksissa <bold>Data Sync</bold>. Näet palvelimen syötteet.",
+          "text_2": "Napauta syötettä, jota sinua on ohjeistettu käyttämään, esimerkiksi <bold>RECON</bold>, ja sitten <bold>Download and Subscribe</bold>.",
+          "text_3": "Kun TAK Aware ilmoittaa <bold>Mission Sync Completed</bold>, napauta <bold>OK</bold>. Syöte pysyy nyt ajan tasalla puhelimessasi.",
+          "title": "Liity syötteeseen"
+        },
+        "title": "Data Sync"
+      },
       "install": {
         "app": {
-          "text": "Asenna TAK Aware App Storesta.",
+          "text_1": "Asenna TAK Aware App Storesta. Sovellus on ilmainen ja vaatii iOS 16.6:n tai uudemman.",
+          "text_2": "Tämän ohjeen kuvat ovat TAK Awaren aiemmasta versiosta, joten näkymäsi voivat poiketa niistä hieman.",
           "title": "Asenna sovellus"
         },
-        "package": {
-          "text": "Lataa asiakaspakettisi laitteelle.",
-          "title": "Lataa asiakaspakettisi"
-        },
         "title": "Asenna TAK Aware"
+      },
+      "setup": {
+        "finish": {
+          "text_1": "Kun TAK Aware kysyy <bold>Would you like to connect to a TAK Server?</bold>, napauta <bold>Skip</bold>. Palvelimeen yhdistetään tämän ohjeen seuraavassa osassa.",
+          "text_2": "Napauta viimeisessä näkymässä <bold>Close Onboarding</bold>. TAK Aware avaa kartan.",
+          "title": "Viimeistele käyttöönotto"
+        },
+        "location": {
+          "text_1": "Avaa TAK Aware ja napauta <bold>Next</bold>. Kun iOS kysyy lupaa käyttää sijaintiasi, salli se apin ollessa käytössä (<bold>Allow While Using App</bold>).",
+          "text_2": "Jos haluat, että sijaintisi välittyy muille myös silloin, kun appi on taustalla, napauta <bold>Enable</bold> ja salli sijainti aina (<bold>Change to Always Allow</bold>). Voit ohittaa tämän napauttamalla <bold>Next</bold>.",
+          "title": "Salli sijainnin käyttö"
+        },
+        "title": "Ota TAK Aware käyttöön",
+        "user": {
+          "text_1": "Kirjoita <bold>User Information</bold> -näkymän <bold>Call Sign</bold> -kenttään valmiin ehdotuksen tilalle <bold>{{callsign}}</bold> täsmälleen samassa muodossa kuin Deploy Appissa. Paketti ei aseta kutsutunnusta puolestasi.",
+          "text_2": "Valitse ryhmäsi väri ja roolisi, jos yksikössäsi käytetään niitä, ja napauta <bold>Next</bold>.",
+          "title": "Aseta kutsutunnuksesi"
+        }
+      },
+      "use": {
+        "connection": {
+          "text_1": "Kartan oikean alakulman ruudussa lukee <bold>CONNECTED</bold>, ja siinä näkyvät kutsutunnuksesi ja sijaintisi. Muut käyttäjät näkyvät kartalla.",
+          "text_2": "Yläreunan kuvakerivin ensimmäinen kuvake (kaksi henkilöä) avaa yhteystiedot (<bold>Contacts</bold>) eli verkossa olevat käyttäjät.",
+          "title": "Tarkista yhteys"
+        },
+        "settings": {
+          "text_1": "Oikean yläkulman kolmen viivan kuvake avaa asetukset (<bold>Settings</bold>). Siellä voit vaihtaa kutsutunnuksesi, ryhmäsi ja roolisi. <bold>Server Information</bold> näyttää palvelimesi.",
+          "text_2": "Kohdassa <bold>Situational Awareness</bold> > <bold>Base Map</bold> valitset pohjakartan: <bold>Standard</bold>, <bold>Hybrid</bold>, <bold>Satellite</bold> tai <bold>Flyover</bold>. TAK Aware ei tuo paketin MML-karttoja (Maastokartta ja muut).",
+          "title": "Asetukset"
+        },
+        "title": "Yhteys ja asetukset",
+        "units": {
+          "text_1": "Napauta ruudun koordinaatteja, niin ne vaihtuvat MGRS-muotoon. Napauta nopeutta, niin yksiköksi vaihtuu km/h.",
+          "title": "Koordinaatit ja yksiköt"
+        }
       }
     },
     "takx": {
@@ -165,36 +223,28 @@
     "ios": {
       "downloadFromAppStore": "Lataa App Storesta",
       "steps": {
-        "itak-import": {
-          "description": "Avaa \"Packages\"-valikko ja lisää uusi paketti paikallisesta laitteesta. Valitse tiedosto, jonka latasit aiemmin.",
-          "title": "Tuo paketti"
-        },
-        "itak-settings": {
-          "description": "Asetukset löytyvät oikeasta yläkulmasta. Sieltä voit vaihtaa karttaa ja mieltymysasetuksia. Suositus: Muuta mieltymysasetuksista (preferences) yksiköt käyttämään MGRS-koordinaatteja ja metrisiä yksiköitä.",
-          "title": "Muuta asetuksia"
-        },
-        "itak-setup": {
-          "description": "Avaa iTAK. Kun sovellus pyytää lupaa käyttää paikallisen verkon laitteita, älä salli sitä. SALLI kaikki muut luvat. Aseta kutsunimesi (callsign) vastaamaan Deploy App -sovelluksessa olevaa nimeä.",
-          "title": "iTAK-asennus"
-        },
-        "itak-sync1": {
-          "description": "Avaa \"Data Sync\"-valikko ja tilaa \"RECON\"-syöte.",
-          "title": "Data Sync (1/2)"
-        },
-        "itak-sync2": {
-          "description": "Palaa \"Data Sync\"-valikkoon ja suorita täysi synkronointi.",
-          "title": "Data Sync (2/2)"
-        },
         "tak-download": {
-          "description": "Lataa iTAK-sovellus App Storesta ja asenna se:",
+          "description": "Lataa TAK Aware -sovellus App Storesta ja asenna se:",
           "title": "Lataa"
         },
-        "tak-package": {
-          "description": "Varmista, että alustasi on valittu oikein. Lataa sen jälkeen pakettisi.",
-          "title": "Paketin lataus"
+        "takaware-connected": {
+          "description": "Kartan oikean alakulman ruudussa lukee CONNECTED (1). Napauta koordinaatteja, niin ne vaihtuvat MGRS-muotoon (2), ja nopeutta, niin yksiköksi vaihtuu km/h (3).",
+          "title": "Tarkista yhteys"
+        },
+        "takaware-data-sync": {
+          "description": "Avaa asetukset (kolme viivaa oikeassa yläkulmassa) ja napauta Data Sync (1). Napauta syötettä, jota sinua on ohjeistettu käyttämään, esimerkiksi RECON (2), ja sitten Download and Subscribe (3).",
+          "title": "Data Sync"
+        },
+        "takaware-open": {
+          "description": "Tarkista, että alustaksi on valittu TAK Aware (1). Napauta Avaa TAK Awaressa (2) täällä tai sivulla, sitten Avaa TAK Aware (3) ja Safarin kysyessä Avaa. Jos TAK Aware tuo pakettisi, se näyttää kaksi ilmoitusta: napauta kummassakin OK (4). Jos mitään ei tuoda, ohjeissa on toinen tapa.",
+          "title": "Avaa TAK Awaressa"
+        },
+        "takaware-setup": {
+          "description": "Avaa TAK Aware ja salli sijainnin käyttö (1). Kirjoita Call Sign -kenttään kutsutunnuksesi {{callsign}} täsmälleen samassa muodossa kuin Deploy Appissa (2) ja napauta Next (3). Kun TAK Aware kysyy palvelimeen yhdistämisestä, napauta Skip (4).",
+          "title": "Ota TAK Aware käyttöön"
         },
         "welcome": {
-          "description": "Tervetuloa iTAK-asennukseen",
+          "description": "Tervetuloa TAK Aware -asennukseen",
           "title": "Tervetuloa"
         }
       }
@@ -275,7 +325,7 @@
   "platform": {
     "android": "ATAK",
     "choose": "Valitse alusta",
-    "ios": "iTAK",
+    "ios": "TAK Aware",
     "linux": "TAKX (Linux)",
     "select_placeholder": "Valitse alusta",
     "tracker": "TAK Tracker",
@@ -390,7 +440,21 @@
     },
     "ios": {
       "instructions_short": "Tarvitsetko apua paketin tuonnissa?",
+      "itak": {
+        "description": "iTAK tarvitsee oman asiakaspakettinsa. Se on tehty vain iTAKille; käytä TAK Awaressa yllä olevaa pakettia. Asenna iTAK, lataa paketti ja seuraa iTAKin ohjeita.",
+        "open_instructions": "Avaa iTAKin ohjeet",
+        "store": "iTAK App Storessa",
+        "title": "Käytätkö iTAKia?"
+      },
       "open_instructions": "Avaa ohjeet",
+      "open_takaware": "Avaa TAK Awaressa",
+      "open_takaware_dialog": {
+        "description": "Avaa TAK Aware alla olevasta painikkeesta",
+        "note": "Kun Safari kysyy, avataanko sivu TAK Awaressa, napauta Avaa. Jos se tarjoaa jotakin muuta sovellusta, napauta Kumoa ja lataa paketti sen sijaan. Linkki toimii 5 minuuttia.",
+        "open": "Avaa TAK Aware",
+        "title": "Tuo paketti TAK Awareen"
+      },
+      "open_takaware_manual_note": "Tai tuo paketti manuaalisesti",
       "phase1": {
         "download_client_package": "Lataa asiakaspaketti",
         "step1_desc_1": "Lataa iTAK-sovellus App Storesta ja asenna se.",
@@ -454,12 +518,14 @@
         "step3_desc_2": "Syöte näkyy Tiedonsiirron synkronointi -valikossasi. Ohjeet syötteen käytöstä löytyvät ryhmän käytön ohjeista.",
         "step3_title": "Syöte käytettävissäsi"
       },
+      "step0_app": "Asenna TAK Aware App Storesta:",
       "step1_download": "Lataa zip-paketti:",
+      "step1_open": "Avaa sitten pakettisi TAK Awaressa:",
       "step2_install": "Tuo paketti.",
       "step3_done": "Valmis, ITAK on valmis käyttöön.",
-      "title": "ITAK-paketin asennus",
+      "title": "TAK Aware -asennus",
       "wizard_title": {
-        "phase1": "Asenna iOS-sovellukset",
+        "phase1": "Asenna iTAK",
         "phase2": "Tee perusasetukset",
         "phase3": "Yhdistä palvelimeen",
         "phase4": "Aseta yksiköt",

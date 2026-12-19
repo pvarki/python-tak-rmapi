@@ -4,6 +4,8 @@ import { Trans, useTranslation } from "react-i18next";
 import { forOs } from "./types";
 import type { GuideBlock, GuidePhase, GuideStep, GuideWidget } from "./types";
 
+import { OpenInAppButton } from "@/components/OpenInAppButton";
+import { TakAwareStoreBadge } from "@/components/TakAwareStoreBadge";
 import { TakxDownload } from "@/components/TakxDownload";
 import {
   Accordion,
@@ -15,6 +17,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ZipButton } from "@/components/ZipButton";
 import { useMetadata } from "@/hooks/use-metadata";
 import type { DesktopOs } from "@/lib/detectPlatform";
+import { ATAK_IMPORT_LINK } from "@/lib/importLinks";
 
 interface WidgetContext {
   os?: DesktopOs;
@@ -26,6 +29,14 @@ const WIDGETS: Record<GuideWidget, (context: WidgetContext) => ReactNode> = {
     <ZipButton zipVariant={packageVariant} className="p-2" />
   ),
   "takx-download": ({ os }) => os && <TakxDownload os={os} />,
+  "takaware-store": () => <TakAwareStoreBadge />,
+  "takaware-open": ({ packageVariant }) => (
+    <OpenInAppButton
+      variant={packageVariant}
+      importLink={ATAK_IMPORT_LINK}
+      textKey="tabs.ios.open_takaware"
+    />
+  ),
 };
 
 /** Alt text is the paragraph without its markup tags. */

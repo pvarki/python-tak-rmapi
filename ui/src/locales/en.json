@@ -1,16 +1,74 @@
 {
   "guides": {
     "takaware": {
+      "connect": {
+        "file": {
+          "text_1": "Import the package from a file instead. Download your client package on your iPhone. It contains your own certificate, so do not share it.",
+          "text_2": "Safari saves the package in the <bold>Downloads</bold> folder of the Files app.",
+          "text_3": "In Files, touch and hold the package, tap <bold>Share</bold> and choose <bold>TAK Aware</bold>. Do not just tap the zip: Files would unpack it, and TAK Aware needs the zip itself.",
+          "text_4": "TAK Aware opens and shows two messages: <bold>Pref file imported with errors</bold>, which is expected, and <bold>Data package processed successfully!</bold> Tap <bold>OK</bold> on both.",
+          "title": "If the link does not work"
+        },
+        "link": {
+          "text_1": "Do this on your iPhone. Tap <bold>Open in TAK Aware</bold>:",
+          "text_2": "In the window that opens, tap <bold>Open TAK Aware</bold>. When Safari asks whether to open the page in TAK Aware, tap <bold>Open</bold>. If Safari names another app, such as iTAK, tap <bold>Cancel</bold> and import the package from a file instead.",
+          "text_3": "If TAK Aware imports your package, it shows two messages. Tap <bold>OK</bold> on both. The first, <bold>Pref file imported with errors</bold>, is expected: TAK Aware skips the settings that only ATAK uses. The second reads <bold>Data package processed successfully!</bold>",
+          "text_4": "The link works for 5 minutes. If it has stopped working, tap <bold>Open in TAK Aware</bold> again. If TAK Aware opens but shows no message, import the package from a file as shown below.",
+          "title": "Open your package in TAK Aware"
+        },
+        "title": "Connect to the server"
+      },
+      "datasync": {
+        "subscribe": {
+          "text_1": "In <bold>Settings</bold>, tap <bold>Data Sync</bold>. It lists the feeds on the server.",
+          "text_2": "Tap the feed you were told to use, for example <bold>RECON</bold>, and then <bold>Download and Subscribe</bold>.",
+          "text_3": "When TAK Aware reports <bold>Mission Sync Completed</bold>, tap <bold>OK</bold>. The feed now stays up to date on your phone.",
+          "title": "Join a feed"
+        },
+        "title": "Data Sync"
+      },
       "install": {
         "app": {
-          "text": "Install TAK Aware from the App Store.",
+          "text_1": "Install TAK Aware from the App Store. It is free and needs iOS 16.6 or later.",
+          "text_2": "The pictures in this guide come from an earlier version of TAK Aware, so your screens may look a little different.",
           "title": "Install the app"
         },
-        "package": {
-          "text": "Download your client package to the device.",
-          "title": "Download your client package"
-        },
         "title": "Install TAK Aware"
+      },
+      "setup": {
+        "finish": {
+          "text_1": "When TAK Aware asks <bold>Would you like to connect to a TAK Server?</bold>, tap <bold>Skip</bold>. You connect to the server in the next part of this guide.",
+          "text_2": "Tap <bold>Close Onboarding</bold> on the last screen. TAK Aware opens its map.",
+          "title": "Finish the setup"
+        },
+        "location": {
+          "text_1": "Open TAK Aware and tap <bold>Next</bold>. When iOS asks about your location, tap <bold>Allow While Using App</bold>.",
+          "text_2": "To keep sending your position while the app is in the background, tap <bold>Enable</bold> and then <bold>Change to Always Allow</bold>. To skip this, tap <bold>Next</bold>.",
+          "title": "Allow location"
+        },
+        "title": "Set up TAK Aware",
+        "user": {
+          "text_1": "Under <bold>User Information</bold>, replace the suggested <bold>Call Sign</bold> with <bold>{{callsign}}</bold>, exactly as it is in Deploy App. The package does not set it for you.",
+          "text_2": "Pick your team colour and role if your unit uses them, then tap <bold>Next</bold>.",
+          "title": "Set your callsign"
+        }
+      },
+      "use": {
+        "connection": {
+          "text_1": "The box at the bottom right of the map reads <bold>CONNECTED</bold> and shows your callsign and position. Other users appear on the map.",
+          "text_2": "The first icon in the row at the top, two people, opens <bold>Contacts</bold>: the users who are online.",
+          "title": "Check the connection"
+        },
+        "settings": {
+          "text_1": "The three-line icon at the top right opens <bold>Settings</bold>. There you can change your callsign, team and role. <bold>Server Information</bold> shows your server.",
+          "text_2": "<bold>Situational Awareness</bold> > <bold>Base Map</bold> sets the map: <bold>Standard</bold>, <bold>Hybrid</bold>, <bold>Satellite</bold> or <bold>Flyover</bold>. TAK Aware does not import the MML maps (Maastokartta and the others) from your package.",
+          "title": "Settings"
+        },
+        "title": "Connection and settings",
+        "units": {
+          "text_1": "Tap the coordinates in the box to switch them to MGRS. Tap the speed to switch it to km/h.",
+          "title": "Coordinates and units"
+        }
       }
     },
     "takx": {
@@ -165,36 +223,28 @@
     "ios": {
       "downloadFromAppStore": "Download from the App Store",
       "steps": {
-        "itak-import": {
-          "description": "Open the \"Packages\"-menu and add a new package from local device. Select the file you downloaded previously.",
-          "title": "Import the package"
-        },
-        "itak-settings": {
-          "description": "Settings can be accessed from the top right corner. There you can change the map and preferences. Recommended: Change units inside preferences to use MGRS and metric units.",
-          "title": "Change settings"
-        },
-        "itak-setup": {
-          "description": "Open up iTAK. When prompted for permission to access devices in local networks, don't allow it. ALLOW all other permissions. You should set up your callsign match the one inside Deploy App.",
-          "title": "Setup iTAK"
-        },
-        "itak-sync1": {
-          "description": "Open the \"Data Sync\"-menu and subscribe to the \"RECON\"-feed.",
-          "title": "Data Sync (1/2)"
-        },
-        "itak-sync2": {
-          "description": "Go back to the \"Data Sync\"-menu and do a full sync.",
-          "title": "Data Sync (2/2)"
-        },
         "tak-download": {
-          "description": "Download the iTAK app from the App Store and install it:",
+          "description": "Download the TAK Aware app from the App Store and install it:",
           "title": "Download"
         },
-        "tak-package": {
-          "description": "Check that your platform is set right. After that download your client package.",
-          "title": "Package download"
+        "takaware-connected": {
+          "description": "The box at the bottom right of the map reads CONNECTED (1). Tap the coordinates to switch them to MGRS (2) and the speed to switch it to km/h (3).",
+          "title": "Check the connection"
+        },
+        "takaware-data-sync": {
+          "description": "Open Settings (three lines, top right) and tap Data Sync (1). Tap the feed you were told to use, for example RECON (2), and then Download and Subscribe (3).",
+          "title": "Data Sync"
+        },
+        "takaware-open": {
+          "description": "Check that your platform is TAK Aware (1). Tap Open in TAK Aware (2) here or on the page, then Open TAK Aware (3), and Open when Safari asks. If TAK Aware imports your package, it shows two messages: tap OK on both (4). If nothing is imported, the instructions show another way.",
+          "title": "Open in TAK Aware"
+        },
+        "takaware-setup": {
+          "description": "Open TAK Aware and allow it to use your location (1). Replace the suggested Call Sign with {{callsign}}, exactly as in Deploy App (2), and tap Next (3). When it asks you to connect to a TAK Server, tap Skip (4).",
+          "title": "Set up TAK Aware"
         },
         "welcome": {
-          "description": "Welcome to iTAK Installation",
+          "description": "Welcome to TAK Aware installation",
           "title": "Welcome"
         }
       }
@@ -275,7 +325,7 @@
   "platform": {
     "android": "ATAK",
     "choose": "Choose your platform",
-    "ios": "iTAK",
+    "ios": "TAK Aware",
     "linux": "TAKX (Linux)",
     "select_placeholder": "Select platform",
     "tracker": "TAK Tracker",
@@ -390,7 +440,21 @@
     },
     "ios": {
       "instructions_short": "Need help importing the package?",
+      "itak": {
+        "description": "iTAK needs its own client package. It is made for iTAK only; in TAK Aware, use the package above. Install iTAK, download the package and follow the iTAK instructions.",
+        "open_instructions": "Open iTAK instructions",
+        "store": "iTAK in the App Store",
+        "title": "Using iTAK?"
+      },
       "open_instructions": "Open instructions",
+      "open_takaware": "Open in TAK Aware",
+      "open_takaware_dialog": {
+        "description": "Tap the button below to open TAK Aware",
+        "note": "When Safari asks whether to open the page in TAK Aware, tap Open. If it names another app, tap Cancel and download the package instead. The link works for 5 minutes.",
+        "open": "Open TAK Aware",
+        "title": "Open your package in TAK Aware"
+      },
+      "open_takaware_manual_note": "Or import manually",
       "phase1": {
         "download_client_package": "Download your Client Package",
         "step1_desc_1": "Download the iTAK app from the App Store and install it.",
@@ -454,12 +518,14 @@
         "step3_desc_2": "The feed will appear in your Data Sync menu. Instructions for using the feed are in the Using in the group instructions.",
         "step3_title": "Feed at your disposal"
       },
+      "step0_app": "Install TAK Aware from the App Store:",
       "step1_download": "Download the zip package:",
+      "step1_open": "Then open your package in TAK Aware:",
       "step2_install": "Import the package.",
       "step3_done": "Done, ITAK is ready to use.",
-      "title": "ITAK Package Installation",
+      "title": "TAK Aware Installation",
       "wizard_title": {
-        "phase1": "Install Ios Apps",
+        "phase1": "Install iTAK",
         "phase2": "Do the basic settings",
         "phase3": "Connect to the server",
         "phase4": "Set units",
