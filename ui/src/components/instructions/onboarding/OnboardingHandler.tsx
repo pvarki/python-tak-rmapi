@@ -4,6 +4,10 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { AndroidDownload } from "./android/AndroidDownload";
+import {
+  WindowsTakxDownload,
+  WintakInstructionsLink,
+} from "./desktop/DesktopDownload";
 import { IosDownload } from "./ios/IosDownload";
 
 import { PlatformSelect } from "@/components/PlatformSelect";
@@ -165,11 +169,27 @@ const ONBOARDING_STEPS: Record<Platform, OnboardingStep[]> = {
       mobileImage: "/ui/tak/assets/Onboarding/WELCOME.png",
     },
     {
+      id: "takx-download",
+      title: "onboarding.takx.steps.download.title",
+      description: "onboarding.takx.steps.download.description",
+      image: "/ui/tak/assets/Onboarding/general/download.png",
+      mobileImage: "/ui/tak/assets/Onboarding/general/download.png",
+      customComponent: WindowsTakxDownload,
+    },
+    {
       id: "windows-import",
       title: "onboarding.general.steps.install.title",
-      description: "onboarding.wintak.description",
+      description: "onboarding.general.steps.install.description",
+      image: "/ui/tak/assets/Onboarding/general/download.png",
+      mobileImage: "/ui/tak/assets/Onboarding/general/download.png",
+    },
+    {
+      id: "wintak",
+      title: "onboarding.takx.steps.wintak.title",
+      description: "onboarding.takx.steps.wintak.description",
       image: "/ui/tak/assets/Onboarding/general/wintak.png",
       mobileImage: "/ui/tak/assets/Onboarding/general/wintak.png",
+      customComponent: WintakInstructionsLink,
     },
   ],
   [Platform.Tracker]: [

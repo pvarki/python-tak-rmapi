@@ -133,6 +133,18 @@
     "progressSaved": "Your onboarding progress has been saved.",
     "review": "Review onboarding",
     "step": "Vaihe",
+    "takx": {
+      "steps": {
+        "download": {
+          "description": "Lataa TAKX-asennusohjelma ja asenna TAKX. Tämän sivun ohjeissa neuvotaan, miten se tehdään.",
+          "title": "Lataa TAKX"
+        },
+        "wintak": {
+          "description": "WinTAK käyttää samaa asiakaspakettia kuin TAKX. Sille on omat ohjeensa:",
+          "title": "Käytätkö mieluummin WinTAKia?"
+        }
+      }
+    },
     "title": "Onboard to TAK",
     "windows": {
       "back": "Back",
@@ -174,9 +186,6 @@
       },
       "title": "Onboard to Deploy App"
     },
-    "wintak": {
-      "description": "Valitse käyttämäsi alusta (1), jos sitä ei tunnisteta oikein. Lataa pakettisi (2). Lue paketin tuomista koskevat ohjeet (3)."
-    },
     "disableAutoOpen": "Älä näytä minulle ohjeita automaattisesti"
   },
   "platform": {
@@ -185,7 +194,7 @@
     "ios": "iTAK",
     "select_placeholder": "Valitse alusta",
     "tracker": "TAK Tracker",
-    "windows": "WinTAK"
+    "windows": "TAKX / WinTAK (Windows)"
   },
   "tabs": {
     "android": {
@@ -286,6 +295,14 @@
         "phase5": "Viimeistely"
       }
     },
+    "desktop": {
+      "instructions_short": "Tarvitsetko apua TAKX:n asentamisessa?",
+      "open_instructions": "Avaa ohjeet",
+      "package_note": "TAKX käyttää samaa pakettia kuin ATAK",
+      "step1_installer": "Lataa TAKX-asennusohjelma:",
+      "step2_package": "Lataa asiakaspakettisi:",
+      "title": "TAKX-asennus"
+    },
     "ios": {
       "instructions_short": "Tarvitsetko apua paketin tuonnissa?",
       "open_instructions": "Avaa ohjeet",
@@ -371,8 +388,6 @@
       "title": "TAK Tracker -paketin asennus"
     },
     "windows": {
-      "instructions_short": "Tarvitsetko apua paketin tuonnissa?",
-      "open_instructions": "Avaa ohjeet",
       "phase1": {
         "step1_desc_1": "WinTAK vaatii työaseman kielen olevan englanti ja alueasetukseksi Yhdysvallat.",
         "step1_desc_2": "Ennen sovelluksen asentamista etsi Aika ja kieli -asetukset hakupalkista (vasemmasta alakulmasta).",
@@ -438,11 +453,13 @@
         "step2_desc": "TBD: Vianetsintä.",
         "step2_title": "2. Vianetsintä"
       },
-      "step1_download": "Lataa zip-paketti:",
-      "step1_note": "WinTAK käyttää samaa pakettia kuin ATAK",
       "step2_install": "Tuo paketti.",
       "step3_done": "Valmis, WinTAK on valmis käyttöön.",
-      "title": "WinTAK-paketin asennus",
+      "wintak": {
+        "description": "WinTAK käyttää samaa asiakaspakettia kuin TAKX, joten lataa paketti yltä. Itse WinTAK ladataan siitä paikasta, joka sinulle on ohjeistettu; tältä palvelimelta sitä ei saa.",
+        "open_instructions": "Avaa WinTAKin ohjeet",
+        "title": "Käytätkö mieluummin WinTAKia?"
+      },
       "wizard_title": {
         "phase1": "Aseta Windows-tietokoneesi kieli englanniksi",
         "phase2": "Lataa ja asenna WinTAK",
@@ -450,6 +467,12 @@
         "phase4": "Aseta mittayksiköt"
       }
     }
+  },
+  "takx": {
+    "checksum": "SHA-256-tarkistussumma, jolla voit tarkistaa ladatun tiedoston:",
+    "download": "Lataa TAKX {{version}}",
+    "file": "{{name}} · {{size}} Mt",
+    "unavailable": "TAKX-asennusohjelmaa ei ole saatavilla tältä palvelimelta. Pyydä sitä ylläpitäjältä."
   },
   "wizard": {
     "complete": "Valmis",

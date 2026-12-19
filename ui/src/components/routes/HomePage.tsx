@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import { OnboardingHandler } from "../instructions/onboarding/OnboardingHandler";
 import { PlatformSelect } from "../PlatformSelect";
 import { AndroidTab } from "../tabs/AndroidTab";
+import { DesktopTab } from "../tabs/DesktopTab";
 import { IosTab } from "../tabs/IosTab";
 import { TrackerTab } from "../tabs/TrackerTab";
-import { WindowsTab } from "../tabs/WindowsTab";
 
 import { detectPlatform, Platform } from "@/lib/detectPlatform";
 
@@ -32,7 +32,12 @@ export const HomePage = () => {
       case Platform.iOS:
         return <IosTab variant={platformToVariant[Platform.iOS]} />;
       case Platform.Windows:
-        return <WindowsTab variant={platformToVariant[Platform.Windows]} />;
+        return (
+          <DesktopTab
+            os="windows"
+            variant={platformToVariant[Platform.Windows]}
+          />
+        );
       case Platform.Tracker:
         return <TrackerTab variant={platformToVariant[Platform.Tracker]} />;
       default:

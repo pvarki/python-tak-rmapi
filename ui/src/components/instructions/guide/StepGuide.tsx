@@ -4,6 +4,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { forOs } from "./types";
 import type { GuideBlock, GuidePhase, GuideStep, GuideWidget } from "./types";
 
+import { TakxDownload } from "@/components/TakxDownload";
 import {
   Accordion,
   AccordionContent,
@@ -23,6 +24,7 @@ const WIDGETS: Record<GuideWidget, (context: WidgetContext) => ReactNode> = {
   "client-package": ({ packageVariant }) => (
     <ZipButton zipVariant={packageVariant} className="p-2" />
   ),
+  "takx-download": ({ os }) => os && <TakxDownload os={os} />,
 };
 
 const TRANS_COMPONENTS = {

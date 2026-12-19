@@ -1,7 +1,11 @@
 import type { DesktopOs } from "@/lib/detectPlatform";
 
 /** Interactive parts a step can embed between its texts and images. */
-export type GuideWidget = "client-package";
+export type GuideWidget =
+  /** ZipButton for the guide's packageVariant. */
+  | "client-package"
+  /** TAKX installer for the page's OS, from the server's manifest. */
+  | "takx-download";
 
 /**
  * One block of a step, rendered in order.

@@ -15,6 +15,7 @@ export const TAKX_GUIDE: Guide = {
           title: "guides.takx.install.download.title",
           blocks: [
             { text: "guides.takx.install.download.text" },
+            { widget: "takx-download" },
             { widget: "client-package" },
           ],
         },
