@@ -46,12 +46,25 @@ def write_chain(target: Path, certificates: List[x509.Certificate]) -> Path:
 
 
 @pytest.mark.asyncio
-async def test_client_trust_bundle_contains_all_anchors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The exported P12 contains the CFSSL chain, the HTTPS chain and the bundled public roots."""
+@pytest.mark.parametrize("private", [False, True])
+async def test_client_trust_bundle_contains_all_anchors(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, private: bool
+) -> None:
+    """The exported P12 contains the CFSSL chain, the HTTPS chain and only the selected extra CAs."""
     internal = make_ca_chain(["test CFSSL root", "test CFSSL intermediate"])
     https = make_ca_chain(["test LE root", "test LE intermediate"])
     monkeypatch.setattr(config, "TAK_CA_CHAIN_PATH", write_chain(tmp_path / "ca_chain.pem", internal))
     monkeypatch.setattr(config, "TAK_LE_CHAIN_PATH", write_chain(tmp_path / "fullchain.pem", https))
+    if private:
+        monkeypatch.setattr(config, "TEMPLATES_PATH", tmp_path)
+        ca_dir = tmp_path / "ca"
+        ca_dir.mkdir()
+        bundled = make_ca_chain(["private root", "private intermediate"]) + make_ca_chain(["second root"])
+        write_chain(ca_dir / "chain.pem", bundled[:2])
+        write_chain(ca_dir / "second.pem", bundled[2:])
+        write_chain(tmp_path / "unrelated.pem", make_ca_chain(["unrelated root"]))
+    else:
+        bundled = [x509.load_pem_x509_certificate((config.TEMPLATES_PATH / "ca" / "1_isrg-x1.pem").read_bytes())]
     package = TAKPackageZip(Mock(spec=UserCRUD))
     await package.tak_missionpackage_add_p12(
         "<Content>certs/{}.p12</Content>".format(config.TAK_CA_CERT_NAME), tmp_path
@@ -61,11 +74,6 @@ async def test_client_trust_bundle_contains_all_anchors(tmp_path: Path, monkeypa
     )
     assert key is None
     actual = ([cert] if cert is not None else []) + extra
-    bundled = [
-        x509.load_pem_x509_certificate(pem_file.read_bytes())
-        for pem_file in sorted(config.TEMPLATES_PATH.rglob("*.pem"))
-    ]
-    assert bundled, "no PEM trust anchors are shipped with the package"
     expected = internal + https + bundled
     assert len(actual) == len(expected)
     assert {item.fingerprint(hashes.SHA256()) for item in actual} == {
@@ -92,7 +100,7 @@ def test_missionpkg_templates_use_the_prefixed_ca_name() -> None:
 @pytest.mark.asyncio
 async def test_isrg_root_is_shipped() -> None:
     """The Let's Encrypt root must stay in the templates so clients trust the HTTPS endpoints."""
-    isrg = x509.load_pem_x509_certificate((config.TEMPLATES_PATH / "1_isrg-x1.pem").read_bytes())
+    isrg = x509.load_pem_x509_certificate((config.TEMPLATES_PATH / "ca" / "1_isrg-x1.pem").read_bytes())
     assert isrg.subject.rfc4514_string() == "CN=ISRG Root X1,O=Internet Security Research Group,C=US"
 
 

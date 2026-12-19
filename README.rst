@@ -22,10 +22,18 @@ TAK client packages trust the internal CFSSL intermediate and root from
 ``/ca_public/ca_chain.pem``. Override this path with ``TI_TAK_CA_CHAIN_PATH``
 when using a different mount. The chain must include the root CA.
 
-The HTTPS chain from ``/le_certs/rasenmaeher/fullchain.pem`` (override with
-``TI_TAK_LE_CHAIN_PATH``) and every ``*.pem`` under the templates folder, notably
-the Let's Encrypt ``ISRG Root X1``, are added to the same bundle. Clients need
-these to reach the TAKServer HTTPS endpoints, so both files must be mounted.
+Mount the HTTPS chain at ``/le_certs/rasenmaeher/fullchain.pem``.
+Use ``TI_TAK_LE_CHAIN_PATH`` to override this path.
+The client trust store includes both chains and all CA certificates in
+``*.pem`` files directly under ``takrmapi/templates/ca/``.
+The default package supplies Let's Encrypt ISRG Root X1 there.
+
+For private HTTPS, replace the contents of that directory in your container
+layer. Include the same private root that ATAK uses for the first download.
+Keep any public roots that the deployment still needs. Move existing extra
+CA files from other template directories into ``ca/``. The generator ignores
+subdirectories. Each file can contain multiple public CA certificates.
+Keep private keys out of this directory.
 
 The CA bundle is written as a **Java compatible** PKCS12 truststore
 (``pkcs12.serialize_java_truststore``, see ``takutils/pkcs12_helpers.py``): only
