@@ -12,8 +12,8 @@
         "link": {
           "text_1": "Tee tämä iPhonella. Napauta <bold>Avaa TAK Awaressa</bold>:",
           "text_2": "Napauta avautuvassa ikkunassa <bold>Avaa TAK Aware</bold>. Kun Safari kysyy, avataanko sivu TAK Awaressa, napauta <bold>Avaa</bold>. Jos Safari tarjoaa jotakin muuta sovellusta, kuten iTAKia, napauta <bold>Kumoa</bold> ja tuo paketti sen sijaan tiedostosta.",
-          "text_3": "Jos TAK Aware tuo pakettisi, se näyttää kaksi ilmoitusta. Napauta kummassakin <bold>OK</bold>. Ensimmäinen, <bold>Pref file imported with errors</bold>, on odotettu: TAK Aware ohittaa asetukset, joita vain ATAK käyttää. Toisessa lukee <bold>Data package processed successfully!</bold>",
-          "text_4": "Linkki toimii 5 minuuttia. Jos se ei enää toimi, napauta <bold>Avaa TAK Awaressa</bold> uudelleen. Jos TAK Aware avautuu mutta ei näytä ilmoitusta, tuo paketti tiedostosta alla olevalla tavalla.",
+          "text_3": "TAK Aware tuo pakettisi ja näyttää kaksi ilmoitusta. Napauta kummassakin <bold>OK</bold>. Ensimmäinen, <bold>Pref file imported with errors</bold>, on odotettu: TAK Aware ohittaa asetukset, joita vain ATAK käyttää. Toisessa lukee <bold>Data package processed successfully!</bold>",
+          "text_4": "Linkki toimii 5 minuuttia. Jos se ei enää toimi, napauta <bold>Avaa TAK Awaressa</bold> uudelleen.",
           "title": "Tuo paketti TAK Awareen"
         },
         "title": "Yhdistä palvelimeen"
@@ -226,7 +226,7 @@
           "title": "Data Sync"
         },
         "takaware-open": {
-          "description": "Tarkista, että alustaksi on valittu TAK Aware (1). Napauta Avaa TAK Awaressa (2) täällä tai sivulla, sitten Avaa TAK Aware (3) ja Safarin kysyessä Avaa. Jos TAK Aware tuo pakettisi, se näyttää kaksi ilmoitusta: napauta kummassakin OK (4). Jos mitään ei tuoda, ohjeissa on toinen tapa.",
+          "description": "Tarkista, että alustaksi on valittu TAK Aware (1). Napauta Avaa TAK Awaressa (2) täällä tai sivulla, sitten Avaa TAK Aware (3) ja Safarin kysyessä Avaa. TAK Aware tuo pakettisi ja näyttää kaksi ilmoitusta: napauta kummassakin OK (4).",
           "title": "Avaa TAK Awaressa"
         },
         "takaware-setup": {

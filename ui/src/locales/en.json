@@ -12,8 +12,8 @@
         "link": {
           "text_1": "Do this on your iPhone. Tap <bold>Open in TAK Aware</bold>:",
           "text_2": "In the window that opens, tap <bold>Open TAK Aware</bold>. When Safari asks whether to open the page in TAK Aware, tap <bold>Open</bold>. If Safari names another app, such as iTAK, tap <bold>Cancel</bold> and import the package from a file instead.",
-          "text_3": "If TAK Aware imports your package, it shows two messages. Tap <bold>OK</bold> on both. The first, <bold>Pref file imported with errors</bold>, is expected: TAK Aware skips the settings that only ATAK uses. The second reads <bold>Data package processed successfully!</bold>",
-          "text_4": "The link works for 5 minutes. If it has stopped working, tap <bold>Open in TAK Aware</bold> again. If TAK Aware opens but shows no message, import the package from a file as shown below.",
+          "text_3": "TAK Aware imports your package and shows two messages. Tap <bold>OK</bold> on both. The first, <bold>Pref file imported with errors</bold>, is expected: TAK Aware skips the settings that only ATAK uses. The second reads <bold>Data package processed successfully!</bold>",
+          "text_4": "The link works for 5 minutes. If it has stopped working, tap <bold>Open in TAK Aware</bold> again.",
           "title": "Open your package in TAK Aware"
         },
         "title": "Connect to the server"
@@ -226,7 +226,7 @@
           "title": "Data Sync"
         },
         "takaware-open": {
-          "description": "Check that your platform is TAK Aware (1). Tap Open in TAK Aware (2) here or on the page, then Open TAK Aware (3), and Open when Safari asks. If TAK Aware imports your package, it shows two messages: tap OK on both (4). If nothing is imported, the instructions show another way.",
+          "description": "Check that your platform is TAK Aware (1). Tap Open in TAK Aware (2) here or on the page, then Open TAK Aware (3), and Open when Safari asks. TAK Aware imports your package and shows two messages: tap OK on both (4).",
           "title": "Open in TAK Aware"
         },
         "takaware-setup": {

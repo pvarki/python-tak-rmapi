@@ -12,8 +12,8 @@
         "link": {
           "text_1": "Gör det här på din iPhone. Tryck på <bold>Öppna i TAK Aware</bold>:",
           "text_2": "Tryck på <bold>Öppna TAK Aware</bold> i fönstret som öppnas. När Safari frågar om sidan ska öppnas i TAK Aware trycker du på <bold>Öppna</bold>. Om Safari föreslår en annan app, till exempel iTAK, trycker du på <bold>Avbryt</bold> och importerar paketet från en fil i stället.",
-          "text_3": "Om TAK Aware importerar ditt paket visar den två meddelanden. Tryck på <bold>OK</bold> i båda. Det första, <bold>Pref file imported with errors</bold>, är väntat: TAK Aware hoppar över inställningar som bara ATAK använder. I det andra står det <bold>Data package processed successfully!</bold>",
-          "text_4": "Länken fungerar i 5 minuter. Om den har slutat fungera trycker du på <bold>Öppna i TAK Aware</bold> igen. Om TAK Aware öppnas men inte visar något meddelande importerar du paketet från en fil enligt nedan.",
+          "text_3": "TAK Aware importerar ditt paket och visar två meddelanden. Tryck på <bold>OK</bold> i båda. Det första, <bold>Pref file imported with errors</bold>, är väntat: TAK Aware hoppar över inställningar som bara ATAK använder. I det andra står det <bold>Data package processed successfully!</bold>",
+          "text_4": "Länken fungerar i 5 minuter. Om den har slutat fungera trycker du på <bold>Öppna i TAK Aware</bold> igen.",
           "title": "Öppna paketet i TAK Aware"
         },
         "title": "Anslut till servern"
@@ -226,7 +226,7 @@
           "title": "Data Sync"
         },
         "takaware-open": {
-          "description": "Kontrollera att plattformen är TAK Aware (1). Tryck på Öppna i TAK Aware (2) här eller på sidan, sedan på Öppna TAK Aware (3) och på Öppna när Safari frågar. Om TAK Aware importerar ditt paket visar den två meddelanden: tryck på OK i båda (4). Om inget importeras finns ett annat sätt i instruktionerna.",
+          "description": "Kontrollera att plattformen är TAK Aware (1). Tryck på Öppna i TAK Aware (2) här eller på sidan, sedan på Öppna TAK Aware (3) och på Öppna när Safari frågar. TAK Aware importerar ditt paket och visar två meddelanden: tryck på OK i båda (4).",
           "title": "Öppna i TAK Aware"
         },
         "takaware-setup": {
