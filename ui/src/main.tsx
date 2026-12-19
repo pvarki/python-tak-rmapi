@@ -20,6 +20,9 @@ const rootRoute = createRootRoute({
   ),
 });
 
+// Deploy App passes this in production; the quick-help guide needs a callsign.
+const SAMPLE_META = { theme: "dark", callsign: "STANDALONE" };
+
 const mtxRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "product/tak/$",
@@ -28,8 +31,7 @@ const mtxRoute = createRoute({
       data: {},
     };
 
-    // @ts-expect-error App's data prop typing isn't satisfied by the empty stand-alone sample
-    return <App data={SAMPLE_DATA.data} />;
+    return <App data={SAMPLE_DATA.data} meta={SAMPLE_META} />;
   },
 });
 

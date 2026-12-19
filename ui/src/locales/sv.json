@@ -1,18 +1,173 @@
 {
+  "guides": {
+    "takaware": {
+      "connect": {
+        "file": {
+          "text_1": "Importera då paketet från en fil. Ladda ner ditt klientpaket till din iPhone. Paketet innehåller ditt eget certifikat, så dela det inte med någon.",
+          "text_2": "Safari sparar paketet i mappen <bold>Hämtade filer</bold> i appen Filer.",
+          "text_3": "Håll fingret på paketet i appen Filer, tryck på <bold>Dela</bold> och välj <bold>TAK Aware</bold>. Tryck inte bara på zip-filen. Då packar Filer upp den, och TAK Aware behöver själva zip-filen.",
+          "text_4": "TAK Aware öppnas och visar två meddelanden: <bold>Pref file imported with errors</bold>, som är väntat, och <bold>Data package processed successfully!</bold> Tryck på <bold>OK</bold> i båda.",
+          "title": "Om länken inte fungerar"
+        },
+        "link": {
+          "text_1": "Gör det här på din iPhone. Tryck på <bold>Öppna ditt paket i TAK Aware</bold>:",
+          "text_2": "Tryck på <bold>Öppna TAK Aware</bold> i fönstret som öppnas. När Safari frågar om sidan ska öppnas i TAK Aware trycker du på <bold>Öppna</bold>. Om Safari föreslår en annan app, till exempel iTAK, trycker du på <bold>Avbryt</bold> och importerar paketet från en fil i stället.",
+          "text_3": "TAK Aware importerar ditt paket och visar två meddelanden. Tryck på <bold>OK</bold> i båda. Det första, <bold>Pref file imported with errors</bold>, är väntat. TAK Aware hoppar över inställningar som bara ATAK använder. I det andra står det <bold>Data package processed successfully!</bold>",
+          "text_4": "Länken fungerar i 5 minuter. Om den har slutat fungera trycker du på <bold>Öppna ditt paket i TAK Aware</bold> igen.",
+          "title": "Öppna paketet i TAK Aware"
+        },
+        "title": "Anslut till servern"
+      },
+      "datasync": {
+        "subscribe": {
+          "text_1": "Tryck på <bold>Data Sync</bold> i inställningarna. Där listas serverns flöden.",
+          "text_2": "Tryck på det flöde du har blivit anvisad, till exempel <bold>RECON</bold>, och sedan på <bold>Download and Subscribe</bold>.",
+          "text_3": "När TAK Aware meddelar <bold>Mission Sync Completed</bold> trycker du på <bold>OK</bold>. Flödet hålls nu uppdaterat på din telefon.",
+          "title": "Gå med i ett flöde"
+        },
+        "title": "Data Sync"
+      },
+      "install": {
+        "app": {
+          "text_1": "Installera TAK Aware från App Store. Appen är gratis och kräver iOS 16.6 eller senare.",
+          "text_2": "Bilderna i den här guiden kommer från en tidigare version av TAK Aware, så det du ser kan se lite annorlunda ut.",
+          "title": "Installera appen"
+        },
+        "title": "Installera TAK Aware"
+      },
+      "setup": {
+        "finish": {
+          "text_1": "När TAK Aware frågar <bold>Would you like to connect to a TAK Server?</bold> trycker du på <bold>Skip</bold>. Du ansluter till servern i nästa del av guiden.",
+          "text_2": "Tryck på <bold>Close Onboarding</bold> i den sista vyn. TAK Aware öppnar kartan.",
+          "title": "Slutför inställningen"
+        },
+        "location": {
+          "text_1": "Öppna TAK Aware och tryck på <bold>Next</bold>. När iOS frågar om din plats tillåter du den medan appen används (<bold>Allow While Using App</bold>).",
+          "text_2": "Om din position ska skickas även när appen ligger i bakgrunden trycker du på <bold>Enable</bold> och tillåter platsen alltid (<bold>Change to Always Allow</bold>). Hoppa över detta genom att trycka på <bold>Next</bold>.",
+          "title": "Tillåt platstjänster"
+        },
+        "title": "Ställ in TAK Aware",
+        "user": {
+          "text_1": "Under <bold>User Information</bold> ersätter du den föreslagna <bold>Call Sign</bold> med <bold>{{callsign}}</bold>, exakt som i Deploy App. Paketet ställer inte in den åt dig.",
+          "text_2": "Välj ditt lags färg och din roll om din enhet använder dem och tryck sedan på <bold>Next</bold>.",
+          "title": "Ange din anropssignal"
+        }
+      },
+      "use": {
+        "connection": {
+          "text_1": "Rutan nere till höger på kartan visar <bold>CONNECTED</bold>, din anropssignal och din position. Andra användare syns på kartan.",
+          "text_2": "Den första ikonen i raden högst upp (två personer) öppnar kontakterna (<bold>Contacts</bold>), alltså användarna som är online.",
+          "title": "Kontrollera anslutningen"
+        },
+        "settings": {
+          "text_1": "Ikonen med tre streck uppe till höger öppnar inställningarna (<bold>Settings</bold>). Där kan du ändra anropssignal, lag och roll. <bold>Server Information</bold> visar din server.",
+          "text_2": "Under <bold>Situational Awareness</bold> > <bold>Base Map</bold> väljer du karta: <bold>Standard</bold>, <bold>Hybrid</bold>, <bold>Satellite</bold> eller <bold>Flyover</bold>. TAK Aware importerar inte MML-kartorna (Maastokartta och de andra) från ditt paket.",
+          "title": "Inställningar"
+        },
+        "title": "Anslutning och inställningar",
+        "units": {
+          "text_1": "Tryck på koordinaterna i rutan för att växla till MGRS. Tryck på hastigheten för att växla till km/h.",
+          "title": "Koordinater och enheter"
+        }
+      }
+    },
+    "takx": {
+      "connect": {
+        "callsign": {
+          "text_1": "Ange din anropssignal innan du importerar paketet. Paketet ställer inte in den, så annars skulle TAKX ansluta till servern som VALOR, dess standardanropssignal.",
+          "text_2": "Klicka på menyknappen (tre streck) till vänster om <bold>Home</bold> och välj <bold>Settings</bold>.",
+          "text_3": "Klicka på <bold>My Preferences</bold>.",
+          "text_4": "Klicka på <bold>My Callsign</bold>, skriv <bold>{{callsign}}</bold> exakt som i Deploy App och klicka på <bold>OK</bold>. På samma sida kan du ange ditt lags färg och din roll.",
+          "title": "Ange din anropssignal"
+        },
+        "check": {
+          "text_1": "Inom några sekunder visas en grön stapel längst till vänster på serverraden. TAKX är nu anslutet. Ikonen <bold>TAK Network Status</bold> nere till höger blir också grön.",
+          "text_2": "<bold>Home</bold> > <bold>Contacts</bold> visar de andra användarna på servern.",
+          "text_3": "TAKX ansluter inte igen av sig självt efter en omstart. Anslut igen genom att öppna <bold>TAK Servers</bold> och klicka på knappen med två små datorer på serverraden, precis till vänster om pennan. När du håller muspekaren över knappen visas <bold>Connect</bold>.",
+          "title": "Kontrollera anslutningen"
+        },
+        "import": {
+          "text_1": "Klicka på <bold>TAK Servers</bold> på fliken <bold>Home</bold> och sedan på <bold>Import</bold> i panelen som öppnas.",
+          "text_2": "Välj ditt klientpaket (namnet slutar på <bold>_atak.zip</bold>) och klicka på <bold>Import</bold>.",
+          "title": "Importera paketet"
+        },
+        "package": {
+          "text_1": "Ladda ner ditt klientpaket. Paketet innehåller ditt eget certifikat, så dela det inte med någon.",
+          "title": "Ladda ner ditt klientpaket"
+        },
+        "start": {
+          "linux": "Använd skrivbordsikonen eller kör <code>TAKX</code> i en terminal. Starta det som din egen användare, inte med sudo.",
+          "text_1": "Starta TAKX. Den första starten kan ta några minuter. TAKX öppnas med en jordglob, och det finns ingen installationsguide.",
+          "title": "Starta TAKX"
+        },
+        "title": "Anslut till servern"
+      },
+      "datasync": {
+        "open": {
+          "text_1": "Data Sync finns bakom den lilla pilen till höger om <bold>Data Pack</bold>. Klicka på pilen och välj <bold>Data Sync</bold>. Panelen visar serverns flöden.",
+          "title": "Öppna Data Sync"
+        },
+        "subscribe": {
+          "text_1": "Klicka på nedladdningsknappen (ett moln) bredvid det flöde du har blivit anvisad, till exempel <bold>RECON</bold>.",
+          "text_2": "Klicka på <bold>Download and stay synced</bold>.",
+          "text_3": "Flödet har nu en grön knapp. Den öppnar flödets kartobjekt, filer och loggar.",
+          "text_4": "Klicka inte på papperskorgen bredvid ett flöde. TAKX 5.9 har ingen knapp för att lämna ett flöde, och papperskorgen kan ta bort flödet från servern för alla.",
+          "title": "Gå med i ett flöde"
+        },
+        "title": "Data Sync"
+      },
+      "install": {
+        "download": {
+          "text_1": "Ladda ner installationsprogrammet för TAKX till din dator. Det innehåller den Java som TAKX behöver, så du behöver inte installera Java själv.",
+          "title": "Ladda ner installationsprogrammet"
+        },
+        "run": {
+          "linux_1": "TAKX för Linux fungerar bara på 64-bitars Intel- och AMD-datorer (x86_64). Installationsprogrammet måste köras som root. Öppna en terminal i mappen dit du laddade ner det och kör:",
+          "linux_2": "<code>chmod +x takx-unix-*.sh</code>",
+          "linux_3": "<code>sudo ./takx-unix-*.sh</code>",
+          "linux_4": "Installationsprogrammet frågar hur kraftfull datorns grafik är. Välj <bold>SMALL</bold> för de flesta bärbara datorer och <bold>MEDIUM</bold> för stationära.",
+          "linux_5": "Gå igenom de övriga vyerna med <bold>Next</bold> utan att ändra standardvalen och klicka sedan på <bold>Install</bold>. När du ser <bold>Completing the TAKX Setup Wizard</bold> klickar du på <bold>Finish</bold>.",
+          "linux_6": "<bold>Använd TAKX bara på en dator som ingen annan använder.</bold> Installationsprogrammet ger alla datorns användare rätt att ändra TAKX-filerna, och när du har importerat ditt paket kan andra användare läsa ditt certifikat.",
+          "title": "Kör installationsprogrammet",
+          "windows_1": "Dubbelklicka på installationsprogrammet du laddade ner. Du behöver administratörsrättigheter på datorn.",
+          "windows_2": "Windows kan varna för filen eller fråga om installationsprogrammet får göra ändringar på din enhet. Fortsätt bara om utgivaren som visas är <bold>PLANNED SYSTEMS INTERNATIONAL, INC.</bold> Om Microsoft Defender SmartScreen varnar ser du utgivaren när du väljer <bold>Mer information</bold>. Välj sedan <bold>Kör ändå</bold>. Om utgivaren är en annan eller okänd ska du inte köra filen utan meddela administratören.",
+          "windows_3": "Installationsprogrammet frågar hur kraftfull datorns grafik är. Välj <bold>SMALL</bold> för de flesta bärbara datorer och <bold>MEDIUM</bold> för stationära. Behåll övriga standardval. Installationsprogrammet kan också installera Microsoft Visual C++ Redistributable och be dig godkänna dess licens.",
+          "windows_4": "När Windows frågar om TAKX får använda nätverk tillåter du det. Annars når TAKX inte servern."
+        },
+        "title": "Installera TAKX"
+      },
+      "settings": {
+        "location": {
+          "text_1": "En dator har ingen GPS, så kartan visar <bold>NO GPS</bold> nere till höger. Ange din position för hand så att andra ser var du är.",
+          "text_2": "Gå till <bold>Settings</bold> > <bold>My Preferences</bold> > <bold>Location Preferences</bold>, välj <bold>Fixed Location</bold> under <bold>Select a Location Provider</bold> och klicka på knappen <bold>Configure...</bold> bredvid.",
+          "text_3": "Skriv din position i decimalgrader, DM, DMS eller MGRS och klicka på <bold>OK</bold>.",
+          "text_4": "Rutan nere till höger visar nu din anropssignal och din position i MGRS.",
+          "title": "Ange din position"
+        },
+        "maps": {
+          "text_1": "<bold>Home</bold> > <bold>Maps & Favorites</bold> visar kartlagren. TAKX börjar med <bold>USGS Imagery</bold>.",
+          "text_2": "TAKX använder inte kartkällorna i klientpaketet.",
+          "title": "Karta"
+        },
+        "title": "Position och inställningar",
+        "units": {
+          "text_1": "TAKX visar MGRS-koordinater och metriska enheter som standard, så du behöver inte ändra något. Du kan kontrollera dem under <bold>Settings</bold> > <bold>Display Preferences</bold> > <bold>Unit Display Format Preferences</bold>.",
+          "title": "Koordinater och enheter"
+        }
+      }
+    }
+  },
   "intro": {
     "description": "TAK (Team Awareness Kit): En GPS-baserad plattform för spårning av egna styrkor i realtid, delning av observationer och mottagning av lägesuppdateringar.",
     "title": "TAK"
-  },
-  "loading": {
-    "user_data": "Laddar användardata..."
   },
   "onboarding": {
     "android": {
       "downloadFromPlayStore": "Ladda ner från Google Play Store",
       "steps": {
         "tak-auto-import": {
-          "description": "För att ansluta till servern, tryck på knappen. Kontrollera att ATAK öppnar ett popup-fönster och välj \"Ja\".\n\nOm ATAK inte öppnar ett popup-fönster, försök igen.",
-          "title": "Automatisk import"
+          "description": "Tryck på Öppna ditt paket i ATAK (1) och sedan på Öppna ATAK och anslut till tjänsten (2). När ATAK frågar om paketet ska importeras väljer du Yes. Om ATAK inte frågar, försök igen.",
+          "title": "Öppna ditt paket i ATAK"
         },
         "tak-data-sync": {
           "description": "Du behöver aktivera tillägget Data Sync för att kunna använda ATAK",
@@ -26,10 +181,6 @@
           "description": "I ATAK har du flera alternativ. Använd fliken Meddelanden för att kommunicera med ditt team. Fliken Flöden hjälper dig att följa trafik och händelser i ATAK. Tryck på menyn Verktyg för fler alternativ, inklusive fliken Plugins. Längst ner ser du statusen för din aktuella ATAK.",
           "title": "ATAK-verktyg"
         },
-        "tak-manual-import": {
-          "description": "Du kan också importera konfigurationspaketet manuellt.",
-          "title": "Manuell import"
-        },
         "tak-plugins": {
           "description": "I menyn Verktyg hittar du fliken Plugins.",
           "title": "ATAK-plugins (tillägg)"
@@ -41,9 +192,7 @@
       }
     },
     "back": "Bakåt",
-    "clickToEnlarge": "Klicka för att förstora",
     "completion": "Onboarding slutförd!",
-    "completionDesc": "Du är nu redo att arbeta med full kapacitet.",
     "finish": "Slutför",
     "general": {
       "steps": {
@@ -61,114 +210,82 @@
         }
       }
     },
-    "imageMissing": "Bild saknas",
     "ios": {
       "downloadFromAppStore": "Ladda ner från App Store",
       "steps": {
-        "itak-import": {
-          "description": "Öppna menyn \"Packages\" och lägg till ett nytt paket från din lokala enhet. Välj filen som du laddade ned tidigare.",
-          "title": "Importera paketet"
-        },
-        "itak-settings": {
-          "description": "Inställningar nås från det övre högra hörnet. Där kan du ändra karta och preferenser. Rekommenderas: Ändra enheter i inställningarna till att använda MGRS och metriska enheter.",
-          "title": "Ändra inställningar"
-        },
-        "itak-setup": {
-          "description": "Öppna iTAK. När du tillfrågas om tillåtelse att komma åt enheter i lokala nätverk, välj 'tillåt inte'. TILLÅT alla andra behörigheter. Du bör ställa in din anropssignal (callsign) så att den matchar den i Deploy App.",
-          "title": "Konfigurera iTAK"
-        },
-        "itak-sync1": {
-          "description": "Öppna menyn \"Data Sync\" och prenumerera på \"RECON\"-flödet.",
-          "title": "Data Sync (1/2)"
-        },
-        "itak-sync2": {
-          "description": "Gå tillbaka till menyn \"Data Sync\" och gör en fullständig synkronisering.",
-          "title": "Data Sync (2/2)"
-        },
         "tak-download": {
-          "description": "Ladda ner iTAK-appen från App Store och installera den:",
+          "description": "Ladda ner TAK Aware-appen från App Store och installera den:",
           "title": "Ladda ner"
         },
-        "tak-package": {
-          "description": "Kontrollera att din plattform är rätt inställd. Ladda därefter ner ditt klientpaket.",
-          "title": "Nedladdning av paket"
+        "takaware-connected": {
+          "description": "Rutan nere till höger på kartan visar CONNECTED (1). Tryck på koordinaterna för att växla till MGRS (2) och på hastigheten för att växla till km/h (3).",
+          "title": "Kontrollera anslutningen"
+        },
+        "takaware-data-sync": {
+          "description": "Öppna inställningarna (tre streck uppe till höger) och tryck på Data Sync (1). Tryck på det flöde du har blivit anvisad, till exempel RECON (2), och sedan på Download and Subscribe (3).",
+          "title": "Data Sync"
+        },
+        "takaware-open": {
+          "description": "Kontrollera att plattformen är TAK Aware (1). Tryck på Öppna ditt paket i TAK Aware (2) här eller på sidan, sedan på Öppna TAK Aware (3) och på Öppna när Safari frågar. TAK Aware importerar ditt paket och visar två meddelanden. Tryck på OK i båda (4).",
+          "title": "Öppna ditt paket i TAK Aware"
+        },
+        "takaware-setup": {
+          "description": "Öppna TAK Aware och tillåt platstjänster (1). Ersätt den föreslagna Call Sign med {{callsign}}, exakt som i Deploy App (2), och tryck på Next (3). När appen frågar om att ansluta till en TAK-server trycker du på Skip (4).",
+          "title": "Ställ in TAK Aware"
         },
         "welcome": {
-          "description": "Välkommen till iTAK-installationen",
+          "description": "Välkommen till TAK Aware-installationen",
           "title": "Välkommen"
         }
       }
     },
-    "next": "Next",
-    "of": "av",
-    "progressSaved": "Your onboarding progress has been saved.",
-    "review": "Review onboarding",
+    "next": "Nästa",
     "step": "Steg",
-    "title": "Onboard to TAK",
-    "windows": {
-      "back": "Back",
-      "clickToEnlarge": "Click to enlarge",
-      "completion": "Onboarding Completed!",
-      "completionDesc": "You're all set and ready to operate at full capacity.",
-      "finish": "Finish",
-      "imageMissing": "Image not available",
-      "next": "Next",
-      "of": "of",
-      "progressSaved": "Your onboarding progress has been saved.",
-      "review": "Review onboarding",
-      "step": "Step",
+    "takx": {
       "steps": {
-        "health": {
-          "description": "See how everything's running at a glance. Check if your systems are healthy and your network is connected.",
-          "title": "System Status"
+        "callsign": {
+          "description": "Ange din anropssignal innan du importerar paketet. Öppna menyknappen (1) > Settings (2) > My Preferences (3) > My Callsign (4) och skriv {{callsign}} exakt som i Deploy App.",
+          "title": "Ange din anropssignal"
         },
-        "instructions": {
-          "description": "Need help getting started? Find step-by-step guides and tips for making the most of Modular Apps.",
-          "title": "Help & Guides"
+        "data-sync": {
+          "description": "Klicka på pilen bredvid Data Pack (1) och välj Data Sync (2). Klicka på nedladdningsknappen för det flöde du har blivit anvisad, till exempel RECON (3), och sedan på Download and stay synced (4).",
+          "title": "Data Sync"
         },
-        "invite": {
-          "description": "Bring new people onto your team with secure invite codes or QR codes. Share them however works best for you.",
-          "title": "Invite People"
+        "download": {
+          "linux": "Kontrollera att plattformen är TAKX (Linux) (1). Ladda ner TAKX-installationsprogrammet (2) och ditt klientpaket (3). Gör installationsprogrammet körbart och kör det med sudo. Guiden på docs.opendefence.fi finns som länk längst ner (4).",
+          "title": "Ladda ner TAKX",
+          "windows": "Kontrollera att plattformen är TAKX / WinTAK (Windows) (1). Ladda ner TAKX-installationsprogrammet (2) och ditt klientpaket (3) och kör sedan installationsprogrammet. Guiderna på docs.opendefence.fi finns som länkar längst ner (4)."
         },
-        "products": {
-          "description": "Launch the Team Awareness Kit and other apps you need. Everything's ready to go when you are.",
-          "title": "Your Apps"
+        "import": {
+          "description": "Klicka på TAK Servers (1) på fliken Home och sedan på Import (2). Välj ditt paket och klicka på Import (3). En grön stapel (4) betyder att TAKX är anslutet. Efter en omstart klickar du på knappen med två små datorer på serverraden (Connect).",
+          "title": "Importera paketet"
         },
-        "users": {
-          "description": "See who's on your team, approve new members, and manage everyone's access. Keep things secure and organized.",
-          "title": "Team Members"
-        },
-        "welcome": {
-          "description": "This is your home base for managing everything. Launch apps, check system status, and keep your team organized—all in one place.",
-          "title": "Welcome!"
+        "wintak": {
+          "description": "WinTAK använder samma klientpaket som TAKX. Ladda ner WinTAK bredvid TAKX (1). Dess guide finns på docs.opendefence.fi (2).",
+          "title": "Eller använd WinTAK"
         }
-      },
-      "title": "Onboard to Deploy App"
-    },
-    "wintak": {
-      "description": "Välj den plattform du använder (1) om den inte detekteras korrekt. Ladda ner ditt paket (2). Läs instruktionerna för hur du importerar ditt paket (3)."
+      }
     },
     "disableAutoOpen": "Visa inte guider automatiskt för mig"
   },
   "platform": {
     "android": "ATAK",
     "choose": "Välj plattform",
-    "ios": "iTAK",
+    "ios": "TAK Aware",
+    "linux": "TAKX (Linux)",
     "select_placeholder": "Välj plattform",
     "tracker": "TAK Tracker",
-    "windows": "WinTAK"
+    "windows": "TAKX / WinTAK (Windows)"
   },
   "tabs": {
     "android": {
-      "instructions_short": "Behöver du hjälp med att importera paketet?",
-      "open_atak": "ATAK: Importera paketet automatiskt",
+      "open_atak": "Öppna ditt paket i ATAK",
       "open_atak_dialog": {
-        "description": "Klicka på knappen nedan för att öppna i ATAK",
+        "description": "Tryck på knappen nedan för att öppna ATAK",
         "note": "När ATAK öppnas och frågar om import av ett paket med en lång länk, välj \"Yes\"",
         "open": "Öppna ATAK och anslut till tjänsten",
-        "title": "Automatisk import av ATAK-uppdragspaket"
+        "title": "Öppna ditt paket i ATAK"
       },
-      "open_atak_manual_note": "Eller importera paketet manuellt",
       "open_instructions": "Öppna instruktioner",
       "phase1": {
         "step1_desc_civ": "Ladda ner appen ATAK-CIV från Play Store och installera den:",
@@ -191,7 +308,7 @@
         "step3_desc_2": "Du kommer att få flera notiser om att konfigurationsfiler laddas.",
         "step3_desc_3": "Den initiala konfigurationen är klar.",
         "step3_desc_4": "Kontrollera det nedre högra hörnet för att bekräfta att din serveranslutning är aktiv (grön lampa).",
-        "step3_title": "3. Tryck på Done - inställningar laddas"
+        "step3_title": "3. Tryck på Done. Inställningarna laddas."
       },
       "phase3": {
         "step1_desc_1": "Tryck på de tre linjerna (hamburgermenyn) i det övre högra hörnet.",
@@ -245,32 +362,55 @@
         "step3_desc_2_5": "Tryck på <bold>OK</bold>.",
         "step3_title": "3. Kontrollera och ändra anropssignal vid behov"
       },
-      "step1_download": "Ladda ner zip-paketet:",
-      "step2_install": "Importera paketet till appen.",
-      "step3_done": "ATAK är redo att användas.",
-      "title": "Installation av ATAK-paket",
+      "title": "ATAK",
       "wizard_title": {
         "phase1": "Installera Android-appar",
         "phase2": "Importera datapaket",
         "phase3": "Justera inställningar",
         "phase4": "Data Sync",
         "phase5": "Slutför installation"
+      },
+      "step1_app": "Installera ATAK-CIV från Google Play",
+      "store": "ATAK-CIV i Google Play",
+      "step2_open": "Anslut ATAK till servern",
+      "alternative": {
+        "title": "Eller importera paketet själv",
+        "text": "Ladda ner ditt klientpaket och importera det i ATAK. Instruktionerna visar hur."
       }
     },
+    "desktop": {
+      "step2_package": "Ladda ner ditt klientpaket och importera det i appen",
+      "title_windows": "TAKX och WinTAK",
+      "title_linux": "TAKX",
+      "step1_app_windows": "Installera TAKX eller WinTAK",
+      "step1_app_linux": "Installera TAKX",
+      "wintak_download": "Ladda ner WinTAK",
+      "package_note_windows": "TAKX och WinTAK använder samma paket som ATAK.",
+      "package_note_linux": "TAKX använder samma paket som ATAK.",
+      "guides": "Steg-för-steg-guider på docs.opendefence.fi:",
+      "guide_takx": "TAKX-guide",
+      "guide_wintak": "WinTAK-guide"
+    },
     "ios": {
-      "instructions_short": "Behöver du hjälp med att importera paketet?",
+      "itak": {
+        "description": "iTAK behöver ett eget klientpaket. I TAK Aware använder du paketet ovan. Installera iTAK, ladda ner dess paket och följ iTAK-instruktionerna.",
+        "open_instructions": "Öppna iTAK-instruktioner",
+        "store": "iTAK i App Store",
+        "title": "Använder du iTAK?"
+      },
       "open_instructions": "Öppna instruktioner",
+      "open_takaware": "Öppna ditt paket i TAK Aware",
+      "open_takaware_dialog": {
+        "description": "Tryck på knappen nedan för att öppna TAK Aware",
+        "note": "När Safari frågar om sidan ska öppnas i TAK Aware trycker du på Öppna. Om den föreslår en annan app trycker du på Avbryt och laddar ner paketet i stället. Länken fungerar i 5 minuter.",
+        "open": "Öppna TAK Aware",
+        "title": "Öppna paketet i TAK Aware"
+      },
       "phase1": {
-        "download_client_package": "Ladda ner ditt klientpaket",
         "step1_desc_1": "Ladda ner iTAK-appen från App Store och installera den.",
         "step1_desc_2": "Tryck på knappen nedan för att hämta appen.",
         "step1_desc_title": "Ladda ner iTAK",
-        "step1_title": "1. Ladda ner applikationerna",
-        "step2_desc_1": "Ladda ner ditt klientpaket genom att trycka på den gröna knappen nedan.",
-        "step2_desc_2": "Du kan även hitta samma knapp på framsidan.",
-        "step2_desc_title": "Ladda ner ditt klientpaket",
-        "step2_title": "2. Ladda ner ditt klientpaket",
-        "zip_file_warning": "OBS! Zip-filen behöver inte extraheras!"
+        "step1_title": "1. Ladda ner applikationerna"
       },
       "phase2": {
         "step1_desc_1": "Öppna iTAK-appen.",
@@ -323,16 +463,19 @@
         "step3_desc_2": "Flödet kommer att visas i din Data Synkronisering-meny. Instruktioner för att använda flödet finns i gruppinstruktionerna.",
         "step3_title": "Flödet är tillgängligt"
       },
-      "step1_download": "Ladda ner zip-paketet:",
-      "step2_install": "Importera paketet.",
-      "step3_done": "Klart, iTAK är redo att användas.",
-      "title": "iTAK Paketinstallation",
+      "title": "TAK Aware",
       "wizard_title": {
-        "phase1": "Installera iOS-appar",
+        "phase1": "Installera iTAK",
         "phase2": "Gör de grundläggande inställningarna",
         "phase3": "Anslut till servern",
         "phase4": "Ställ in enheter",
         "phase5": "Aktivera Data Synkronisering"
+      },
+      "step1_app": "Installera TAK Aware från App Store",
+      "step2_open": "Anslut TAK Aware till servern",
+      "alternative": {
+        "title": "Eller importera paketet själv",
+        "text": "Ladda ner ditt klientpaket och importera det i TAK Aware. Instruktionerna visar hur."
       }
     },
     "tracker": {
@@ -342,8 +485,6 @@
       "title": "TAK Tracker Paketinstallation"
     },
     "windows": {
-      "instructions_short": "Behöver du hjälp med att importera paketet?",
-      "open_instructions": "Öppna instruktioner",
       "phase1": {
         "step1_desc_1": "WinTAK kräver att arbetsstationens språk är engelska och regioninställningen är USA.",
         "step1_desc_2": "Innan du installerar applikationen, sök efter Tid och Språk från sökfältet (nere till vänster).",
@@ -409,11 +550,6 @@
         "step2_desc": "TBD: Felsökning.",
         "step2_title": "2. Felsökning"
       },
-      "step1_download": "Ladda ner zip-paketet:",
-      "step1_note": "WinTAK använder samma paket som ATAK",
-      "step2_install": "Importera paketet.",
-      "step3_done": "Klart, WinTAK är redo att användas.",
-      "title": "WinTAK Paketinstallation",
       "wizard_title": {
         "phase1": "Ställ in Windows PC:s språk till engelska",
         "phase2": "Ladda ner och installera WinTAK",
@@ -421,6 +557,17 @@
         "phase4": "Ställ in måttenheter"
       }
     }
+  },
+  "takx": {
+    "callsign_note": {
+      "link": "Så anger du din anropssignal",
+      "text": "TAKX hämtar inte din anropssignal från klientpaketet. Ange {{callsign}} själv innan du importerar paketet, annars ansluter TAKX till servern som VALOR.",
+      "title": "Ange din anropssignal i TAKX"
+    },
+    "checksum": "SHA-256-kontrollsumma för att kontrollera den nedladdade filen:",
+    "download": "Ladda ner TAKX {{version}}",
+    "file": "{{name}} · {{size}} MB",
+    "unavailable": "TAKX-installationsprogrammet finns inte på den här servern. Be administratören om det."
   },
   "wizard": {
     "complete": "Klar",

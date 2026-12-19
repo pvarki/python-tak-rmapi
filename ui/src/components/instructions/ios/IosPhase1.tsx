@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
+import { ITAK_APP_STORE_URL } from "@/lib/storeLinks";
 
 export const IosPhase1 = () => {
   const { t } = useTranslation("tak");
@@ -41,7 +42,7 @@ export const IosPhase1 = () => {
                       components={{ bold: <span className="font-semibold" /> }}
                     />
                   </p>
-                  <a href="https://apps.apple.com/us/app/itak/id1561656396">
+                  <a href={ITAK_APP_STORE_URL}>
                     <img
                       src="/ui/tak/download-buttons/ios/app-store-badge.svg"
                       width="200px"

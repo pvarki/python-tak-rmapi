@@ -4,18 +4,17 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { AndroidDownload } from "./android/AndroidDownload";
-import { IosDownload } from "./ios/IosDownload";
+import {
+  LinuxTakxDownload,
+  WindowsTakxDownload,
+  WintakLinks,
+} from "./desktop/DesktopDownload";
+import { IosDownload, TakAwareOpen } from "./ios/IosDownload";
 
+import { PlatformSelect } from "@/components/PlatformSelect";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import useHealthCheck from "@/hooks/helpers/useHealthcheck";
 import { useMetadata } from "@/hooks/use-metadata";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -69,7 +68,7 @@ const ONBOARDING_STEPS: Record<Platform, OnboardingStep[]> = {
       id: "atak-auto-import",
       title: "onboarding.android.steps.tak-auto-import.title",
       description: "onboarding.android.steps.tak-auto-import.description",
-      image: "/ui/tak/assets/Onboarding/AUTO_IMPORT.png",
+      image: "/ui/tak/assets/Onboarding/android/default/auto_connect.webp",
       mobileImage:
         "/ui/tak/assets/Onboarding/android/default/auto_connect.webp",
     },
@@ -104,11 +103,10 @@ const ONBOARDING_STEPS: Record<Platform, OnboardingStep[]> = {
       mobileImage: "/ui/tak/assets/Onboarding/WELCOME.png",
     },
     {
-      id: "ios-download",
+      id: "takaware-download",
       title: "onboarding.ios.steps.tak-download.title",
       description: "onboarding.ios.steps.tak-download.description",
-      image: "/ui/tak/assets/Onboarding/ios/download.png",
-      mobileImage: "/ui/tak/assets/Onboarding/ios/download.png",
+      image: "/ui/tak/assets/Onboarding/takaware/download.webp",
       customComponent: IosDownload,
     },
     {
@@ -119,47 +117,29 @@ const ONBOARDING_STEPS: Record<Platform, OnboardingStep[]> = {
       mobileImage: "/ui/tak/assets/Onboarding/RETURN.png",
     },
     {
-      id: "ios-package",
-      title: "onboarding.ios.steps.tak-package.title",
-      description: "onboarding.ios.steps.tak-package.description",
-      image: "/ui/tak/assets/Onboarding/ios/package_download.png",
-      mobileImage: "/ui/tak/assets/Onboarding/ios/package_download.png",
+      id: "takaware-setup",
+      title: "onboarding.ios.steps.takaware-setup.title",
+      description: "onboarding.ios.steps.takaware-setup.description",
+      image: "/ui/tak/assets/Onboarding/takaware/setup.webp",
     },
     {
-      id: "ios-setup",
-      title: "onboarding.ios.steps.itak-setup.title",
-      description: "onboarding.ios.steps.itak-setup.description",
-      image: "/ui/tak/assets/Onboarding/ios/itak_pages.webp",
-      mobileImage: "/ui/tak/assets/Onboarding/ios/itak_pages.webp",
+      id: "takaware-open",
+      title: "onboarding.ios.steps.takaware-open.title",
+      description: "onboarding.ios.steps.takaware-open.description",
+      image: "/ui/tak/assets/Onboarding/takaware/open.webp",
+      customComponent: TakAwareOpen,
     },
     {
-      id: "ios-settings",
-      title: "onboarding.ios.steps.itak-settings.title",
-      description: "onboarding.ios.steps.itak-settings.description",
-      image: "/ui/tak/assets/Onboarding/ios/itak_settings.webp",
-      mobileImage: "/ui/tak/assets/Onboarding/ios/itak_settings.webp",
+      id: "takaware-connected",
+      title: "onboarding.ios.steps.takaware-connected.title",
+      description: "onboarding.ios.steps.takaware-connected.description",
+      image: "/ui/tak/assets/Onboarding/takaware/connected.webp",
     },
     {
-      id: "ios-import",
-      title: "onboarding.ios.steps.itak-import.title",
-      description: "onboarding.ios.steps.itak-import.description",
-      image: "/ui/tak/assets/Onboarding/ios/itak_package.webp",
-      mobileImage: "/ui/tak/assets/Onboarding/ios/itak_package.webp",
-    },
-
-    {
-      id: "ios-sync1",
-      title: "onboarding.ios.steps.itak-sync1.title",
-      description: "onboarding.ios.steps.itak-sync1.description",
-      image: "/ui/tak/assets/Onboarding/ios/itak_sync1.webp",
-      mobileImage: "/ui/tak/assets/Onboarding/ios/itak_sync1.webp",
-    },
-    {
-      id: "ios-sync2",
-      title: "onboarding.ios.steps.itak-sync2.title",
-      description: "onboarding.ios.steps.itak-sync2.description",
-      image: "/ui/tak/assets/Onboarding/ios/itak_sync2.webp",
-      mobileImage: "/ui/tak/assets/Onboarding/ios/itak_sync2.webp",
+      id: "takaware-data-sync",
+      title: "onboarding.ios.steps.takaware-data-sync.title",
+      description: "onboarding.ios.steps.takaware-data-sync.description",
+      image: "/ui/tak/assets/Onboarding/takaware/data-sync.webp",
     },
   ],
   [Platform.Windows]: [
@@ -171,11 +151,70 @@ const ONBOARDING_STEPS: Record<Platform, OnboardingStep[]> = {
       mobileImage: "/ui/tak/assets/Onboarding/WELCOME.png",
     },
     {
-      id: "windows-import",
-      title: "onboarding.general.steps.install.title",
-      description: "onboarding.wintak.description",
-      image: "/ui/tak/assets/Onboarding/general/wintak.png",
-      mobileImage: "/ui/tak/assets/Onboarding/general/wintak.png",
+      id: "takx-download",
+      title: "onboarding.takx.steps.download.title",
+      description: "onboarding.takx.steps.download.windows",
+      image: "/ui/tak/assets/Onboarding/takx/download-windows.webp",
+      customComponent: WindowsTakxDownload,
+    },
+    {
+      id: "takx-callsign",
+      title: "onboarding.takx.steps.callsign.title",
+      description: "onboarding.takx.steps.callsign.description",
+      image: "/ui/tak/assets/Onboarding/takx/callsign.webp",
+    },
+    {
+      id: "takx-import",
+      title: "onboarding.takx.steps.import.title",
+      description: "onboarding.takx.steps.import.description",
+      image: "/ui/tak/assets/Onboarding/takx/import.webp",
+    },
+    {
+      id: "takx-data-sync",
+      title: "onboarding.takx.steps.data-sync.title",
+      description: "onboarding.takx.steps.data-sync.description",
+      image: "/ui/tak/assets/Onboarding/takx/data-sync.webp",
+    },
+    {
+      id: "wintak",
+      title: "onboarding.takx.steps.wintak.title",
+      description: "onboarding.takx.steps.wintak.description",
+      image: "/ui/tak/assets/Onboarding/takx/wintak.webp",
+      customComponent: WintakLinks,
+    },
+  ],
+  [Platform.Linux]: [
+    {
+      id: "tak-welcome",
+      title: "onboarding.general.steps.welcome.title",
+      description: "onboarding.general.steps.welcome.description",
+      image: "/ui/tak/assets/Onboarding/WELCOME.png",
+      mobileImage: "/ui/tak/assets/Onboarding/WELCOME.png",
+    },
+    {
+      id: "takx-download",
+      title: "onboarding.takx.steps.download.title",
+      description: "onboarding.takx.steps.download.linux",
+      image: "/ui/tak/assets/Onboarding/takx/download-linux.webp",
+      customComponent: LinuxTakxDownload,
+    },
+    {
+      id: "takx-callsign",
+      title: "onboarding.takx.steps.callsign.title",
+      description: "onboarding.takx.steps.callsign.description",
+      image: "/ui/tak/assets/Onboarding/takx/callsign.webp",
+    },
+    {
+      id: "takx-import",
+      title: "onboarding.takx.steps.import.title",
+      description: "onboarding.takx.steps.import.description",
+      image: "/ui/tak/assets/Onboarding/takx/import.webp",
+    },
+    {
+      id: "takx-data-sync",
+      title: "onboarding.takx.steps.data-sync.title",
+      description: "onboarding.takx.steps.data-sync.description",
+      image: "/ui/tak/assets/Onboarding/takx/data-sync.webp",
     },
   ],
   [Platform.Tracker]: [
@@ -374,54 +413,7 @@ export function OnboardingHandler() {
             {t("onboarding.step")} {currentStep + 1} / {relevantSteps.length}
           </p>
           <div className="mt-4">
-            <Select
-              value={platform}
-              onValueChange={(value) => setPlatform(value as Platform)}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder={t("platform.select_placeholder")} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={Platform.Android}>
-                  <img
-                    src="/ui/tak/android.svg"
-                    className="h-4 inline mr-2"
-                    alt=""
-                  />{" "}
-                  {t("platform.android")}
-                </SelectItem>
-                <SelectItem value={Platform.iOS}>
-                  <img
-                    src="/ui/tak/apple.svg"
-                    className="h-4 inline mr-2"
-                    alt=""
-                  />{" "}
-                  {t("platform.ios")}
-                </SelectItem>
-                <SelectItem value={Platform.Windows}>
-                  <img
-                    src="/ui/tak/windows.svg"
-                    className="h-4 inline mr-2"
-                    alt=""
-                  />{" "}
-                  {t("platform.windows")}
-                </SelectItem>
-                <SelectItem value={Platform.Tracker}>
-                  <img
-                    src="/ui/tak/android.svg"
-                    className="h-4 inline mr-1"
-                    alt=""
-                  />{" "}
-                  /{" "}
-                  <img
-                    src="/ui/tak/apple.svg"
-                    className="h-4 inline ml-1"
-                    alt=""
-                  />{" "}
-                  {t("platform.tracker")}
-                </SelectItem>
-              </SelectContent>
-            </Select>
+            <PlatformSelect value={platform} onChange={setPlatform} />
           </div>
         </div>
 
@@ -439,7 +431,7 @@ export function OnboardingHandler() {
           )}
           <img
             src={imageUrl}
-            key={`${platform}`}
+            key={`${platform}-${step.id}`}
             alt="Onboarding"
             className={cn(
               "w-full h-full object-contain transition-opacity duration-300",
@@ -454,7 +446,7 @@ export function OnboardingHandler() {
         </div>
 
         <div className="text-sm text-muted-foreground leading-relaxed">
-          {t(step.description)}
+          {t(step.description, { callsign: metadata.callsign })}
           {step.customComponent && (
             <div className="mt-4">
               <step.customComponent />

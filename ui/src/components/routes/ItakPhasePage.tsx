@@ -1,22 +1,24 @@
 import { useParams } from "@tanstack/react-router";
 
-import { WindowsPhase1 } from "../instructions/windows/WindowsPhase1";
-import { WindowsPhase2 } from "../instructions/windows/WindowsPhase2";
-import { WindowsPhase3 } from "../instructions/windows/WindowsPhase3";
-import { WindowsPhase4 } from "../instructions/windows/WindowsPhase4";
+import { IosPhase1 } from "../instructions/ios/IosPhase1";
+import { IosPhase2 } from "../instructions/ios/IosPhase2";
+import { IosPhase3 } from "../instructions/ios/IosPhase3";
+import { IosPhase4 } from "../instructions/ios/IosPhase4";
+import { IosPhase5 } from "../instructions/ios/IosPhase5";
 
 const PHASE_MAP: Record<string, React.ComponentType> = {
-  1: WindowsPhase1,
-  2: WindowsPhase2,
-  3: WindowsPhase3,
-  4: WindowsPhase4,
+  1: IosPhase1,
+  2: IosPhase2,
+  3: IosPhase3,
+  4: IosPhase4,
+  5: IosPhase5,
 };
 
-export const WindowsPhasePage = () => {
+export const ItakPhasePage = () => {
   const { phaseId }: { phaseId: string } = useParams({
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore route is not in the standalone-mode router tree
-    from: "/windows/$phaseId",
+    from: "/itak/$phaseId",
   });
   const PhaseComponent = PHASE_MAP[phaseId];
 

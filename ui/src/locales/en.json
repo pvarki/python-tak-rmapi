@@ -1,18 +1,173 @@
 {
+  "guides": {
+    "takaware": {
+      "connect": {
+        "file": {
+          "text_1": "Import the package from a file instead. Download your client package on your iPhone. It contains your own certificate, so do not share it.",
+          "text_2": "Safari saves the package in the <bold>Downloads</bold> folder of the Files app.",
+          "text_3": "In Files, touch and hold the package, tap <bold>Share</bold> and choose <bold>TAK Aware</bold>. Do not just tap the zip. Files would unpack it, and TAK Aware needs the zip itself.",
+          "text_4": "TAK Aware opens and shows two messages: <bold>Pref file imported with errors</bold>, which is expected, and <bold>Data package processed successfully!</bold> Tap <bold>OK</bold> on both.",
+          "title": "If the link does not work"
+        },
+        "link": {
+          "text_1": "Do this on your iPhone. Tap <bold>Open your package in TAK Aware</bold>:",
+          "text_2": "In the window that opens, tap <bold>Open TAK Aware</bold>. When Safari asks whether to open the page in TAK Aware, tap <bold>Open</bold>. If Safari names another app, such as iTAK, tap <bold>Cancel</bold> and import the package from a file instead.",
+          "text_3": "TAK Aware imports your package and shows two messages. Tap <bold>OK</bold> on both. The first, <bold>Pref file imported with errors</bold>, is expected. TAK Aware skips the settings that only ATAK uses. The second reads <bold>Data package processed successfully!</bold>",
+          "text_4": "The link works for 5 minutes. If it has stopped working, tap <bold>Open your package in TAK Aware</bold> again.",
+          "title": "Open your package in TAK Aware"
+        },
+        "title": "Connect to the server"
+      },
+      "datasync": {
+        "subscribe": {
+          "text_1": "In <bold>Settings</bold>, tap <bold>Data Sync</bold>. It lists the feeds on the server.",
+          "text_2": "Tap the feed you were told to use, for example <bold>RECON</bold>, and then <bold>Download and Subscribe</bold>.",
+          "text_3": "When TAK Aware reports <bold>Mission Sync Completed</bold>, tap <bold>OK</bold>. The feed now stays up to date on your phone.",
+          "title": "Join a feed"
+        },
+        "title": "Data Sync"
+      },
+      "install": {
+        "app": {
+          "text_1": "Install TAK Aware from the App Store. It is free and needs iOS 16.6 or later.",
+          "text_2": "The pictures in this guide come from an earlier version of TAK Aware, so your screens may look a little different.",
+          "title": "Install the app"
+        },
+        "title": "Install TAK Aware"
+      },
+      "setup": {
+        "finish": {
+          "text_1": "When TAK Aware asks <bold>Would you like to connect to a TAK Server?</bold>, tap <bold>Skip</bold>. You connect to the server in the next part of this guide.",
+          "text_2": "Tap <bold>Close Onboarding</bold> on the last screen. TAK Aware opens its map.",
+          "title": "Finish the setup"
+        },
+        "location": {
+          "text_1": "Open TAK Aware and tap <bold>Next</bold>. When iOS asks about your location, tap <bold>Allow While Using App</bold>.",
+          "text_2": "To keep sending your position while the app is in the background, tap <bold>Enable</bold> and then <bold>Change to Always Allow</bold>. To skip this, tap <bold>Next</bold>.",
+          "title": "Allow location"
+        },
+        "title": "Set up TAK Aware",
+        "user": {
+          "text_1": "Under <bold>User Information</bold>, replace the suggested <bold>Call Sign</bold> with <bold>{{callsign}}</bold>, exactly as it is in Deploy App. The package does not set it for you.",
+          "text_2": "Pick your team colour and role if your unit uses them, then tap <bold>Next</bold>.",
+          "title": "Set your callsign"
+        }
+      },
+      "use": {
+        "connection": {
+          "text_1": "The box at the bottom right of the map reads <bold>CONNECTED</bold> and shows your callsign and position. Other users appear on the map.",
+          "text_2": "The first icon in the row at the top, two people, opens <bold>Contacts</bold>. It lists the users who are online.",
+          "title": "Check the connection"
+        },
+        "settings": {
+          "text_1": "The three-line icon at the top right opens <bold>Settings</bold>. There you can change your callsign, team and role. <bold>Server Information</bold> shows your server.",
+          "text_2": "<bold>Situational Awareness</bold> > <bold>Base Map</bold> sets the map: <bold>Standard</bold>, <bold>Hybrid</bold>, <bold>Satellite</bold> or <bold>Flyover</bold>. TAK Aware does not import the MML maps (Maastokartta and the others) from your package.",
+          "title": "Settings"
+        },
+        "title": "Connection and settings",
+        "units": {
+          "text_1": "Tap the coordinates in the box to switch them to MGRS. Tap the speed to switch it to km/h.",
+          "title": "Coordinates and units"
+        }
+      }
+    },
+    "takx": {
+      "connect": {
+        "callsign": {
+          "text_1": "Set your callsign before you import the package. The package does not set it, so TAKX would otherwise join the server as VALOR, its default callsign.",
+          "text_2": "Click the menu button (three lines) to the left of <bold>Home</bold> and choose <bold>Settings</bold>.",
+          "text_3": "Click <bold>My Preferences</bold>.",
+          "text_4": "Click <bold>My Callsign</bold>, type <bold>{{callsign}}</bold> exactly as it is in Deploy App and click <bold>OK</bold>. You can set your team colour and role on the same page.",
+          "title": "Set your callsign"
+        },
+        "check": {
+          "text_1": "Within a few seconds a green bar appears at the left end of the server row. TAKX is now connected. The <bold>TAK Network Status</bold> icon at the bottom right also turns green.",
+          "text_2": "<bold>Home</bold> > <bold>Contacts</bold> lists the other users on the server.",
+          "text_3": "TAKX does not reconnect by itself after a restart. To connect again, open <bold>TAK Servers</bold> and click the button with two small computers on the server row, just left of the pencil. Its tooltip reads <bold>Connect</bold>.",
+          "title": "Check the connection"
+        },
+        "import": {
+          "text_1": "On the <bold>Home</bold> tab, click <bold>TAK Servers</bold>, and then <bold>Import</bold> in the panel that opens.",
+          "text_2": "Pick your client package (its name ends in <bold>_atak.zip</bold>) and click <bold>Import</bold>.",
+          "title": "Import the package"
+        },
+        "package": {
+          "text_1": "Download your client package. It contains your own certificate, so do not share it.",
+          "title": "Download your client package"
+        },
+        "start": {
+          "linux": "Use the desktop icon, or run <code>TAKX</code> in a terminal. Start it as yourself, not with sudo.",
+          "text_1": "Start TAKX. The first start can take a few minutes. TAKX opens on a globe. It has no setup wizard.",
+          "title": "Start TAKX"
+        },
+        "title": "Connect to the server"
+      },
+      "datasync": {
+        "open": {
+          "text_1": "Data Sync is behind the small arrow to the right of <bold>Data Pack</bold>. Click the arrow and choose <bold>Data Sync</bold>. The panel lists the feeds on the server.",
+          "title": "Open Data Sync"
+        },
+        "subscribe": {
+          "text_1": "Click the download button (a cloud) next to the feed you were told to use, for example <bold>RECON</bold>.",
+          "text_2": "Click <bold>Download and stay synced</bold>.",
+          "text_3": "The feed now has a green button. It opens the feed's map items, files and logs.",
+          "text_4": "Do not click the bin button next to a feed. TAKX 5.9 has no button for leaving a feed, and the bin may delete the feed from the server for everyone.",
+          "title": "Join a feed"
+        },
+        "title": "Data Sync"
+      },
+      "install": {
+        "download": {
+          "text_1": "Download the TAKX installer for your computer. It includes the Java that TAKX needs, so you do not have to install Java yourself.",
+          "title": "Download the installer"
+        },
+        "run": {
+          "linux_1": "TAKX for Linux runs only on 64-bit Intel and AMD computers (x86_64). The installer must run as root. Open a terminal in the folder you downloaded it to and run:",
+          "linux_2": "<code>chmod +x takx-unix-*.sh</code>",
+          "linux_3": "<code>sudo ./takx-unix-*.sh</code>",
+          "linux_4": "The installer asks how powerful the computer's graphics are. Choose <bold>SMALL</bold> for most laptops and <bold>MEDIUM</bold> for desktops.",
+          "linux_5": "Click <bold>Next</bold> through the other screens without changing their default choices, then click <bold>Install</bold>. When you see <bold>Completing the TAKX Setup Wizard</bold>, click <bold>Finish</bold>.",
+          "linux_6": "<bold>Use TAKX only on a computer that no one else uses.</bold> The installer lets every user of the computer change the TAKX files, and once you have imported your package, other users can read your certificate.",
+          "title": "Run the installer",
+          "windows_1": "Double-click the installer you downloaded. You need administrator rights on the computer.",
+          "windows_2": "Windows may warn you about the file or ask whether the installer may make changes to your device. Continue only if the publisher it shows is <bold>PLANNED SYSTEMS INTERNATIONAL, INC.</bold> On a Microsoft Defender SmartScreen warning, click <bold>More info</bold> to see the publisher, then <bold>Run anyway</bold>. If the publisher is different or unknown, do not run the file and tell your administrator.",
+          "windows_3": "The installer asks how powerful the computer's graphics are. Choose <bold>SMALL</bold> for most laptops and <bold>MEDIUM</bold> for desktops. Keep the other default choices. The installer may also install the Microsoft Visual C++ Redistributable and ask you to accept its licence.",
+          "windows_4": "When Windows asks whether TAKX may use networks, allow it. Otherwise TAKX cannot reach the server."
+        },
+        "title": "Install TAKX"
+      },
+      "settings": {
+        "location": {
+          "text_1": "A computer has no GPS, so the map reads <bold>NO GPS</bold> at the bottom right. Set your position by hand so that others can see where you are.",
+          "text_2": "Go to <bold>Settings</bold> > <bold>My Preferences</bold> > <bold>Location Preferences</bold>, choose <bold>Fixed Location</bold> under <bold>Select a Location Provider</bold> and click the <bold>Configure...</bold> button next to it.",
+          "text_3": "Type your position in decimal degrees, DM, DMS or MGRS and click <bold>OK</bold>.",
+          "text_4": "The box at the bottom right now shows your callsign and your position in MGRS.",
+          "title": "Set your position"
+        },
+        "maps": {
+          "text_1": "<bold>Home</bold> > <bold>Maps & Favorites</bold> lists the map layers. TAKX starts with <bold>USGS Imagery</bold>.",
+          "text_2": "TAKX does not use the map sources in the client package.",
+          "title": "Map"
+        },
+        "title": "Position and settings",
+        "units": {
+          "text_1": "TAKX shows MGRS coordinates and metric units by default, so there is nothing to change. You can check them in <bold>Settings</bold> > <bold>Display Preferences</bold> > <bold>Unit Display Format Preferences</bold>.",
+          "title": "Coordinates and units"
+        }
+      }
+    }
+  },
   "intro": {
     "description": "TAK (Team Awareness Kit): A GPS-enabled platform for real-time tracking of friendly forces, sharing observations, and receiving command updates.",
     "title": "TAK"
-  },
-  "loading": {
-    "user_data": "Loading user data..."
   },
   "onboarding": {
     "android": {
       "downloadFromPlayStore": "Download from Google Play",
       "steps": {
         "tak-auto-import": {
-          "description": "To connect to the server, just comlete the steps shown above, make sure ATAK opens a popup, press \"yes\" when prompted. \n If ATAK did not open popup window, please try again.",
-          "title": "Auto Import"
+          "description": "Tap Open your package in ATAK (1), then Open ATAK and connect to service (2). When ATAK asks whether to import the package, choose Yes. If ATAK does not ask, try again.",
+          "title": "Open your package in ATAK"
         },
         "tak-data-sync": {
           "description": "You need to enable Data Sync plugin order for ATAK to work.",
@@ -26,10 +181,6 @@
           "description": "Inside ATAK you have few options. Use the Messages tab for communication with your team. Feeds tab helps you follow traffic and events inside ATAK . Tap the Tools menu for more options including the Plugins tab. At the bottom you can see the Status of your current ATAK.",
           "title": "ATAK tools"
         },
-        "tak-manual-import": {
-          "description": "You can also manually import the configuration package",
-          "title": "Manual Import"
-        },
         "tak-plugins": {
           "description": "You can find Plugins-tab from the Tools-menu.",
           "title": "ATAK Plugins"
@@ -41,9 +192,7 @@
       }
     },
     "back": "Back",
-    "clickToEnlarge": "Click to enlarge",
     "completion": "Onboarding Completed!",
-    "completionDesc": "You're all set and ready to operate at full capacity.",
     "finish": "Finish",
     "general": {
       "steps": {
@@ -61,114 +210,82 @@
         }
       }
     },
-    "imageMissing": "Image not available",
     "ios": {
       "downloadFromAppStore": "Download from the App Store",
       "steps": {
-        "itak-import": {
-          "description": "Open the \"Packages\"-menu and add a new package from local device. Select the file you downloaded previously.",
-          "title": "Import the package"
-        },
-        "itak-settings": {
-          "description": "Settings can be accessed from the top right corner. There you can change the map and preferences. Recommended: Change units inside preferences to use MGRS and metric units.",
-          "title": "Change settings"
-        },
-        "itak-setup": {
-          "description": "Open up iTAK. When prompted for permission to access devices in local networks, don't allow it. ALLOW all other permissions. You should set up your callsign match the one inside Deploy App.",
-          "title": "Setup iTAK"
-        },
-        "itak-sync1": {
-          "description": "Open the \"Data Sync\"-menu and subscribe to the \"RECON\"-feed.",
-          "title": "Data Sync (1/2)"
-        },
-        "itak-sync2": {
-          "description": "Go back to the \"Data Sync\"-menu and do a full sync.",
-          "title": "Data Sync (2/2)"
-        },
         "tak-download": {
-          "description": "Download the iTAK app from the App Store and install it:",
+          "description": "Download the TAK Aware app from the App Store and install it:",
           "title": "Download"
         },
-        "tak-package": {
-          "description": "Check that your platform is set right. After that download your client package.",
-          "title": "Package download"
+        "takaware-connected": {
+          "description": "The box at the bottom right of the map reads CONNECTED (1). Tap the coordinates to switch them to MGRS (2) and the speed to switch it to km/h (3).",
+          "title": "Check the connection"
+        },
+        "takaware-data-sync": {
+          "description": "Open Settings (three lines, top right) and tap Data Sync (1). Tap the feed you were told to use, for example RECON (2), and then Download and Subscribe (3).",
+          "title": "Data Sync"
+        },
+        "takaware-open": {
+          "description": "Check that your platform is TAK Aware (1). Tap Open your package in TAK Aware (2) here or on the page, then Open TAK Aware (3), and Open when Safari asks. TAK Aware imports your package and shows two messages. Tap OK on both (4).",
+          "title": "Open your package in TAK Aware"
+        },
+        "takaware-setup": {
+          "description": "Open TAK Aware and allow it to use your location (1). Replace the suggested Call Sign with {{callsign}}, exactly as in Deploy App (2), and tap Next (3). When it asks you to connect to a TAK Server, tap Skip (4).",
+          "title": "Set up TAK Aware"
         },
         "welcome": {
-          "description": "Welcome to iTAK Installation",
+          "description": "Welcome to TAK Aware installation",
           "title": "Welcome"
         }
       }
     },
     "next": "Next",
-    "of": "of",
-    "progressSaved": "Your onboarding progress has been saved.",
-    "review": "Review onboarding",
     "step": "Step",
-    "title": "Onboard to TAK",
-    "windows": {
-      "back": "Back",
-      "clickToEnlarge": "Click to enlarge",
-      "completion": "Onboarding Completed!",
-      "completionDesc": "You're all set and ready to operate at full capacity.",
-      "finish": "Finish",
-      "imageMissing": "Image not available",
-      "next": "Next",
-      "of": "of",
-      "progressSaved": "Your onboarding progress has been saved.",
-      "review": "Review onboarding",
-      "step": "Step",
+    "takx": {
       "steps": {
-        "health": {
-          "description": "See how everything's running at a glance. Check if your systems are healthy and your network is connected.",
-          "title": "System Status"
+        "callsign": {
+          "description": "Set your callsign before you import the package. Open the menu button (1) > Settings (2) > My Preferences (3) > My Callsign (4) and type {{callsign}} exactly as in Deploy App.",
+          "title": "Set your callsign"
         },
-        "instructions": {
-          "description": "Need help getting started? Find step-by-step guides and tips for making the most of Modular Apps.",
-          "title": "Help & Guides"
+        "data-sync": {
+          "description": "Click the arrow next to Data Pack (1) and choose Data Sync (2). Click the download button of the feed you were told to use, for example RECON (3), and then Download and stay synced (4).",
+          "title": "Data Sync"
         },
-        "invite": {
-          "description": "Bring new people onto your team with secure invite codes or QR codes. Share them however works best for you.",
-          "title": "Invite People"
+        "download": {
+          "linux": "Check that the platform is TAKX (Linux) (1). Download the TAKX installer (2) and your client package (3). Make the installer executable and run it with sudo. The guide on docs.opendefence.fi is linked at the bottom (4).",
+          "title": "Download TAKX",
+          "windows": "Check that the platform is TAKX / WinTAK (Windows) (1). Download the TAKX installer (2) and your client package (3), then run the installer. The guides on docs.opendefence.fi are linked at the bottom (4)."
         },
-        "products": {
-          "description": "Launch the Team Awareness Kit and other apps you need. Everything's ready to go when you are.",
-          "title": "Your Apps"
+        "import": {
+          "description": "Click TAK Servers (1) on the Home tab and then Import (2). Pick your package and click Import (3). A green bar (4) means TAKX is connected. After a restart, click the button with two small computers on the server row (tooltip Connect).",
+          "title": "Import the package"
         },
-        "users": {
-          "description": "See who's on your team, approve new members, and manage everyone's access. Keep things secure and organized.",
-          "title": "Team Members"
-        },
-        "welcome": {
-          "description": "This is your home base for managing everything. Launch apps, check system status, and keep your team organized—all in one place.",
-          "title": "Welcome!"
+        "wintak": {
+          "description": "WinTAK uses the same client package as TAKX. Download WinTAK next to TAKX (1). Its guide is on docs.opendefence.fi (2).",
+          "title": "Or use WinTAK"
         }
-      },
-      "title": "Onboard to Deploy App"
-    },
-    "wintak": {
-      "description": "Choose the platform you are using (1), if it isn't detected correctly. Download your package (2). Read the instructions for importing your package (3)."
+      }
     },
     "disableAutoOpen": "Do not show me guides automatically"
   },
   "platform": {
     "android": "ATAK",
     "choose": "Choose your platform",
-    "ios": "iTAK",
+    "ios": "TAK Aware",
+    "linux": "TAKX (Linux)",
     "select_placeholder": "Select platform",
     "tracker": "TAK Tracker",
-    "windows": "WinTAK"
+    "windows": "TAKX / WinTAK (Windows)"
   },
   "tabs": {
     "android": {
-      "instructions_short": "Need help importing the package?",
-      "open_atak": "ATAK: Auto import package",
+      "open_atak": "Open your package in ATAK",
       "open_atak_dialog": {
-        "description": "Click the button below to open in ATAK",
+        "description": "Tap the button below to open ATAK",
         "note": "When ATAK opens and asks about importing a package with a long link, choose \"Yes\"",
         "open": "Open ATAK and connect to service",
-        "title": "ATAK Mission Package Auto Import"
+        "title": "Open your package in ATAK"
       },
-      "open_atak_manual_note": "Or import manually",
       "open_instructions": "Open instructions",
       "phase1": {
         "step1_desc_civ": "Download the ATAK-CIV app from the Play Store and install it:",
@@ -191,7 +308,7 @@
         "step3_desc_2": "You will receive several notifications about the loading of configuration files.",
         "step3_desc_3": "The initial configuration is complete.",
         "step3_desc_4": "Check the bottom right corner to confirm your server connection is activated (green light).",
-        "step3_title": "3. Press Done - settings will load"
+        "step3_title": "3. Press Done. The settings load."
       },
       "phase3": {
         "step1_desc_1": "Press the three lines (hamburger icon) in the top right corner.",
@@ -245,32 +362,55 @@
         "step3_desc_2_5": "Press <bold>OK</bold>.",
         "step3_title": "3. Check and change the Callsign if necessary"
       },
-      "step1_download": "Download the zip package:",
-      "step2_install": "Import the package.",
-      "step3_done": "Done, ATAK is ready to use.",
-      "title": "ATAK Package Installation",
+      "title": "ATAK",
       "wizard_title": {
         "phase1": "Install Android Apps",
         "phase2": "Import Data Package",
         "phase3": "Adjust Settings",
         "phase4": "Data Sync",
         "phase5": "Finalize Setup"
+      },
+      "step1_app": "Install ATAK-CIV from Google Play",
+      "store": "ATAK-CIV in Google Play",
+      "step2_open": "Connect ATAK to the server",
+      "alternative": {
+        "title": "Or import the package yourself",
+        "text": "Download your client package and import it in ATAK. The instructions show how."
       }
     },
+    "desktop": {
+      "step2_package": "Download your client package and import it in the app",
+      "title_windows": "TAKX and WinTAK",
+      "title_linux": "TAKX",
+      "step1_app_windows": "Install TAKX or WinTAK",
+      "step1_app_linux": "Install TAKX",
+      "wintak_download": "Download WinTAK",
+      "package_note_windows": "TAKX and WinTAK use the same package as ATAK.",
+      "package_note_linux": "TAKX uses the same package as ATAK.",
+      "guides": "Step-by-step guides on docs.opendefence.fi:",
+      "guide_takx": "TAKX guide",
+      "guide_wintak": "WinTAK guide"
+    },
     "ios": {
-      "instructions_short": "Need help importing the package?",
+      "itak": {
+        "description": "iTAK needs its own client package. In TAK Aware, use the package above. Install iTAK, download its package and follow the iTAK instructions.",
+        "open_instructions": "Open iTAK instructions",
+        "store": "iTAK in the App Store",
+        "title": "Using iTAK?"
+      },
       "open_instructions": "Open instructions",
+      "open_takaware": "Open your package in TAK Aware",
+      "open_takaware_dialog": {
+        "description": "Tap the button below to open TAK Aware",
+        "note": "When Safari asks whether to open the page in TAK Aware, tap Open. If it names another app, tap Cancel and download the package instead. The link works for 5 minutes.",
+        "open": "Open TAK Aware",
+        "title": "Open your package in TAK Aware"
+      },
       "phase1": {
-        "download_client_package": "Download your Client Package",
         "step1_desc_1": "Download the iTAK app from the App Store and install it.",
         "step1_desc_2": "Press the button below to get the app.",
         "step1_desc_title": "Download iTAK",
-        "step1_title": "1. Download the Applications",
-        "step2_desc_1": "Download your client package by pressing the green button below.",
-        "step2_desc_2": "You can also find the same button on the front page.",
-        "step2_desc_title": "Download your Client Package",
-        "step2_title": "2. Download your Client Package",
-        "zip_file_warning": "NOTE! The zip file does not need to be extracted!"
+        "step1_title": "1. Download the Applications"
       },
       "phase2": {
         "step1_desc_1": "Open the iTAK application.",
@@ -323,16 +463,19 @@
         "step3_desc_2": "The feed will appear in your Data Sync menu. Instructions for using the feed are in the Using in the group instructions.",
         "step3_title": "Feed at your disposal"
       },
-      "step1_download": "Download the zip package:",
-      "step2_install": "Import the package.",
-      "step3_done": "Done, ITAK is ready to use.",
-      "title": "ITAK Package Installation",
+      "title": "TAK Aware",
       "wizard_title": {
-        "phase1": "Install Ios Apps",
+        "phase1": "Install iTAK",
         "phase2": "Do the basic settings",
         "phase3": "Connect to the server",
         "phase4": "Set units",
         "phase5": "Enable Data Sync"
+      },
+      "step1_app": "Install TAK Aware from the App Store",
+      "step2_open": "Connect TAK Aware to the server",
+      "alternative": {
+        "title": "Or import the package yourself",
+        "text": "Download your client package and import it in TAK Aware. The instructions show how."
       }
     },
     "tracker": {
@@ -342,8 +485,6 @@
       "title": "TAK Tracker Package Installation"
     },
     "windows": {
-      "instructions_short": "Need help importing the package?",
-      "open_instructions": "Open instructions",
       "phase1": {
         "step1_desc_1": "WinTAK requires the workstation's language to be English and the region setting United States.",
         "step1_desc_2": "Before installing the application, search for Time and Language from the search bar (bottom left).",
@@ -409,11 +550,6 @@
         "step2_desc": "TBD: TroubleShoot.",
         "step2_title": "2. Troubleshooting"
       },
-      "step1_download": "Download the zip package:",
-      "step1_note": "WinTAK uses the same package as ATAK",
-      "step2_install": "Import the package.",
-      "step3_done": "Done, WinTAK is ready to use.",
-      "title": "WinTAK Package Installation",
       "wizard_title": {
         "phase1": "Set your Windows PC's Language to English",
         "phase2": "Download and Install WinTAK",
@@ -421,6 +557,17 @@
         "phase4": "Set Measurement Units"
       }
     }
+  },
+  "takx": {
+    "callsign_note": {
+      "link": "How to set your callsign",
+      "text": "TAKX does not take your callsign from the client package. Set it to {{callsign}} yourself before you import the package, or TAKX joins the server as VALOR.",
+      "title": "Set your callsign in TAKX"
+    },
+    "checksum": "SHA-256 checksum, to check the downloaded file:",
+    "download": "Download TAKX {{version}}",
+    "file": "{{name}} · {{size}} MB",
+    "unavailable": "The TAKX installer is not available on this server. Ask your administrator for it."
   },
   "wizard": {
     "complete": "Complete",

@@ -1,92 +1,53 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { OpenInAppButton } from "../OpenInAppButton";
+import { StoreBadge } from "../StoreBadge";
 import { Button } from "../ui/button";
 import { ZipButton } from "../ZipButton";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Alternative, MAIN_ACTION, Step } from "./TabParts";
+
+import { ATAK_IMPORT_LINK } from "@/lib/importLinks";
+import { ATAK_PLAY_STORE_URL } from "@/lib/storeLinks";
+
 interface Props {
   variant: string;
 }
 
-interface EphemeralUrl {
-  ephemeral_url: string;
-}
-
 export function AndroidTab({ variant }: Props) {
   const { t } = useTranslation("tak");
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [takUrl, setTakUrl] = useState("");
-
-  const handleOpenATAK = async () => {
-    try {
-      const response = await fetch(
-        `/api/v1/product/proxy/tak/api/v1/tak-missionpackages/ephemeral/${variant}`,
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = (await response.json()) as EphemeralUrl;
-      const fullTakUrl = `tak://com.atakmap.app/import?url=${data.ephemeral_url}`;
-      setTakUrl(fullTakUrl);
-      setIsDialogOpen(true);
-    } catch (error) {
-      console.error("Error fetching ephemeral URL:", error);
-      // You might want to show an error toast/notification here
-    }
-  };
 
   return (
-    <div className="mt-4">
+    <div className="mt-4 space-y-6">
       <p className="text-lg font-semibold">{t("tabs.android.title")}</p>
-      <div className="font-normal">
-        <Button onClick={() => void handleOpenATAK()}>
-          {t("tabs.android.open_atak")}
-        </Button>
-
-        <p className="pt-8 pb-2">{t("tabs.android.open_atak_manual_note")}</p>
-
-        <p>{t("tabs.android.step1_download")}</p>
-        <ZipButton zipVariant={variant} className="p-2" />
-      </div>
-      <div className="mt-4">
-        <p className="mb-2">{t("tabs.android.instructions_short")}</p>
-        <Button asChild variant="secondary">
-          {/* eslint-disable-next-line */}
-          <Link to={"/android/1" as any}>
-            {t("tabs.android.open_instructions")}
-          </Link>
-        </Button>
-      </div>
-
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle className="mt-2">
-              {t("tabs.android.open_atak_dialog.title")}
-            </DialogTitle>
-            <DialogDescription>
-              {t("tabs.android.open_atak_dialog.description")}
-            </DialogDescription>
-          </DialogHeader>
-          <Button asChild>
-            {/* Native navigation hands the tak: URL to Android; the router blocks it. */}
-            <a href={takUrl} onClick={() => setIsDialogOpen(false)}>
-              {t("tabs.android.open_atak_dialog.open")}
-            </a>
+      <Step n={1} title={t("tabs.android.step1_app")}>
+        <StoreBadge
+          store="google"
+          href={ATAK_PLAY_STORE_URL}
+          label={t("tabs.android.store")}
+        />
+      </Step>
+      <Step n={2} title={t("tabs.android.step2_open")}>
+        <OpenInAppButton
+          variant={variant}
+          importLink={ATAK_IMPORT_LINK}
+          textKey="tabs.android.open_atak"
+          {...MAIN_ACTION}
+        />
+      </Step>
+      <Alternative title={t("tabs.android.alternative.title")}>
+        <p>{t("tabs.android.alternative.text")}</p>
+        <div className="flex flex-wrap gap-2">
+          <ZipButton zipVariant={variant} variant="outline" size="sm" />
+          <Button asChild variant="outline" size="sm">
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+            <Link to={"/android/1" as any}>
+              {t("tabs.android.open_instructions")}
+            </Link>
           </Button>
-          <div className="mt-4">{t("tabs.android.open_atak_dialog.note")}</div>
-        </DialogContent>
-      </Dialog>
+        </div>
+      </Alternative>
     </div>
   );
 }

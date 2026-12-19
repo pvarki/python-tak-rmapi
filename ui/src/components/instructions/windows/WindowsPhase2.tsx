@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
+import { WINTAK_DOWNLOAD_URL } from "@/lib/storeLinks";
 
 export const WindowsPhase2 = () => {
   const { t } = useTranslation("tak");
@@ -29,7 +30,7 @@ export const WindowsPhase2 = () => {
               <CardContent className="p-2 space-y-4 text-sm">
                 <div className="pl-4 space-y-2">
                   <p>{t("tabs.windows.phase2.step1_desc_1")}</p>
-                  <a href="https://arkipublic.blob.core.windows.net/ohjelmistot/WinTAK-CIV-latest.zip">
+                  <a href={WINTAK_DOWNLOAD_URL}>
                     <img
                       src="/ui/tak/wintak/windownload.svg"
                       width="200px"
