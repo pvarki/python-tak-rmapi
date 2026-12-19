@@ -554,6 +554,11 @@
     }
   },
   "takx": {
+    "callsign_note": {
+      "link": "How to set your callsign",
+      "text": "TAKX does not take your callsign from the client package. Set it to {{callsign}} yourself before you import the package, or TAKX joins the server as VALOR.",
+      "title": "Set your callsign in TAKX"
+    },
     "checksum": "SHA-256 checksum, to check the downloaded file:",
     "download": "Download TAKX {{version}}",
     "file": "{{name}} · {{size}} MB",

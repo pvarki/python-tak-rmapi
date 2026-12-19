@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
+import { TakxCallsignNote } from "../TakxCallsignNote";
 import { TakxDownload } from "../TakxDownload";
 import { Button } from "../ui/button";
 import { ZipButton } from "../ZipButton";
@@ -30,6 +31,7 @@ export function DesktopTab({ os, variant }: Props) {
             {t("tabs.desktop.package_note")}
           </p>
         </div>
+        <TakxCallsignNote os={os} />
       </div>
       <div className="mt-4">
         <p className="mb-2">{t("tabs.desktop.instructions_short")}</p>

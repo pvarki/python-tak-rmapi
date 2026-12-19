@@ -554,6 +554,11 @@
     }
   },
   "takx": {
+    "callsign_note": {
+      "link": "Så anger du din anropssignal",
+      "text": "TAKX hämtar inte din anropssignal från klientpaketet. Ange {{callsign}} själv innan du importerar paketet, annars ansluter TAKX till servern som VALOR.",
+      "title": "Ange din anropssignal i TAKX"
+    },
     "checksum": "SHA-256-kontrollsumma för att kontrollera den nedladdade filen:",
     "download": "Ladda ner TAKX {{version}}",
     "file": "{{name}} · {{size}} MB",

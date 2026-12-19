@@ -554,6 +554,11 @@
     }
   },
   "takx": {
+    "callsign_note": {
+      "link": "Näin asetat kutsutunnuksen",
+      "text": "TAKX ei ota kutsutunnusta asiakaspaketista. Aseta kutsutunnukseksi {{callsign}} itse ennen paketin tuontia, muuten TAKX liittyy palvelimelle nimellä VALOR.",
+      "title": "Aseta kutsutunnus TAKX:ssä"
+    },
     "checksum": "SHA-256-tarkistussumma, jolla voit tarkistaa ladatun tiedoston:",
     "download": "Lataa TAKX {{version}}",
     "file": "{{name}} · {{size}} Mt",
