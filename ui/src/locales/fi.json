@@ -74,7 +74,7 @@
     "takx": {
       "connect": {
         "callsign": {
-          "text_1": "Aseta kutsutunnuksesi ennen paketin tuontia. Paketti ei aseta sitä, joten muuten TAKX liittyisi palvelimelle itse arpomallaan nimellä.",
+          "text_1": "Aseta kutsutunnuksesi ennen paketin tuontia. Paketti ei aseta sitä, joten muuten TAKX liittyisi palvelimelle oletuskutsutunnuksella VALOR.",
           "text_2": "Napsauta <bold>Home</bold>-välilehden vasemmalla puolella olevaa valikkopainiketta (kolme viivaa) ja valitse <bold>Settings</bold>.",
           "text_3": "Valitse <bold>My Preferences</bold>.",
           "text_4": "Napsauta <bold>My Callsign</bold>, kirjoita <bold>{{callsign}}</bold> täsmälleen samassa muodossa kuin Deploy Appissa ja valitse <bold>OK</bold>. Samalla sivulla voit asettaa ryhmäsi värin ja roolisi.",

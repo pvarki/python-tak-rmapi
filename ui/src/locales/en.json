@@ -74,7 +74,7 @@
     "takx": {
       "connect": {
         "callsign": {
-          "text_1": "Set your callsign before you import the package. The package does not set it, so TAKX would otherwise join the server under a random name it picks itself.",
+          "text_1": "Set your callsign before you import the package. The package does not set it, so TAKX would otherwise join the server as VALOR, its default callsign.",
           "text_2": "Click the menu button (three lines) to the left of <bold>Home</bold> and choose <bold>Settings</bold>.",
           "text_3": "Click <bold>My Preferences</bold>.",
           "text_4": "Click <bold>My Callsign</bold>, type <bold>{{callsign}}</bold> exactly as it is in Deploy App and click <bold>OK</bold>. You can set your team colour and role on the same page.",

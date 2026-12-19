@@ -74,7 +74,7 @@
     "takx": {
       "connect": {
         "callsign": {
-          "text_1": "Ange din anropssignal innan du importerar paketet. Paketet ställer inte in den, så annars skulle TAKX ansluta till servern under ett slumpmässigt namn som den väljer själv.",
+          "text_1": "Ange din anropssignal innan du importerar paketet. Paketet ställer inte in den, så annars skulle TAKX ansluta till servern som VALOR, dess standardanropssignal.",
           "text_2": "Klicka på menyknappen (tre streck) till vänster om <bold>Home</bold> och välj <bold>Settings</bold>.",
           "text_3": "Klicka på <bold>My Preferences</bold>.",
           "text_4": "Klicka på <bold>My Callsign</bold>, skriv <bold>{{callsign}}</bold> exakt som i Deploy App och klicka på <bold>OK</bold>. På samma sida kan du ange ditt lags färg och din roll.",
