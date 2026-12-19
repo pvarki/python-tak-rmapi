@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 
 export const WindowsTakxDownload = () => <TakxDownload os="windows" />;
 
+export const LinuxTakxDownload = () => <TakxDownload os="linux" />;
+
 export const WintakInstructionsLink = () => {
   const { t } = useTranslation("tak");
 

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { AndroidDownload } from "./android/AndroidDownload";
 import {
+  LinuxTakxDownload,
   WindowsTakxDownload,
   WintakInstructionsLink,
 } from "./desktop/DesktopDownload";
@@ -190,6 +191,30 @@ const ONBOARDING_STEPS: Record<Platform, OnboardingStep[]> = {
       image: "/ui/tak/assets/Onboarding/general/wintak.png",
       mobileImage: "/ui/tak/assets/Onboarding/general/wintak.png",
       customComponent: WintakInstructionsLink,
+    },
+  ],
+  [Platform.Linux]: [
+    {
+      id: "tak-welcome",
+      title: "onboarding.general.steps.welcome.title",
+      description: "onboarding.general.steps.welcome.description",
+      image: "/ui/tak/assets/Onboarding/WELCOME.png",
+      mobileImage: "/ui/tak/assets/Onboarding/WELCOME.png",
+    },
+    {
+      id: "takx-download",
+      title: "onboarding.takx.steps.download.title",
+      description: "onboarding.takx.steps.download.description",
+      image: "/ui/tak/assets/Onboarding/general/download.png",
+      mobileImage: "/ui/tak/assets/Onboarding/general/download.png",
+      customComponent: LinuxTakxDownload,
+    },
+    {
+      id: "linux-import",
+      title: "onboarding.general.steps.install.title",
+      description: "onboarding.general.steps.install.description",
+      image: "/ui/tak/assets/Onboarding/general/download.png",
+      mobileImage: "/ui/tak/assets/Onboarding/general/download.png",
     },
   ],
   [Platform.Tracker]: [

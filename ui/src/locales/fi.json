@@ -192,6 +192,7 @@
     "android": "ATAK",
     "choose": "Valitse alusta",
     "ios": "iTAK",
+    "linux": "TAKX (Linux)",
     "select_placeholder": "Valitse alusta",
     "tracker": "TAK Tracker",
     "windows": "TAKX / WinTAK (Windows)"

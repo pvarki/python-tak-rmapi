@@ -192,6 +192,7 @@
     "android": "ATAK",
     "choose": "Choose your platform",
     "ios": "iTAK",
+    "linux": "TAKX (Linux)",
     "select_placeholder": "Select platform",
     "tracker": "TAK Tracker",
     "windows": "TAKX / WinTAK (Windows)"

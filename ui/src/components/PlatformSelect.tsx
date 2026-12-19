@@ -20,6 +20,7 @@ const PLATFORM_OPTIONS: PlatformOption[] = [
   { value: Platform.Android, icons: ["android"], label: "platform.android" },
   { value: Platform.iOS, icons: ["apple"], label: "platform.ios" },
   { value: Platform.Windows, icons: ["windows"], label: "platform.windows" },
+  { value: Platform.Linux, icons: ["linux"], label: "platform.linux" },
   {
     value: Platform.Tracker,
     icons: ["android", "apple"],

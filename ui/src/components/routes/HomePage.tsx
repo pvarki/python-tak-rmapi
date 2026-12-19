@@ -14,6 +14,7 @@ const platformToVariant: Record<Platform, string> = {
   [Platform.Android]: "atak",
   [Platform.iOS]: "itak",
   [Platform.Windows]: "atak",
+  [Platform.Linux]: "atak",
   [Platform.Tracker]: "tak-tracker",
 };
 
@@ -37,6 +38,10 @@ export const HomePage = () => {
             os="windows"
             variant={platformToVariant[Platform.Windows]}
           />
+        );
+      case Platform.Linux:
+        return (
+          <DesktopTab os="linux" variant={platformToVariant[Platform.Linux]} />
         );
       case Platform.Tracker:
         return <TrackerTab variant={platformToVariant[Platform.Tracker]} />;
