@@ -68,7 +68,7 @@ const ONBOARDING_STEPS: Record<Platform, OnboardingStep[]> = {
       id: "atak-auto-import",
       title: "onboarding.android.steps.tak-auto-import.title",
       description: "onboarding.android.steps.tak-auto-import.description",
-      image: "/ui/tak/assets/Onboarding/AUTO_IMPORT.png",
+      image: "/ui/tak/assets/Onboarding/android/default/auto_connect.webp",
       mobileImage:
         "/ui/tak/assets/Onboarding/android/default/auto_connect.webp",
     },
