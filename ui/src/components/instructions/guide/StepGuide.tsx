@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
 import { ZipButton } from "@/components/ZipButton";
+import { useMetadata } from "@/hooks/use-metadata";
 import type { DesktopOs } from "@/lib/detectPlatform";
 
 interface WidgetContext {
@@ -27,9 +28,13 @@ const WIDGETS: Record<GuideWidget, (context: WidgetContext) => ReactNode> = {
   "takx-download": ({ os }) => os && <TakxDownload os={os} />,
 };
 
+/** Alt text is the paragraph without its markup tags. */
+const plainText = (text: string) => text.replace(/<\/?[a-z]+>/g, "");
+
 const TRANS_COMPONENTS = {
   bold: <span className="font-semibold" />,
   italic: <em />,
+  code: <code />,
 };
 
 interface StepBodyProps extends WidgetContext {
@@ -38,6 +43,7 @@ interface StepBodyProps extends WidgetContext {
 
 function StepBody({ step, ...context }: StepBodyProps) {
   const { t } = useTranslation("tak");
+  const { callsign } = useMetadata();
   let altKey = step.title;
 
   const renderBlock = (block: GuideBlock, index: number) => {
@@ -45,7 +51,12 @@ function StepBody({ step, ...context }: StepBodyProps) {
       altKey = block.text;
       return (
         <p key={index}>
-          <Trans t={t} i18nKey={block.text} components={TRANS_COMPONENTS} />
+          <Trans
+            t={t}
+            i18nKey={block.text}
+            values={{ callsign }}
+            components={TRANS_COMPONENTS}
+          />
         </p>
       );
     }
@@ -54,11 +65,9 @@ function StepBody({ step, ...context }: StepBodyProps) {
         <img
           key={index}
           src={block.image}
-          alt={t(block.alt ?? altKey)}
+          alt={plainText(t(block.alt ?? altKey, { callsign }))}
           className={
-            block.phone
-              ? "mx-auto w-[300px] max-w-full"
-              : "mx-auto w-[400px] max-w-full"
+            block.phone ? "mx-auto w-[300px] max-w-full" : "mx-auto max-w-full"
           }
         />
       );

@@ -9,10 +9,12 @@ export type GuideWidget =
 
 /**
  * One block of a step, rendered in order.
- * - text: locale key of a paragraph; it may use <bold>…</bold> and <italic>…</italic>.
+ * - text: locale key of a paragraph; it may use <bold>…</bold>, <italic>…</italic>,
+ *   <code>…</code> and {{callsign}}, the user's own callsign.
  * - image: absolute path under /ui/tak/. alt is a locale key; without it the
  *   alt text is the nearest text block above the image, else the step title.
- *   phone: true shows a narrow (phone screenshot) image.
+ *   Desktop screenshots show at their own size (1:1 crops), at most the page
+ *   width; phone: true shows a phone screenshot 300px wide.
  * - widget: an interactive part, see GuideWidget.
  */
 export type GuideBlock =
