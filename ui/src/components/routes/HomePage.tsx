@@ -1,18 +1,12 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { OnboardingHandler } from "../instructions/onboarding/OnboardingHandler";
+import { PlatformSelect } from "../PlatformSelect";
 import { AndroidTab } from "../tabs/AndroidTab";
 import { IosTab } from "../tabs/IosTab";
 import { TrackerTab } from "../tabs/TrackerTab";
 import { WindowsTab } from "../tabs/WindowsTab";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select";
 
 import { detectPlatform, Platform } from "@/lib/detectPlatform";
 
@@ -30,10 +24,6 @@ export const HomePage = () => {
   const [platform, setPlatform] = useState<Platform>(defaultPlatform);
 
   const { t } = useTranslation(PRODUCT_SHORTNAME);
-
-  const handlePlatformChange = useCallback((value: string) => {
-    setPlatform(value as Platform);
-  }, []);
 
   const currentTab = useMemo(() => {
     switch (platform) {
@@ -62,30 +52,7 @@ export const HomePage = () => {
       <div className="mt-8 font-black">
         <p className="text-center">{t("platform.choose")}</p>
         <div className="w-full mt-2">
-          <Select value={platform} onValueChange={handlePlatformChange}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder={t("platform.select_placeholder")} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={Platform.Android}>
-                <img src="/ui/tak/android.svg" className="h-4 inline mr-2" />{" "}
-                {t("platform.android")}
-              </SelectItem>
-              <SelectItem value={Platform.iOS}>
-                <img src="/ui/tak/apple.svg" className="h-4 inline mr-2" />{" "}
-                {t("platform.ios")}
-              </SelectItem>
-              <SelectItem value={Platform.Windows}>
-                <img src="/ui/tak/windows.svg" className="h-4 inline mr-2" />{" "}
-                {t("platform.windows")}
-              </SelectItem>
-              <SelectItem value={Platform.Tracker}>
-                <img src="/ui/tak/android.svg" className="h-4 inline mr-1" /> /{" "}
-                <img src="/ui/tak/apple.svg" className="h-4 inline ml-1" />{" "}
-                {t("platform.tracker")}
-              </SelectItem>
-            </SelectContent>
-          </Select>
+          <PlatformSelect value={platform} onChange={setPlatform} />
 
           <div className="mt-4">{currentTab}</div>
         </div>

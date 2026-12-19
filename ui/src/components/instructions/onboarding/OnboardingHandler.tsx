@@ -6,16 +6,10 @@ import { toast } from "sonner";
 import { AndroidDownload } from "./android/AndroidDownload";
 import { IosDownload } from "./ios/IosDownload";
 
+import { PlatformSelect } from "@/components/PlatformSelect";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import useHealthCheck from "@/hooks/helpers/useHealthcheck";
 import { useMetadata } from "@/hooks/use-metadata";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -374,54 +368,7 @@ export function OnboardingHandler() {
             {t("onboarding.step")} {currentStep + 1} / {relevantSteps.length}
           </p>
           <div className="mt-4">
-            <Select
-              value={platform}
-              onValueChange={(value) => setPlatform(value as Platform)}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder={t("platform.select_placeholder")} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={Platform.Android}>
-                  <img
-                    src="/ui/tak/android.svg"
-                    className="h-4 inline mr-2"
-                    alt=""
-                  />{" "}
-                  {t("platform.android")}
-                </SelectItem>
-                <SelectItem value={Platform.iOS}>
-                  <img
-                    src="/ui/tak/apple.svg"
-                    className="h-4 inline mr-2"
-                    alt=""
-                  />{" "}
-                  {t("platform.ios")}
-                </SelectItem>
-                <SelectItem value={Platform.Windows}>
-                  <img
-                    src="/ui/tak/windows.svg"
-                    className="h-4 inline mr-2"
-                    alt=""
-                  />{" "}
-                  {t("platform.windows")}
-                </SelectItem>
-                <SelectItem value={Platform.Tracker}>
-                  <img
-                    src="/ui/tak/android.svg"
-                    className="h-4 inline mr-1"
-                    alt=""
-                  />{" "}
-                  /{" "}
-                  <img
-                    src="/ui/tak/apple.svg"
-                    className="h-4 inline ml-1"
-                    alt=""
-                  />{" "}
-                  {t("platform.tracker")}
-                </SelectItem>
-              </SelectContent>
-            </Select>
+            <PlatformSelect value={platform} onChange={setPlatform} />
           </div>
         </div>
 
