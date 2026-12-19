@@ -405,21 +405,17 @@ class TAKPackageZip:
         LOGGER.info("PKCS12 Got template %s, tmp folder %s...", row, tmp_folder)
         ca_match = CA_P12_RE.search(row)
         if ca_match:
-            # CoT uses the internal CFSSL CA, including its intermediate and root.
-            srcdata = config.TAK_CA_CHAIN_PATH.read_bytes()
-            # HTTPS endpoints are served with Let's Encrypt certificates, clients must trust those too.
-            srcdata += config.TAK_LE_CHAIN_PATH.read_bytes()
-            templates_folder = config.TEMPLATES_PATH
-            LOGGER.info("Searching extra trust anchors from %s...", templates_folder)
-            for ca_f in sorted(templates_folder.rglob("*.pem")):
-                LOGGER.info("Adding PEM %s to CA bundle", ca_f.name)
-                srcdata += ca_f.read_bytes()
+            certificates = load_ca_certificates(config.TAK_CA_CHAIN_PATH.read_bytes())
+            certificates.extend(load_ca_certificates(config.TAK_LE_CHAIN_PATH.read_bytes()))
+            for ca_file in sorted((config.TEMPLATES_PATH / "ca").glob("*.pem")):
+                LOGGER.info("Adding PEM %s to CA bundle", ca_file)
+                certificates.extend(load_ca_certificates(ca_file.read_bytes()))
 
             # Keep whatever name the manifest asked for, it is deployment prefixed by the templates
             tgtfile = Path(tmp_folder) / Path(ca_match.group(0)).name
             LOGGER.info("Creating %s", tgtfile)
             # Java based clients like ATAK only see trusted certificate entries, see pkcs12_helpers
-            p12bytes = serialize_java_ca_truststore(load_ca_certificates(srcdata), "public")
+            p12bytes = serialize_java_ca_truststore(certificates, "public")
             tgtfile.parent.mkdir(parents=True, exist_ok=True)
             LOGGER.debug("{} exists: {}".format(tgtfile.parent, tgtfile.parent.exists()))
             tgtfile.write_bytes(p12bytes)
