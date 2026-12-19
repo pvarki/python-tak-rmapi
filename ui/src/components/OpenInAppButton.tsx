@@ -24,13 +24,21 @@ interface Props {
    * `<textKey>_dialog`: title, description, open and note.
    */
   textKey: string;
+  className?: string;
+  style?: React.CSSProperties;
 }
 
 /**
  * Fetches a short-lived link to the user's client package and hands it to the
  * app through its import link, after a confirmation dialog.
  */
-export function OpenInAppButton({ variant, importLink, textKey }: Props) {
+export function OpenInAppButton({
+  variant,
+  importLink,
+  textKey,
+  className,
+  style,
+}: Props) {
   const { t } = useTranslation("tak");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [appUrl, setAppUrl] = useState("");
@@ -55,7 +63,13 @@ export function OpenInAppButton({ variant, importLink, textKey }: Props) {
 
   return (
     <>
-      <Button onClick={() => void handleOpen()}>{t(textKey)}</Button>
+      <Button
+        onClick={() => void handleOpen()}
+        className={className}
+        style={style}
+      >
+        {t(textKey)}
+      </Button>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent>

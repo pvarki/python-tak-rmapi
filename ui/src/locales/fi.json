@@ -10,10 +10,10 @@
           "title": "Jos linkki ei toimi"
         },
         "link": {
-          "text_1": "Tee tämä iPhonella. Napauta <bold>Avaa TAK Awaressa</bold>:",
+          "text_1": "Tee tämä iPhonella. Napauta <bold>Avaa pakettisi TAK Awaressa</bold>:",
           "text_2": "Napauta avautuvassa ikkunassa <bold>Avaa TAK Aware</bold>. Kun Safari kysyy, avataanko sivu TAK Awaressa, napauta <bold>Avaa</bold>. Jos Safari tarjoaa jotakin muuta sovellusta, kuten iTAKia, napauta <bold>Kumoa</bold> ja tuo paketti sen sijaan tiedostosta.",
           "text_3": "TAK Aware tuo pakettisi ja näyttää kaksi ilmoitusta. Napauta kummassakin <bold>OK</bold>. Ensimmäinen, <bold>Pref file imported with errors</bold>, on odotettu: TAK Aware ohittaa asetukset, joita vain ATAK käyttää. Toisessa lukee <bold>Data package processed successfully!</bold>",
-          "text_4": "Linkki toimii 5 minuuttia. Jos se ei enää toimi, napauta <bold>Avaa TAK Awaressa</bold> uudelleen.",
+          "text_4": "Linkki toimii 5 minuuttia. Jos se ei enää toimi, napauta <bold>Avaa pakettisi TAK Awaressa</bold> uudelleen.",
           "title": "Tuo paketti TAK Awareen"
         },
         "title": "Yhdistä palvelimeen"
@@ -166,8 +166,8 @@
       "downloadFromPlayStore": "Lataa Google Play:stä",
       "steps": {
         "tak-auto-import": {
-          "description": "Yhdistä palvelimeen painamalla kuvan mukaisia painikkeita. Varmista, että ATAK avaa ponnahdusikkunan ja valitse siinä \"Yes\".\n\nJos ATAK ei avaa ponnahdusikkunaa, yritä uudelleen.",
-          "title": "Automaattinen tuonti"
+          "description": "Napauta Avaa pakettisi ATAKissa (1) ja sitten Avaa ATAK ja yhdistä palveluun (2). Kun ATAK kysyy paketin tuonnista, valitse Yes. Jos ATAK ei kysy, yritä uudelleen.",
+          "title": "Avaa pakettisi ATAKissa"
         },
         "tak-data-sync": {
           "description": "Sinun tulee ottaa käyttöön Data Sync lisäosa, saadaksesi ATAK käyttöön",
@@ -226,8 +226,8 @@
           "title": "Data Sync"
         },
         "takaware-open": {
-          "description": "Tarkista, että alustaksi on valittu TAK Aware (1). Napauta Avaa TAK Awaressa (2) täällä tai sivulla, sitten Avaa TAK Aware (3) ja Safarin kysyessä Avaa. TAK Aware tuo pakettisi ja näyttää kaksi ilmoitusta: napauta kummassakin OK (4).",
-          "title": "Avaa TAK Awaressa"
+          "description": "Tarkista, että alustaksi on valittu TAK Aware (1). Napauta Avaa pakettisi TAK Awaressa (2) täällä tai sivulla, sitten Avaa TAK Aware (3) ja Safarin kysyessä Avaa. TAK Aware tuo pakettisi ja näyttää kaksi ilmoitusta: napauta kummassakin OK (4).",
+          "title": "Avaa pakettisi TAK Awaressa"
         },
         "takaware-setup": {
           "description": "Avaa TAK Aware ja salli sijainnin käyttö (1). Kirjoita Call Sign -kenttään kutsutunnuksesi {{callsign}} täsmälleen samassa muodossa kuin Deploy Appissa (2) ja napauta Next (3). Kun TAK Aware kysyy palvelimeen yhdistämisestä, napauta Skip (4).",
@@ -252,17 +252,17 @@
           "title": "Data Sync"
         },
         "download": {
-          "linux": "Tarkista, että alustaksi on valittu TAKX (Linux) (1). Lataa TAKX-asennusohjelma (2) ja asiakaspakettisi (3). Tee asennusohjelmasta suoritettava ja suorita se sudolla. Koko ohje aukeaa painikkeesta Avaa ohjeet (4).",
+          "linux": "Tarkista, että alustaksi on valittu TAKX (Linux) (1). Lataa TAKX-asennusohjelma (2) ja asiakaspakettisi (3). Tee asennusohjelmasta suoritettava ja suorita se sudolla. Ohje sivustolla docs.opendefence.fi on linkkinä sivun alareunassa (4).",
           "title": "Lataa TAKX",
-          "windows": "Tarkista, että alustaksi on valittu TAKX / WinTAK (Windows) (1). Lataa TAKX-asennusohjelma (2) ja asiakaspakettisi (3) ja suorita asennusohjelma. Koko ohje aukeaa painikkeesta Avaa ohjeet (4)."
+          "windows": "Tarkista, että alustaksi on valittu TAKX / WinTAK (Windows) (1). Lataa TAKX-asennusohjelma (2) ja asiakaspakettisi (3) ja suorita asennusohjelma. Ohjeet sivustolla docs.opendefence.fi ovat linkkeinä sivun alareunassa (4)."
         },
         "import": {
           "description": "Napsauta Home-välilehdellä TAK Servers (1) ja sitten Import (2). Valitse pakettisi ja napsauta Import (3). Vihreä palkki (4) tarkoittaa, että TAKX on yhteydessä. Kun TAKX käynnistetään uudelleen, napsauta palvelinrivin painiketta, jossa on kaksi pientä tietokonetta (Connect).",
           "title": "Tuo paketti"
         },
         "wintak": {
-          "description": "WinTAK käyttää samaa asiakaspakettia kuin TAKX (1). Itse WinTAK ladataan siitä paikasta, joka sinulle on ohjeistettu. Sen ohjeet avautuvat tästä (2):",
-          "title": "Käytätkö mieluummin WinTAKia?"
+          "description": "WinTAK käyttää samaa asiakaspakettia kuin TAKX. Lataa WinTAK TAKX:n vierestä (1); sen ohje on sivustolla docs.opendefence.fi (2):",
+          "title": "Tai käytä WinTAKia"
         }
       }
     },
@@ -279,15 +279,13 @@
   },
   "tabs": {
     "android": {
-      "instructions_short": "Tarvitsetko apua paketin tuonnissa?",
-      "open_atak": "ATAK: Tuo paketti automaattisesti",
+      "open_atak": "Avaa pakettisi ATAKissa",
       "open_atak_dialog": {
-        "description": "Avaa ATAK painamalla alla olevaa painiketta",
+        "description": "Avaa ATAK alla olevasta painikkeesta",
         "note": "Kun ATAK avautuu ja kysyy pitkän linkin sisältävän paketin tuonnista, valitse \"Kyllä\"",
         "open": "Avaa ATAK ja yhdistä palveluun",
-        "title": "ATAK-tehtäväpaketin automaattinen tuonti"
+        "title": "Avaa pakettisi ATAKissa"
       },
-      "open_atak_manual_note": "Tai tuo paketti manuaalisesti",
       "open_instructions": "Avaa ohjeet",
       "phase1": {
         "step1_desc_civ": "Lataa ATAK-CIV -sovellus Play Kaupasta ja asenna se:",
@@ -364,41 +362,50 @@
         "step3_desc_2_5": "Paina <bold>OK</bold>.",
         "step3_title": "3. Tarkista ja vaihda kutsumanimi tarvittaessa"
       },
-      "step1_download": "Lataa zip-paketti:",
-      "title": "ATAK-paketin asennus",
+      "title": "ATAK",
       "wizard_title": {
         "phase1": "Asenna Android-sovellukset",
         "phase2": "Tuo datapaketti",
         "phase3": "Säädä asetukset",
         "phase4": "Data Sync",
         "phase5": "Viimeistely"
+      },
+      "step1_app": "Asenna ATAK-CIV Google Playsta",
+      "store": "ATAK-CIV Google Playssa",
+      "step2_open": "Yhdistä ATAK palvelimeen",
+      "alternative": {
+        "title": "Tai tuo paketti itse",
+        "text": "Lataa asiakaspakettisi ja tuo se ATAKiin. Ohjeet näyttävät, miten."
       }
     },
     "desktop": {
-      "instructions_short": "Tarvitsetko apua TAKX:n asentamisessa?",
-      "open_instructions": "Avaa ohjeet",
-      "package_note": "TAKX käyttää samaa pakettia kuin ATAK",
-      "step1_installer": "Lataa TAKX-asennusohjelma:",
-      "step2_package": "Lataa asiakaspakettisi:",
-      "title": "TAKX-asennus"
+      "step2_package": "Lataa asiakaspakettisi ja tuo se sovellukseen",
+      "title_windows": "TAKX ja WinTAK",
+      "title_linux": "TAKX",
+      "step1_app_windows": "Asenna TAKX tai WinTAK",
+      "step1_app_linux": "Asenna TAKX",
+      "wintak_download": "Lataa WinTAK",
+      "package_note_windows": "TAKX ja WinTAK käyttävät samaa pakettia kuin ATAK.",
+      "package_note_linux": "TAKX käyttää samaa pakettia kuin ATAK.",
+      "guides": "Vaiheittaiset ohjeet sivustolla docs.opendefence.fi:",
+      "guide_takx": "TAKX-ohje",
+      "guide_wintak": "WinTAK-ohje"
     },
     "ios": {
-      "instructions_short": "Tarvitsetko apua paketin tuonnissa?",
       "itak": {
-        "description": "iTAK tarvitsee oman asiakaspakettinsa. Se on tehty vain iTAKille; käytä TAK Awaressa yllä olevaa pakettia. Asenna iTAK, lataa paketti ja seuraa iTAKin ohjeita.",
+        "description": "iTAK tarvitsee oman asiakaspakettinsa; käytä TAK Awaressa yllä olevaa. Asenna iTAK, lataa sen paketti ja seuraa iTAKin ohjeita.",
         "open_instructions": "Avaa iTAKin ohjeet",
         "store": "iTAK App Storessa",
         "title": "Käytätkö iTAKia?"
       },
       "open_instructions": "Avaa ohjeet",
-      "open_takaware": "Avaa TAK Awaressa",
+      "open_takaware": "Avaa pakettisi TAK Awaressa",
       "open_takaware_dialog": {
         "description": "Avaa TAK Aware alla olevasta painikkeesta",
         "note": "Kun Safari kysyy, avataanko sivu TAK Awaressa, napauta Avaa. Jos se tarjoaa jotakin muuta sovellusta, napauta Kumoa ja lataa paketti sen sijaan. Linkki toimii 5 minuuttia.",
         "open": "Avaa TAK Aware",
         "title": "Tuo paketti TAK Awareen"
       },
-      "open_takaware_manual_note": "Tai tuo paketti manuaalisesti",
       "phase1": {
         "step1_desc_1": "Lataa iTAK-sovellus App Storesta ja asenna se.",
         "step1_desc_2": "Paina alla olevaa painiketta ladataksesi sovelluksen.",
@@ -456,16 +463,19 @@
         "step3_desc_2": "Syöte näkyy Tiedonsiirron synkronointi -valikossasi. Ohjeet syötteen käytöstä löytyvät ryhmän käytön ohjeista.",
         "step3_title": "Syöte käytettävissäsi"
       },
-      "step0_app": "Asenna TAK Aware App Storesta:",
-      "step1_download": "Lataa zip-paketti:",
-      "step1_open": "Avaa sitten pakettisi TAK Awaressa:",
-      "title": "TAK Aware -asennus",
+      "title": "TAK Aware",
       "wizard_title": {
         "phase1": "Asenna iTAK",
         "phase2": "Tee perusasetukset",
         "phase3": "Yhdistä palvelimeen",
         "phase4": "Aseta yksiköt",
         "phase5": "Ota tiedonsynkronointi käyttöön"
+      },
+      "step1_app": "Asenna TAK Aware App Storesta",
+      "step2_open": "Yhdistä TAK Aware palvelimeen",
+      "alternative": {
+        "title": "Tai tuo paketti itse",
+        "text": "Lataa asiakaspakettisi ja tuo se TAK Awareen. Ohjeet näyttävät, miten."
       }
     },
     "tracker": {
@@ -539,11 +549,6 @@
         "step1_title": "1. Tarkista yksikköasetukset",
         "step2_desc": "TBD: Vianetsintä.",
         "step2_title": "2. Vianetsintä"
-      },
-      "wintak": {
-        "description": "WinTAK käyttää samaa asiakaspakettia kuin TAKX, joten lataa paketti yltä. Itse WinTAK ladataan siitä paikasta, joka sinulle on ohjeistettu; tältä palvelimelta sitä ei saa.",
-        "open_instructions": "Avaa WinTAKin ohjeet",
-        "title": "Käytätkö mieluummin WinTAKia?"
       },
       "wizard_title": {
         "phase1": "Aseta Windows-tietokoneesi kieli englanniksi",

@@ -10,10 +10,10 @@
           "title": "If the link does not work"
         },
         "link": {
-          "text_1": "Do this on your iPhone. Tap <bold>Open in TAK Aware</bold>:",
+          "text_1": "Do this on your iPhone. Tap <bold>Open your package in TAK Aware</bold>:",
           "text_2": "In the window that opens, tap <bold>Open TAK Aware</bold>. When Safari asks whether to open the page in TAK Aware, tap <bold>Open</bold>. If Safari names another app, such as iTAK, tap <bold>Cancel</bold> and import the package from a file instead.",
           "text_3": "TAK Aware imports your package and shows two messages. Tap <bold>OK</bold> on both. The first, <bold>Pref file imported with errors</bold>, is expected: TAK Aware skips the settings that only ATAK uses. The second reads <bold>Data package processed successfully!</bold>",
-          "text_4": "The link works for 5 minutes. If it has stopped working, tap <bold>Open in TAK Aware</bold> again.",
+          "text_4": "The link works for 5 minutes. If it has stopped working, tap <bold>Open your package in TAK Aware</bold> again.",
           "title": "Open your package in TAK Aware"
         },
         "title": "Connect to the server"
@@ -166,8 +166,8 @@
       "downloadFromPlayStore": "Download from Google Play",
       "steps": {
         "tak-auto-import": {
-          "description": "To connect to the server, just comlete the steps shown above, make sure ATAK opens a popup, press \"yes\" when prompted. \n If ATAK did not open popup window, please try again.",
-          "title": "Auto Import"
+          "description": "Tap Open your package in ATAK (1), then Open ATAK and connect to service (2). When ATAK asks whether to import the package, choose Yes. If ATAK does not ask, try again.",
+          "title": "Open your package in ATAK"
         },
         "tak-data-sync": {
           "description": "You need to enable Data Sync plugin order for ATAK to work.",
@@ -226,8 +226,8 @@
           "title": "Data Sync"
         },
         "takaware-open": {
-          "description": "Check that your platform is TAK Aware (1). Tap Open in TAK Aware (2) here or on the page, then Open TAK Aware (3), and Open when Safari asks. TAK Aware imports your package and shows two messages: tap OK on both (4).",
-          "title": "Open in TAK Aware"
+          "description": "Check that your platform is TAK Aware (1). Tap Open your package in TAK Aware (2) here or on the page, then Open TAK Aware (3), and Open when Safari asks. TAK Aware imports your package and shows two messages: tap OK on both (4).",
+          "title": "Open your package in TAK Aware"
         },
         "takaware-setup": {
           "description": "Open TAK Aware and allow it to use your location (1). Replace the suggested Call Sign with {{callsign}}, exactly as in Deploy App (2), and tap Next (3). When it asks you to connect to a TAK Server, tap Skip (4).",
@@ -252,17 +252,17 @@
           "title": "Data Sync"
         },
         "download": {
-          "linux": "Check that the platform is TAKX (Linux) (1). Download the TAKX installer (2) and your client package (3). Make the installer executable and run it with sudo. The full guide is behind Open instructions (4).",
+          "linux": "Check that the platform is TAKX (Linux) (1). Download the TAKX installer (2) and your client package (3). Make the installer executable and run it with sudo. The guide on docs.opendefence.fi is linked at the bottom (4).",
           "title": "Download TAKX",
-          "windows": "Check that the platform is TAKX / WinTAK (Windows) (1). Download the TAKX installer (2) and your client package (3), then run the installer. The full guide is behind Open instructions (4)."
+          "windows": "Check that the platform is TAKX / WinTAK (Windows) (1). Download the TAKX installer (2) and your client package (3), then run the installer. The guides on docs.opendefence.fi are linked at the bottom (4)."
         },
         "import": {
           "description": "Click TAK Servers (1) on the Home tab and then Import (2). Pick your package and click Import (3). A green bar (4) means TAKX is connected. After a restart, click the button with two small computers on the server row (tooltip Connect).",
           "title": "Import the package"
         },
         "wintak": {
-          "description": "WinTAK uses the same client package as TAKX (1). Get WinTAK itself from the location you have been told to use. Its instructions open here (2):",
-          "title": "Prefer WinTAK?"
+          "description": "WinTAK uses the same client package as TAKX. Download WinTAK next to TAKX (1); its guide is on docs.opendefence.fi (2):",
+          "title": "Or use WinTAK"
         }
       }
     },
@@ -279,15 +279,13 @@
   },
   "tabs": {
     "android": {
-      "instructions_short": "Need help importing the package?",
-      "open_atak": "ATAK: Auto import package",
+      "open_atak": "Open your package in ATAK",
       "open_atak_dialog": {
-        "description": "Click the button below to open in ATAK",
+        "description": "Tap the button below to open ATAK",
         "note": "When ATAK opens and asks about importing a package with a long link, choose \"Yes\"",
         "open": "Open ATAK and connect to service",
-        "title": "ATAK Mission Package Auto Import"
+        "title": "Open your package in ATAK"
       },
-      "open_atak_manual_note": "Or import manually",
       "open_instructions": "Open instructions",
       "phase1": {
         "step1_desc_civ": "Download the ATAK-CIV app from the Play Store and install it:",
@@ -364,41 +362,50 @@
         "step3_desc_2_5": "Press <bold>OK</bold>.",
         "step3_title": "3. Check and change the Callsign if necessary"
       },
-      "step1_download": "Download the zip package:",
-      "title": "ATAK Package Installation",
+      "title": "ATAK",
       "wizard_title": {
         "phase1": "Install Android Apps",
         "phase2": "Import Data Package",
         "phase3": "Adjust Settings",
         "phase4": "Data Sync",
         "phase5": "Finalize Setup"
+      },
+      "step1_app": "Install ATAK-CIV from Google Play",
+      "store": "ATAK-CIV in Google Play",
+      "step2_open": "Connect ATAK to the server",
+      "alternative": {
+        "title": "Or import the package yourself",
+        "text": "Download your client package and import it in ATAK. The instructions show how."
       }
     },
     "desktop": {
-      "instructions_short": "Need help installing TAKX?",
-      "open_instructions": "Open instructions",
-      "package_note": "TAKX uses the same package as ATAK",
-      "step1_installer": "Download the TAKX installer:",
-      "step2_package": "Download your client package:",
-      "title": "TAKX Installation"
+      "step2_package": "Download your client package and import it in the app",
+      "title_windows": "TAKX and WinTAK",
+      "title_linux": "TAKX",
+      "step1_app_windows": "Install TAKX or WinTAK",
+      "step1_app_linux": "Install TAKX",
+      "wintak_download": "Download WinTAK",
+      "package_note_windows": "TAKX and WinTAK use the same package as ATAK.",
+      "package_note_linux": "TAKX uses the same package as ATAK.",
+      "guides": "Step-by-step guides on docs.opendefence.fi:",
+      "guide_takx": "TAKX guide",
+      "guide_wintak": "WinTAK guide"
     },
     "ios": {
-      "instructions_short": "Need help importing the package?",
       "itak": {
-        "description": "iTAK needs its own client package. It is made for iTAK only; in TAK Aware, use the package above. Install iTAK, download the package and follow the iTAK instructions.",
+        "description": "iTAK needs its own client package; in TAK Aware, use the one above. Install iTAK, download its package and follow the iTAK instructions.",
         "open_instructions": "Open iTAK instructions",
         "store": "iTAK in the App Store",
         "title": "Using iTAK?"
       },
       "open_instructions": "Open instructions",
-      "open_takaware": "Open in TAK Aware",
+      "open_takaware": "Open your package in TAK Aware",
       "open_takaware_dialog": {
         "description": "Tap the button below to open TAK Aware",
         "note": "When Safari asks whether to open the page in TAK Aware, tap Open. If it names another app, tap Cancel and download the package instead. The link works for 5 minutes.",
         "open": "Open TAK Aware",
         "title": "Open your package in TAK Aware"
       },
-      "open_takaware_manual_note": "Or import manually",
       "phase1": {
         "step1_desc_1": "Download the iTAK app from the App Store and install it.",
         "step1_desc_2": "Press the button below to get the app.",
@@ -456,16 +463,19 @@
         "step3_desc_2": "The feed will appear in your Data Sync menu. Instructions for using the feed are in the Using in the group instructions.",
         "step3_title": "Feed at your disposal"
       },
-      "step0_app": "Install TAK Aware from the App Store:",
-      "step1_download": "Download the zip package:",
-      "step1_open": "Then open your package in TAK Aware:",
-      "title": "TAK Aware Installation",
+      "title": "TAK Aware",
       "wizard_title": {
         "phase1": "Install iTAK",
         "phase2": "Do the basic settings",
         "phase3": "Connect to the server",
         "phase4": "Set units",
         "phase5": "Enable Data Sync"
+      },
+      "step1_app": "Install TAK Aware from the App Store",
+      "step2_open": "Connect TAK Aware to the server",
+      "alternative": {
+        "title": "Or import the package yourself",
+        "text": "Download your client package and import it in TAK Aware. The instructions show how."
       }
     },
     "tracker": {
@@ -539,11 +549,6 @@
         "step1_title": "1. Check Unit Settings",
         "step2_desc": "TBD: TroubleShoot.",
         "step2_title": "2. Troubleshooting"
-      },
-      "wintak": {
-        "description": "WinTAK uses the same client package as TAKX, so download it above. Get WinTAK itself from the location you have been told to use; it is not available on this server.",
-        "open_instructions": "Open WinTAK instructions",
-        "title": "Prefer WinTAK?"
       },
       "wizard_title": {
         "phase1": "Set your Windows PC's Language to English",

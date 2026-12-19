@@ -7,7 +7,7 @@ import { AndroidDownload } from "./android/AndroidDownload";
 import {
   LinuxTakxDownload,
   WindowsTakxDownload,
-  WintakInstructionsLink,
+  WintakLinks,
 } from "./desktop/DesktopDownload";
 import { IosDownload, TakAwareOpen } from "./ios/IosDownload";
 
@@ -180,7 +180,7 @@ const ONBOARDING_STEPS: Record<Platform, OnboardingStep[]> = {
       title: "onboarding.takx.steps.wintak.title",
       description: "onboarding.takx.steps.wintak.description",
       image: "/ui/tak/assets/Onboarding/takx/wintak.webp",
-      customComponent: WintakInstructionsLink,
+      customComponent: WintakLinks,
     },
   ],
   [Platform.Linux]: [
