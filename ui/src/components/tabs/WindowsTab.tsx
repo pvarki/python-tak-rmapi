@@ -26,7 +26,7 @@ export function WindowsTab({ variant }: Props) {
         <p className="mb-2">{t("tabs.windows.instructions_short")}</p>
         <Button asChild variant="secondary">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-          <Link to={"/windows/1" as any}>
+          <Link to={"/wintak/1" as any}>
             {t("tabs.windows.open_instructions")}
           </Link>
         </Button>

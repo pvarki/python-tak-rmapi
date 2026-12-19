@@ -5,6 +5,9 @@ export enum Platform {
   Tracker = "tracker",
 }
 
+/** Desktop operating systems that run TAKX. */
+export type DesktopOs = "windows" | "linux";
+
 export const detectPlatform = (): Platform => {
   if (typeof window === "undefined") return Platform.Android;
 

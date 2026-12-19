@@ -1,0 +1,108 @@
+import type { ReactNode } from "react";
+import { Trans, useTranslation } from "react-i18next";
+
+import { forOs } from "./types";
+import type { GuideBlock, GuidePhase, GuideStep, GuideWidget } from "./types";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Card, CardContent } from "@/components/ui/card";
+import { ZipButton } from "@/components/ZipButton";
+import type { DesktopOs } from "@/lib/detectPlatform";
+
+interface WidgetContext {
+  os?: DesktopOs;
+  packageVariant: string;
+}
+
+const WIDGETS: Record<GuideWidget, (context: WidgetContext) => ReactNode> = {
+  "client-package": ({ packageVariant }) => (
+    <ZipButton zipVariant={packageVariant} className="p-2" />
+  ),
+};
+
+const TRANS_COMPONENTS = {
+  bold: <span className="font-semibold" />,
+  italic: <em />,
+};
+
+interface StepBodyProps extends WidgetContext {
+  step: GuideStep;
+}
+
+function StepBody({ step, ...context }: StepBodyProps) {
+  const { t } = useTranslation("tak");
+  let altKey = step.title;
+
+  const renderBlock = (block: GuideBlock, index: number) => {
+    if ("text" in block) {
+      altKey = block.text;
+      return (
+        <p key={index}>
+          <Trans t={t} i18nKey={block.text} components={TRANS_COMPONENTS} />
+        </p>
+      );
+    }
+    if ("image" in block) {
+      return (
+        <img
+          key={index}
+          src={block.image}
+          alt={t(block.alt ?? altKey)}
+          className={
+            block.phone
+              ? "mx-auto w-[300px] max-w-full"
+              : "mx-auto w-[400px] max-w-full"
+          }
+        />
+      );
+    }
+    return <div key={index}>{WIDGETS[block.widget](context)}</div>;
+  };
+
+  return <div className="pl-4 space-y-2">{step.blocks.map(renderBlock)}</div>;
+}
+
+interface Props extends WidgetContext {
+  phase: GuidePhase;
+}
+
+/** Accordion of a phase's steps; only the first step starts open. */
+export function StepGuide({ phase, os, packageVariant }: Props) {
+  const { t } = useTranslation("tak");
+  const steps = forOs(phase.steps, os);
+
+  return (
+    <div className="space-y-4">
+      <Accordion
+        type="single"
+        collapsible
+        defaultValue={steps[0]?.id}
+        className="space-y-2"
+      >
+        {steps.map((step) => (
+          <AccordionItem key={step.id} value={step.id}>
+            <Card className="p-2">
+              <AccordionTrigger className="px-3 py-2 text-left text-base font-semibold">
+                {t(step.title)}
+              </AccordionTrigger>
+              <AccordionContent>
+                <CardContent className="p-2 space-y-4 text-sm">
+                  <StepBody
+                    step={step}
+                    os={os}
+                    packageVariant={packageVariant}
+                  />
+                </CardContent>
+              </AccordionContent>
+            </Card>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </div>
+  );
+}

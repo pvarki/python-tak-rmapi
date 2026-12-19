@@ -1,4 +1,33 @@
 {
+  "guides": {
+    "takaware": {
+      "install": {
+        "app": {
+          "text": "Installera TAK Aware från App Store.",
+          "title": "Installera appen"
+        },
+        "package": {
+          "text": "Ladda ner ditt klientpaket till enheten.",
+          "title": "Ladda ner ditt klientpaket"
+        },
+        "title": "Installera TAK Aware"
+      }
+    },
+    "takx": {
+      "install": {
+        "download": {
+          "text": "Ladda ner TAKX-installationsprogrammet och ditt klientpaket. TAKX använder samma klientpaket som ATAK.",
+          "title": "Ladda ner filerna"
+        },
+        "run": {
+          "linux": "Kör det nedladdade installationsprogrammet.",
+          "title": "Kör installationsprogrammet",
+          "windows": "Kör det nedladdade installationsprogrammet."
+        },
+        "title": "Installera TAKX"
+      }
+    }
+  },
   "intro": {
     "description": "TAK (Team Awareness Kit): En GPS-baserad plattform för spårning av egna styrkor i realtid, delning av observationer och mottagning av lägesuppdateringar.",
     "title": "TAK"

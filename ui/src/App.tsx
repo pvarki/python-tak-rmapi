@@ -10,11 +10,13 @@ import { useTranslation } from "react-i18next";
 
 import { AndroidInstructionPage } from "./components/routes/AndroidInstructionPage";
 import { AndroidPhasePage } from "./components/routes/AndroidPhasePage";
+import { DesktopInstructionPage } from "./components/routes/DesktopInstructionPage";
+import { DesktopPhasePage } from "./components/routes/DesktopPhasePage";
 import { HomePage } from "./components/routes/HomePage";
 import { IosInstructionPage } from "./components/routes/IosInstructionPage";
 import { IosPhasePage } from "./components/routes/IosPhasePage";
-import { WindowsInstructionPage } from "./components/routes/WindowsInstructionPage";
-import { WindowsPhasePage } from "./components/routes/WindowsPhasePage";
+import { WintakInstructionPage } from "./components/routes/WintakInstructionPage";
+import { WintakPhasePage } from "./components/routes/WintakPhasePage";
 import { Spinner } from "./components/ui/spinner";
 import { MetaData, MetadataProvider } from "./hooks/use-metadata";
 import enLang from "./locales/en.json";
@@ -63,17 +65,43 @@ const iosPhaseRoute = createRoute({
   component: IosPhasePage,
 });
 
-//Windows
+//TAKX on Windows
 const windowsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/windows",
-  component: WindowsInstructionPage,
+  component: () => <DesktopInstructionPage os="windows" />,
 });
 
 const windowsPhaseRoute = createRoute({
   getParentRoute: () => windowsRoute,
   path: "$phaseId",
-  component: WindowsPhasePage,
+  component: () => <DesktopPhasePage os="windows" />,
+});
+
+//TAKX on Linux
+const linuxRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/linux",
+  component: () => <DesktopInstructionPage os="linux" />,
+});
+
+const linuxPhaseRoute = createRoute({
+  getParentRoute: () => linuxRoute,
+  path: "$phaseId",
+  component: () => <DesktopPhasePage os="linux" />,
+});
+
+//WinTAK
+const wintakRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/wintak",
+  component: WintakInstructionPage,
+});
+
+const wintakPhaseRoute = createRoute({
+  getParentRoute: () => wintakRoute,
+  path: "$phaseId",
+  component: WintakPhasePage,
 });
 
 const routeTree = rootRoute.addChildren([
@@ -82,8 +110,12 @@ const routeTree = rootRoute.addChildren([
   androidPhaseRoute,
   iosRoute,
   iosPhaseRoute,
-  windowsPhaseRoute,
   windowsRoute,
+  windowsPhaseRoute,
+  linuxRoute,
+  linuxPhaseRoute,
+  wintakRoute,
+  wintakPhaseRoute,
 ]);
 
 interface Props {

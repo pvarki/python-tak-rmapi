@@ -1,4 +1,33 @@
 {
+  "guides": {
+    "takaware": {
+      "install": {
+        "app": {
+          "text": "Install TAK Aware from the App Store.",
+          "title": "Install the app"
+        },
+        "package": {
+          "text": "Download your client package to the device.",
+          "title": "Download your client package"
+        },
+        "title": "Install TAK Aware"
+      }
+    },
+    "takx": {
+      "install": {
+        "download": {
+          "text": "Download the TAKX installer and your client package. TAKX uses the same client package as ATAK.",
+          "title": "Download the files"
+        },
+        "run": {
+          "linux": "Run the downloaded installer.",
+          "title": "Run the installer",
+          "windows": "Run the downloaded installer."
+        },
+        "title": "Install TAKX"
+      }
+    }
+  },
   "intro": {
     "description": "TAK (Team Awareness Kit): A GPS-enabled platform for real-time tracking of friendly forces, sharing observations, and receiving command updates.",
     "title": "TAK"

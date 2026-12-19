@@ -1,4 +1,33 @@
 {
+  "guides": {
+    "takaware": {
+      "install": {
+        "app": {
+          "text": "Asenna TAK Aware App Storesta.",
+          "title": "Asenna sovellus"
+        },
+        "package": {
+          "text": "Lataa asiakaspakettisi laitteelle.",
+          "title": "Lataa asiakaspakettisi"
+        },
+        "title": "Asenna TAK Aware"
+      }
+    },
+    "takx": {
+      "install": {
+        "download": {
+          "text": "Lataa TAKX-asennusohjelma ja asiakaspakettisi. TAKX käyttää samaa asiakaspakettia kuin ATAK.",
+          "title": "Lataa tiedostot"
+        },
+        "run": {
+          "linux": "Käynnistä ladattu asennusohjelma.",
+          "title": "Käynnistä asennusohjelma",
+          "windows": "Käynnistä ladattu asennusohjelma."
+        },
+        "title": "Asenna TAKX"
+      }
+    }
+  },
   "intro": {
     "description": "TAK (Team Awareness Kit): GPS-pohjainen alusta reaaliaikaiseen omien joukkojen seurantaan, havaintojen jakamiseen ja tilannepäivitysten vastaanottamiseen.",
     "title": "TAK"

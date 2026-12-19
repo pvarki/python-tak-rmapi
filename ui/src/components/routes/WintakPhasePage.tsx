@@ -12,11 +12,11 @@ const PHASE_MAP: Record<string, React.ComponentType> = {
   4: WindowsPhase4,
 };
 
-export const WindowsPhasePage = () => {
+export const WintakPhasePage = () => {
   const { phaseId }: { phaseId: string } = useParams({
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore route is not in the standalone-mode router tree
-    from: "/windows/$phaseId",
+    from: "/wintak/$phaseId",
   });
   const PhaseComponent = PHASE_MAP[phaseId];
 
