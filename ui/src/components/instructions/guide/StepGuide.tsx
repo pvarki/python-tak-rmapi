@@ -91,19 +91,24 @@ function StepBody({ step, ...context }: StepBodyProps) {
 
 interface Props extends WidgetContext {
   phase: GuidePhase;
+  /** Step to open; the first step when absent or not in this phase. */
+  openStep?: string;
 }
 
-/** Accordion of a phase's steps; only the first step starts open. */
-export function StepGuide({ phase, os, packageVariant }: Props) {
+/** Accordion of a phase's steps; one step starts open. */
+export function StepGuide({ phase, os, packageVariant, openStep }: Props) {
   const { t } = useTranslation("tak");
   const steps = forOs(phase.steps, os);
+  const open = steps.some((step) => step.id === openStep)
+    ? openStep
+    : steps[0]?.id;
 
   return (
     <div className="space-y-4">
       <Accordion
         type="single"
         collapsible
-        defaultValue={steps[0]?.id}
+        defaultValue={open}
         className="space-y-2"
       >
         {steps.map((step) => (

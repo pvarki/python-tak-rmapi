@@ -1,4 +1,4 @@
-import { useParams } from "@tanstack/react-router";
+import { useParams, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 import { StepGuide } from "./StepGuide";
@@ -33,6 +33,8 @@ export function GuidePhasePage({ guide, basePath, os }: Props) {
     // @ts-ignore route is not in the standalone-mode router tree
     from: `${basePath}/$phaseId`,
   });
+  // `?step=<id>` opens that step instead of the first, for links into the guide.
+  const { step }: { step?: string } = useSearch({ strict: false });
   const phase = forOs(guide.phases, os)[Number(phaseId) - 1];
 
   if (!phase) return <div>Invalid phase: {phaseId}</div>;
@@ -44,6 +46,7 @@ export function GuidePhasePage({ guide, basePath, os }: Props) {
         phase={phase}
         os={os}
         packageVariant={guide.packageVariant}
+        openStep={step}
       />
     </div>
   );
