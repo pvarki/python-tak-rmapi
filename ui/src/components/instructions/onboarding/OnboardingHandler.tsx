@@ -431,7 +431,7 @@ export function OnboardingHandler() {
           )}
           <img
             src={imageUrl}
-            key={`${platform}`}
+            key={`${platform}-${step.id}`}
             alt="Onboarding"
             className={cn(
               "w-full h-full object-contain transition-opacity duration-300",
