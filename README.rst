@@ -61,6 +61,15 @@ the container environment to hide the button and its onboarding step, for
 example when the certificate comes from a private CA. Users then download the
 ZIP in the browser and import it in ATAK. The API endpoints stay as they are.
 
+Two settings move the links that leave the deployment, for networks that cannot
+reach the public sites. ``TI_DOCS_BASE_URL`` (default
+``https://docs.opendefence.fi``) is the start of the guide links in the product
+descriptions. ``TI_DOWNLOADS_BASE_URL`` (default
+``https://arkipublic.blob.core.windows.net/ohjelmistot``) is where the UI
+expects client installers. Today the WinTAK download uses it, as
+``<base>/WinTAK-CIV-latest.zip``. The ATAK and iTAK links still go to the app
+stores.
+
 Mission package manifests must list both PKCS12 files **before** ``server.pref``.
 ATAK installs the manifest contents in order and starts validating the TAK stream
 as soon as the preferences are loaded, so the certificates have to be in

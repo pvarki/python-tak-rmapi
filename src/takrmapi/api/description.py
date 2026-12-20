@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field, Extra
 from libpvarki.schemas.product import ProductDescription
 from libpvarki.middleware import MTLSHeader
+from takrmapi import config
 from takrmapi.config import read_tak_fqdn
 
 from .usercrud import comes_from_rm
@@ -92,7 +93,7 @@ async def return_product_description_extended(language: str) -> ProductDescripti
             icon="/ui/tak/taklogo.svg",
             description="Tilannekuvajärjestelmä",
             language="fi",
-            docs="https://docs.opendefence.fi/fi/guides/tak-guide",
+            docs=f"{config.DOCS_BASE_URL}/fi/guides/tak-guide",
             component=ProductComponent(type="component", ref="/ui/tak/remoteEntry.js"),
         )
     if language == "sv":
@@ -102,7 +103,7 @@ async def return_product_description_extended(language: str) -> ProductDescripti
             icon="/ui/tak/taklogo.svg",
             description="Situationsbildsystem",
             language="sv",
-            docs="https://docs.opendefence.fi/sv/guides/tak-guide",
+            docs=f"{config.DOCS_BASE_URL}/sv/guides/tak-guide",
             component=ProductComponent(type="component", ref="/ui/tak/remoteEntry.js"),
         )
     # Fall back to English
@@ -112,7 +113,7 @@ async def return_product_description_extended(language: str) -> ProductDescripti
         icon="/ui/tak/taklogo.svg",
         description="Situational awareness system",
         language="en",
-        docs="https://docs.opendefence.fi/en/guides/tak-guide",
+        docs=f"{config.DOCS_BASE_URL}/en/guides/tak-guide",
         component=ProductComponent(type="component", ref="/ui/tak/remoteEntry.js"),
     )
 
