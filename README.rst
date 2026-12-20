@@ -54,6 +54,13 @@ The users own certificate is shipped as ``<deployment>_<callsign>.p12`` for the
 same reason. The callsign shown in the client and the password of the PKCS12
 file are still the plain callsign.
 
+The Android tab of the UI offers "Auto import package", which makes ATAK
+download the client package itself. ATAK must already trust the HTTPS
+certificate of the deployment for that. Set ``TI_UI_ATAK_AUTO_IMPORT=false`` in
+the container environment to hide the button and its onboarding step, for
+example when the certificate comes from a private CA. Users then download the
+ZIP in the browser and import it in ATAK. The API endpoints stay as they are.
+
 Mission package manifests must list both PKCS12 files **before** ``server.pref``.
 ATAK installs the manifest contents in order and starts validating the TAK stream
 as soon as the preferences are loaded, so the certificates have to be in

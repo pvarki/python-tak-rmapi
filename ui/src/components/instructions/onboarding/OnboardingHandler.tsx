@@ -215,8 +215,11 @@ export function OnboardingHandler() {
   const [imageLoading, setImageLoading] = useState(true);
 
   const relevantSteps = useMemo(
-    () => ONBOARDING_STEPS[platform] || [],
-    [platform],
+    () =>
+      (ONBOARDING_STEPS[platform] || []).filter(
+        (s) => s.id !== "atak-auto-import" || metadata.atakAutoImport !== false,
+      ),
+    [platform, metadata.atakAutoImport],
   );
 
   const storageKeys = useMemo(() => {

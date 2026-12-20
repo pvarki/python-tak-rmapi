@@ -5,6 +5,8 @@ export interface MetaData {
   callsign: string;
   autoOpenGuides?: boolean;
   onDisableGuides?: () => void;
+  // Set by App from /ui/tak/config.json, not by the host. Only false hides it.
+  atakAutoImport?: boolean;
 }
 
 const MetaContext = createContext<MetaData | undefined>(undefined);

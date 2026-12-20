@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useMetadata } from "@/hooks/use-metadata";
 interface Props {
   variant: string;
 }
@@ -22,6 +23,7 @@ interface EphemeralUrl {
 
 export function AndroidTab({ variant }: Props) {
   const { t } = useTranslation("tak");
+  const { atakAutoImport } = useMetadata();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [takUrl, setTakUrl] = useState("");
 
@@ -49,11 +51,17 @@ export function AndroidTab({ variant }: Props) {
     <div className="mt-4">
       <p className="text-lg font-semibold">{t("tabs.android.title")}</p>
       <div className="font-normal">
-        <Button onClick={() => void handleOpenATAK()}>
-          {t("tabs.android.open_atak")}
-        </Button>
+        {atakAutoImport !== false && (
+          <>
+            <Button onClick={() => void handleOpenATAK()}>
+              {t("tabs.android.open_atak")}
+            </Button>
 
-        <p className="pt-8 pb-2">{t("tabs.android.open_atak_manual_note")}</p>
+            <p className="pt-8 pb-2">
+              {t("tabs.android.open_atak_manual_note")}
+            </p>
+          </>
+        )}
 
         <p>{t("tabs.android.step1_download")}</p>
         <ZipButton zipVariant={variant} className="p-2" />
