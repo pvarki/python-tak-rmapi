@@ -10,6 +10,18 @@ else
     echo "No UI found at /ui_build, skipping copy."
 fi
 
+# The UI reads its switches from this file. Auto import makes ATAK download the
+# client package itself, which fails when ATAK does not trust the HTTPS
+# certificate of the deployment yet.
+case "${TI_UI_ATAK_AUTO_IMPORT:=true}" in
+  true | false) ;;
+  *)
+    echo "TI_UI_ATAK_AUTO_IMPORT must be true or false, got '$TI_UI_ATAK_AUTO_IMPORT'" >&2
+    exit 1
+    ;;
+esac
+echo "{\"atakAutoImport\": $TI_UI_ATAK_AUTO_IMPORT}" >/ui_files/tak/config.json
+
 export TAKRMAPI_SECRET_KEY=${RMAPI_SECRET_KEY:-$(dd if=/dev/random bs=32 count=1 | base64 2>/dev/null)}
 
 if [ "$#" -eq 0 ]; then

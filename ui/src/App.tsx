@@ -95,6 +95,7 @@ const PRODUCT_SHORTNAME = "tak";
 
 export default function App({ meta }: Props) {
   const [ready, setReady] = useState(false);
+  const [atakAutoImport, setAtakAutoImport] = useState(true);
 
   const { i18n } = useTranslation(PRODUCT_SHORTNAME);
   const router = useMemo(
@@ -112,11 +113,32 @@ export default function App({ meta }: Props) {
 
       await i18n.loadNamespaces(PRODUCT_SHORTNAME);
 
+      // The container writes this file at start, see docker/entrypoint.sh.
+      // Without it the UI keeps every feature.
+      try {
+        const response = await fetch("/ui/tak/config.json", {
+          cache: "no-store",
+        });
+        if (response.ok) {
+          const config = (await response.json()) as {
+            atakAutoImport?: boolean;
+          };
+          setAtakAutoImport(config.atakAutoImport !== false);
+        }
+      } catch (error) {
+        console.warn("Could not read the UI config, using defaults:", error);
+      }
+
       setReady(true);
     }
 
     void load();
   }, [i18n]);
+
+  const metaWithConfig = useMemo(
+    () => ({ ...meta, atakAutoImport }),
+    [meta, atakAutoImport],
+  );
 
   if (!ready) {
     return (
@@ -128,7 +150,7 @@ export default function App({ meta }: Props) {
   }
 
   return (
-    <MetadataProvider meta={meta}>
+    <MetadataProvider meta={metaWithConfig}>
       <RouterProvider router={router} />
     </MetadataProvider>
   );
