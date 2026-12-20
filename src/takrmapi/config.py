@@ -59,6 +59,10 @@ TAK_CA_CHAIN_PATH: Path = cfg("TAK_CA_CHAIN_PATH", cast=Path, default=Path("/ca_
 TAK_LE_CHAIN_PATH: Path = cfg("TAK_LE_CHAIN_PATH", cast=Path, default=Path("/le_certs/rasenmaeher/fullchain.pem"))
 RMAPI_PERSISTENT_FOLDER: Path = cfg("RMAPI_PERSISTENT_FOLDER", cast=Path, default=Path("/data/persistent"))
 
+# The guide links of the product descriptions start with this. A deployment that
+# cannot reach the public site points it at its own copy.
+DOCS_BASE_URL: str = cfg("DOCS_BASE_URL", cast=str, default="https://docs.opendefence.fi").rstrip("/")
+
 PRODUCT_HTTPS_EPHEMERAL_PORT: int = cfg("PRODUCT_HTTPS_EPHEMERAL_PORT", cast=int, default=4627)
 PRODUCT_HTTPS_EPHEMERAL_FQDN: str = cfg("PRODUCT_HTTPS_EPHEMERAL_FQDN", cast=str, default="")
 

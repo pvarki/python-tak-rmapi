@@ -20,7 +20,22 @@ case "${TI_UI_ATAK_AUTO_IMPORT:=true}" in
     exit 1
     ;;
 esac
-echo "{\"atakAutoImport\": $TI_UI_ATAK_AUTO_IMPORT}" >/ui_files/tak/config.json
+# The UI links to client installers, such as WinTAK, under this address. A
+# deployment that cannot reach the public storage points it at its own copy.
+: "${TI_DOWNLOADS_BASE_URL:=https://arkipublic.blob.core.windows.net/ohjelmistot}"
+case "$TI_DOWNLOADS_BASE_URL" in
+  *[\"\\[:space:]]*)
+    echo "TI_DOWNLOADS_BASE_URL must not hold quotes, backslashes or spaces" >&2
+    exit 1
+    ;;
+  http://* | https://*) ;;
+  *)
+    echo "TI_DOWNLOADS_BASE_URL must be an http or https URL, got '$TI_DOWNLOADS_BASE_URL'" >&2
+    exit 1
+    ;;
+esac
+echo "{\"atakAutoImport\": $TI_UI_ATAK_AUTO_IMPORT, \"downloadsBaseUrl\": \"${TI_DOWNLOADS_BASE_URL%/}\"}" \
+  >/ui_files/tak/config.json
 
 export TAKRMAPI_SECRET_KEY=${RMAPI_SECRET_KEY:-$(dd if=/dev/random bs=32 count=1 | base64 2>/dev/null)}
 

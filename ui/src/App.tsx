@@ -16,7 +16,11 @@ import { IosPhasePage } from "./components/routes/IosPhasePage";
 import { WindowsInstructionPage } from "./components/routes/WindowsInstructionPage";
 import { WindowsPhasePage } from "./components/routes/WindowsPhasePage";
 import { Spinner } from "./components/ui/spinner";
-import { MetaData, MetadataProvider } from "./hooks/use-metadata";
+import {
+  DEFAULT_DOWNLOADS_BASE_URL,
+  MetaData,
+  MetadataProvider,
+} from "./hooks/use-metadata";
 import enLang from "./locales/en.json";
 import fiLang from "./locales/fi.json";
 import svLang from "./locales/sv.json";
@@ -96,6 +100,9 @@ const PRODUCT_SHORTNAME = "tak";
 export default function App({ meta }: Props) {
   const [ready, setReady] = useState(false);
   const [atakAutoImport, setAtakAutoImport] = useState(true);
+  const [downloadsBaseUrl, setDownloadsBaseUrl] = useState(
+    DEFAULT_DOWNLOADS_BASE_URL,
+  );
 
   const { i18n } = useTranslation(PRODUCT_SHORTNAME);
   const router = useMemo(
@@ -122,8 +129,12 @@ export default function App({ meta }: Props) {
         if (response.ok) {
           const config = (await response.json()) as {
             atakAutoImport?: boolean;
+            downloadsBaseUrl?: string;
           };
           setAtakAutoImport(config.atakAutoImport !== false);
+          if (config.downloadsBaseUrl) {
+            setDownloadsBaseUrl(config.downloadsBaseUrl);
+          }
         }
       } catch (error) {
         console.warn("Could not read the UI config, using defaults:", error);
@@ -136,8 +147,8 @@ export default function App({ meta }: Props) {
   }, [i18n]);
 
   const metaWithConfig = useMemo(
-    () => ({ ...meta, atakAutoImport }),
-    [meta, atakAutoImport],
+    () => ({ ...meta, atakAutoImport, downloadsBaseUrl }),
+    [meta, atakAutoImport, downloadsBaseUrl],
   );
 
   if (!ready) {
