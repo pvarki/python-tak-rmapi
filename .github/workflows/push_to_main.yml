@@ -6,7 +6,7 @@ on:
 
 # Remember to change TAK_RELEASE also in pull_request.yml
 env:
-  TAK_RELEASE: 5.8-RELEASE-69
+  TAK_RELEASE: 5.9-RELEASE-24
 
 jobs:
   snyk-monitor:
@@ -35,8 +35,6 @@ jobs:
           product: tak
           component: integration
           extra-tag: tak${{ env.TAK_RELEASE }}
-          build-args: |
-            TAKSERVER_IMAGE=ghcr.io/pvarki/tak-server:${{ env.TAK_RELEASE }}
           dockerhub-username: ${{ vars.DOCKERHUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
