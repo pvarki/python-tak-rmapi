@@ -23,17 +23,15 @@ esac
 # The UI links to client installers, such as WinTAK, under this address. A
 # deployment that cannot reach the public storage points it at its own copy.
 : "${TI_DOWNLOADS_BASE_URL:=https://arkipublic.blob.core.windows.net/ohjelmistot}"
-case "$TI_DOWNLOADS_BASE_URL" in
-  *[\"\\[:space:]]*)
-    echo "TI_DOWNLOADS_BASE_URL must not hold quotes, backslashes or spaces" >&2
-    exit 1
-    ;;
-  http://* | https://*) ;;
-  *)
-    echo "TI_DOWNLOADS_BASE_URL must be an http or https URL, got '$TI_DOWNLOADS_BASE_URL'" >&2
-    exit 1
-    ;;
-esac
+base_url='^https?://([a-zA-Z0-9_][a-zA-Z0-9._-]*|\[[a-fA-F0-9:]+\])(:[0-9]+)?(/[^?#"\\[:space:]]*)?$'
+if [[ ! $TI_DOWNLOADS_BASE_URL =~ $base_url ]]; then
+  echo "TI_DOWNLOADS_BASE_URL needs an HTTP or HTTPS host and an optional path without a query or fragment" >&2
+  exit 1
+fi
+if [[ -n ${TI_DOCS_BASE_URL+x} && ! $TI_DOCS_BASE_URL =~ $base_url ]]; then
+  echo "TI_DOCS_BASE_URL needs an HTTP or HTTPS host and an optional path without a query or fragment" >&2
+  exit 1
+fi
 echo "{\"atakAutoImport\": $TI_UI_ATAK_AUTO_IMPORT, \"downloadsBaseUrl\": \"${TI_DOWNLOADS_BASE_URL%/}\"}" \
   >/ui_files/tak/config.json
 
