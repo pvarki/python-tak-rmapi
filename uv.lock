@@ -2516,7 +2516,7 @@ wheels = [
 
 [[package]]
 name = "takrmapi"
-version = "1.24.0+261229"
+version = "1.24.1+261229"
 source = { editable = "." }
 dependencies = [
     { name = "cryptography" },

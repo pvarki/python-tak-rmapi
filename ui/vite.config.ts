@@ -5,8 +5,6 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-import { dependencies } from "./package.json";
-
 export default defineConfig(() => {
   return {
     server: {
@@ -36,24 +34,12 @@ export default defineConfig(() => {
         },
         remotes: {},
         shared: {
-          react: {
-            requiredVersion: dependencies.react,
-            singleton: true,
-          },
-          i18next: {
-            requiredVersion: dependencies.i18next,
-            singleton: true,
-          },
-          "react-i18next": {
-            requiredVersion: dependencies["react-i18next"],
-            singleton: true,
-          },
-          "@tanstack/react-router": {
-            requiredVersion: dependencies["@tanstack/react-router"],
-            singleton: true,
-          },
+          react: { singleton: true },
+          i18next: { singleton: true },
+          "react-i18next": { singleton: true },
+          "@tanstack/react-router": { singleton: true },
         },
-        runtime: "@module-federation/enhanced/runtime",
+        dts: false,
       }),
       react(),
       tailwindcss(),
