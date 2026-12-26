@@ -1,6 +1,6 @@
 [project]
 name = "takrmapi"
-version = "1.24.1+261229"
+version = "1.24.2+261229"
 description = "RASENMAEHER integration API for TAK server"
 authors = [
     { name = "Eero af Heurlin", email = "rambo@iki.fi" },
@@ -17,7 +17,7 @@ dependencies = [
     "jinja2>=3.1,<4.0",
     "uvicorn[standard]>=0.30,<1.0",
     "gunicorn>=23.0,<26.3",
-    "filelock>=4.2.4,<5.0",
+    "filelock>=4.3.0,<5.0",
     "pyjnius>=1.7,<2.0",
 ]
 

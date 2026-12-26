@@ -51,5 +51,5 @@
     "format:check": "prettier --check ."
   },
   "type": "module",
-  "version": "1.24.1+261229"
+  "version": "1.24.2+261229"
 }
