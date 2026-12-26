@@ -13,3 +13,7 @@ overrides:
   postcss-selector-parser@6.0.10: ^6.1.5
   # TypeScript ESLint uses minimatch 10. The fixes require 11.0.8.
   minimatch@10: ^11.0.8
+
+patchedDependencies:
+  # Backport https://github.com/micromatch/picomatch/pull/202 until npm ships the fix.
+  picomatch@4.0.7: patches/picomatch@4.0.7.patch
