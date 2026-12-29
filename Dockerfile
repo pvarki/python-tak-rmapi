@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 ARG TEMURIN_VERSION="25"
 ARG JAVA_RUNTIME_IMAGE="eclipse-temurin:${TEMURIN_VERSION}-jre-noble"
-ARG TAKSERVER_IMAGE="ghcr.io/pvarki/tak-server:5.9.24-2612052152"
+ARG TAKSERVER_IMAGE="ghcr.io/pvarki/tak-server:5.9.43-261229"
 ARG PYPI_INDEX_URL=https://pypi.org/simple
 
 # The local reference tak_server is used in future stages
