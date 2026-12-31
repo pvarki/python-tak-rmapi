@@ -8,12 +8,12 @@ from fastapi import APIRouter, Depends, Request, HTTPException
 from libpvarki.middleware import MTLSHeader
 from libpvarki.schemas.generic import OperationResultResponse
 from libpvarki.schemas.product import UserCRUDRequest
-from pydantic import Field, BaseModel, ConfigDict, Extra  # pylint: disable=E0611  # False positive
+from pydantic import Field, BaseModel, ConfigDict
 
 
-from .helpers import comes_from_rm
-from ..tak_helpers import UserCRUD as TAKBaseCRUD
-from ..tak_helpers import Helpers as TAKBaseHelper
+from .usercrud import comes_from_rm
+from ..takutils.tak_helpers import UserCRUD as TAKBaseCRUD
+from ..takutils.tak_helpers import Helpers as TAKBaseHelper
 from .. import config
 
 
@@ -30,8 +30,8 @@ class ProductAddRequest(BaseModel):  # pylint: disable=too-few-public-methods
     x509cert: str = Field(description="Certificate encoded with CFSSL conventions (newlines escaped)")
 
     model_config = ConfigDict(
-        extra=Extra.forbid,
-        schema_extra={
+        extra="forbid",
+        json_schema_extra={
             "examples": [
                 {
                     "certcn": "product.deployment.tld",
@@ -52,8 +52,8 @@ class ProductAuthzResponse(BaseModel):  # pylint: disable=too-few-public-methods
     password: Optional[str] = Field(description="Password for basic auth", default=None)
 
     model_config = ConfigDict(
-        extra=Extra.forbid,
-        schema_extra={
+        extra="forbid",
+        json_schema_extra={
             "examples": [
                 {
                     "type": "mtls",
