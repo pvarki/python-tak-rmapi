@@ -13,8 +13,6 @@ LOGGER = logging.getLogger(__name__)
 
 router = APIRouter(dependencies=[Depends(MTLSHeader(auto_error=True))])
 
-test_router = APIRouter()
-
 
 def comes_from_rm(request: Request, allow_proxy: bool = False) -> None:
     """Check the CN, raises 403 if not"""
